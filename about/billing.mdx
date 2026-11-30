@@ -32,6 +32,27 @@ We’re happy to discuss a refund if you do create compute resources by mistake,
 
 ---
 
+## Spend alerts
+
+A spend alert emails you when an organization's bill for the month gets close to an amount you choose. Each organization can have one spend alert.
+
+When the month's upcoming invoice, after credits, reaches 90% of the amount, Fly.io emails the organization's admins and its billing email. A second email goes out when the invoice reaches the full amount. This happens every month until you remove the alert. Usage takes some time to reach billing, so an email can arrive after the invoice has passed the threshold.
+
+A spend alert only warns you. It doesn't stop your Machines or other resources, and it doesn't cap your bill.
+
+Spend alerts work on every plan, including the [Free plan](/about/free-plan), and they include [Sprites](https://docs.sprites.dev) usage. Because the alert is based on the invoice after credits, free credits are used up before usage counts toward the alert.
+
+### Set, change, or remove a spend alert
+
+You need to be an admin of the organization.
+
+1. Go to the **Billing** section of your [dashboard](https://fly.io/dashboard/personal/billing) and select the organization.
+1. In the **Spend Alert** card, enter a whole dollar amount and click **Save**.
+
+To change the amount, enter a new one and click **Save**. To turn the alert off, click **Remove**.
+
+---
+
 ## Machine billing
 
 Started Machines are billed per second that they're running (the time they spend in the `started` state), based on the price of a named CPU/RAM combination, plus the price of any additional RAM you specify.
