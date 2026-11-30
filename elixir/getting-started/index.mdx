@@ -41,22 +41,6 @@ The output ends with instructions for configuring the database and starting the 
 
 When you run `fly launch` from the newly-created project directory, the launcher provides some defaults for your new app, and gives you the option to tweak the settings.
 
-<Note>
-If your organization is on the [Free plan](/about/free-plan), skip `fly launch --db=mpg` below. It creates a cluster on the Basic plan, and the Free plan includes only the \$4 [Developer plan](/postgres/developer-plan). Run these commands instead:
-
-```sh
-cd hello_elixir
-fly launch --no-db --no-deploy
-fly mpg create --plan dev-256
-fly mpg attach <CLUSTER_ID>
-fly deploy
-```
-
-`fly mpg create` asks for an organization and region: pick the same ones as your app. It prints the new cluster's ID, which you pass to [`fly mpg attach`](/postgres/create-and-connect) to set the `DATABASE_URL` secret on your app.
-
-If you already ran `fly launch --db=mpg` on the Free plan, the cluster wasn't created and the app has no `DATABASE_URL`. Don't run `fly launch` again. Run the last three commands from the same directory.
-</Note>
-
 Run `fly launch` with `--db=mpg` to give the app a [Managed Postgres](/postgres) cluster:
 ```sh
 cd hello_elixir
