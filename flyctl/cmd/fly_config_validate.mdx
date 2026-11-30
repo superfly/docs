@@ -3,8 +3,14 @@ title: fly config validate
 source_url: https://docs.fly.io/flyctl/cmd/fly_config_validate
 ---
 
-Validates an application's config file against the Fly platform to
-ensure it is correct and meaningful to the platform.
+Check an app's config file for errors in its build, deploy, checks,
+services, processes, mounts and other sections. Validation runs locally in
+flyctl, on fly.toml in the working directory or the file given with
+--config; with no local file, it checks the app's deployed configuration. An
+app name is required, from --app, FLY_APP or the file's app field.
+
+--strict also reports sections and keys flyctl doesn't recognize. The
+command exits with an error when the configuration isn't valid.
 
 ## Usage
 ```
@@ -21,7 +27,7 @@ fly config validate [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

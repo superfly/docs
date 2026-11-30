@@ -3,8 +3,12 @@ title: fly machine list
 source_url: https://docs.fly.io/flyctl/cmd/fly_machine_list
 ---
 
-List Fly machines
+List the Fly Machines of the app from `--app`, `FLY_APP` or `fly.toml`, with
+each machine's state, region, image, size, health checks, volume and process
+group. `--quiet` prints only machine IDs, and `--json` prints the full
+machine records.
 
+Show one machine in detail with `fly machine status`.
 
 ## Usage
 ```
@@ -22,10 +26,10 @@ fly machine list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

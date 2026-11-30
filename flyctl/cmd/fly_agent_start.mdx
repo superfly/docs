@@ -3,7 +3,12 @@ title: fly agent start
 source_url: https://docs.fly.io/flyctl/cmd/fly_agent_start
 ---
 
-Start the Fly agent
+Start the Fly agent as a background process. Fails if an agent is already
+running; use `fly agent restart` to replace it. Requires you to be
+logged in.
+
+You rarely need this: commands that use WireGuard start the agent
+themselves.
 
 
 ## Usage
@@ -18,10 +23,10 @@ fly agent start [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly agent](/flyctl/cmd/fly_agent)	 - Commands that manage the Fly agent, a background process that manages flyctl wireguard connections
+* [fly agent](/flyctl/cmd/fly_agent)	 - Manage the Fly agent, the background WireGuard process

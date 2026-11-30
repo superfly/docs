@@ -3,7 +3,11 @@ title: fly orgs cross-network-replays
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_cross-network-replays
 ---
 
-Commands for managing cross-network replay permissions.
+Control whether apps in an organization can replay requests to apps on a
+different private network in the same organization. When disabled, replays
+are limited to apps on the same network.
+
+Check the current setting with `fly orgs cross-network-replays status`.
 
 ## Usage
 ```
@@ -22,10 +26,10 @@ fly orgs cross-network-replays [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly orgs](/flyctl/cmd/fly_orgs)	 - Commands for managing Fly organizations
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations

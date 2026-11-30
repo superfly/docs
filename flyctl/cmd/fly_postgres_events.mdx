@@ -3,15 +3,14 @@ title: fly postgres events
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_events
 ---
 
-Track major cluster events
-
+View major events recorded by a Fly Postgres cluster. Use `fly postgres events list` to see them.
 
 ## Usage
 ```
 fly postgres events [command] [flags]
 ```
 ## Available Commands
-* [list](/flyctl/cmd/fly_postgres_events_list)	 - Outputs a formatted list of cluster events
+* [list](/flyctl/cmd/fly_postgres_events_list)	 - List events for a Fly Postgres cluster
 
 ## Options
 
@@ -22,10 +21,10 @@ fly postgres events [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

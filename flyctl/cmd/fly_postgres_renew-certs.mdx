@@ -3,7 +3,14 @@ title: fly postgres renew-certs
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_renew-certs
 ---
 
-Renews the SSH certificates for the Postgres cluster. This is useful when the certificates have expired or need to be rotated.
+Issue new SSH certificates that the machines of a Fly Postgres cluster use
+to reach each other, for when they've expired or need rotating. The Postgres
+app comes from --app, FLY_APP or fly.toml, and it must be managed by repmgr
+(Flex).
+
+The new key and certificate are stored as secrets on the app, valid for
+--valid-days days. They take effect after you redeploy; the command
+prints the `fly deploy` command to run.
 
 ## Usage
 ```
@@ -20,10 +27,10 @@ fly postgres renew-certs [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

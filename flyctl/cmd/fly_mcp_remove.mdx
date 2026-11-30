@@ -3,7 +3,16 @@ title: fly mcp remove
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_remove
 ---
 
-[experimental] Remove MCP proxy client from a MCP client configuration
+Remove a named MCP server entry from one MCP client config file. Nothing is
+changed on Fly.io; to also destroy the app, use `fly mcp destroy`.
+
+Say which file to change with one client flag (such as `--claude`), and
+name the entry with `--server`. Without a client flag, even if you pass
+`--config`, the config files of all known clients are considered, and you
+choose one if more than one has servers. Without `--server`, the server is
+picked for you if there is only one, or you choose from a list; `--app`
+doesn't select it. Without a terminal, pass the client flag and `--server`
+when there is more than one choice.
 
 
 ## Usage
@@ -27,10 +36,10 @@ fly mcp remove [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

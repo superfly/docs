@@ -3,8 +3,12 @@ title: fly machine api-proxy
 source_url: https://docs.fly.io/flyctl/cmd/fly_machine_api-proxy
 ---
 
-Establish a proxy to the Machine API through a Wireguard tunnel for local connections
+Forward local port 4280 to the Machines API (_api.internal:4280) through a
+WireGuard tunnel into an organization's private network, so local tools
+can call the API. The proxy runs until you stop it.
 
+Without `--org` or `FLY_ORG`, you pick an organization in a terminal; if you
+belong only to your personal organization, it's used automatically.
 
 ## Usage
 ```
@@ -13,17 +17,18 @@ fly machine api-proxy [flags]
 ## Options
 
 ```
-  -h, --help         help for api-proxy
-  -o, --org string   The target Fly.io organization
-  -q, --quiet        Don't print progress indicators for WireGuard
+  -b, --bind-addr string   Local address to bind to. Use ::1 for IPv6, or 0.0.0.0 to accept connections from other hosts (default "127.0.0.1")
+  -h, --help               help for api-proxy
+  -o, --org string         The target Fly.io organization
+  -q, --quiet              Don't print progress indicators for WireGuard
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

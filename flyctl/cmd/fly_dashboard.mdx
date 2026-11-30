@@ -4,14 +4,16 @@ sidebarTitle: "Open web dashboard (dashboard)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_dashboard
 ---
 
-Open web browser on Fly Web UI for this application
+Open the app's page in the Fly.io dashboard (https://fly.io/apps/\<app>) in
+your browser. The app comes from --app, FLY_APP or fly.toml. Use
+`fly dashboard metrics` to open its metrics instead.
 
 ## Usage
 ```
 fly dashboard [flags]
 ```
 ## Available Commands
-* [metrics](/flyctl/cmd/fly_dashboard_metrics)	 - Open web browser on Fly Web UI for this app's metrics
+* [metrics](/flyctl/cmd/fly_dashboard_metrics)	 - Open the app's metrics dashboard in a browser
 
 ## Options
 
@@ -23,7 +25,7 @@ fly dashboard [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

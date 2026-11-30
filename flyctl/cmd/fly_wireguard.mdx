@@ -4,7 +4,12 @@ sidebarTitle: "WireGuard VPN (wireguard)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_wireguard
 ---
 
-Commands that manage WireGuard peer connections
+Manage the WireGuard peers that connect computers to an organization's
+private network. Use `fly wireguard create` to get a configuration for
+your own WireGuard client, and `fly wireguard list` and
+`fly wireguard remove` to clean up. Commands such as `fly ssh` and
+`fly proxy` set up their own peers through the Fly agent; see
+`fly agent`.
 
 ## Usage
 ```
@@ -14,7 +19,7 @@ fly wireguard [command] [flags]
 * [create](/flyctl/cmd/fly_wireguard_create)	 - Add a WireGuard peer connection
 * [list](/flyctl/cmd/fly_wireguard_list)	 - List all WireGuard peer connections
 * [remove](/flyctl/cmd/fly_wireguard_remove)	 - Remove a WireGuard peer connection
-* [reset](/flyctl/cmd/fly_wireguard_reset)	 - Reset WireGuard peer connection for an organization
+* [reset](/flyctl/cmd/fly_wireguard_reset)	 - Reset the Fly agent's WireGuard peer for an organization
 * [token-mode](/flyctl/cmd/fly_wireguard_token-mode)	 - Enable or disable token-mode WireGuard peers
 * [websockets](/flyctl/cmd/fly_wireguard_websockets)	 - Enable or disable WireGuard tunneling over WebSockets
 
@@ -26,7 +31,7 @@ fly wireguard [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

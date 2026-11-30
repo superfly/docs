@@ -3,9 +3,16 @@ title: fly apps move
 source_url: https://docs.fly.io/flyctl/cmd/fly_apps_move
 ---
 
-Move an application to another
-organization the current user belongs to.
-For details, see https://docs.fly.io/apps/move-app-org
+Move an app to another organization you belong to. Name the target with
+--org or FLY_ORG, or pick it from a list in a terminal; without a terminal,
+one of them is required.
+
+Moving updates and restarts every Machine in the app, so expect downtime,
+and the app may not come back healthy if it relies on services in its
+current organization. You're asked to confirm first; pass --yes to skip
+that, and without a terminal --yes is required. If the app has a Tigris
+bucket for statics, the bucket moves with it. Check that every Machine came
+back with `fly status`.
 
 ## Usage
 ```
@@ -22,10 +29,10 @@ fly apps move <app name> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly apps](/flyctl/cmd/fly_apps)	 - Manage apps.
+* [fly apps](/flyctl/cmd/fly_apps)	 - Manage Fly apps

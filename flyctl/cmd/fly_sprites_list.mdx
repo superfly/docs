@@ -1,0 +1,41 @@
+---
+title: fly sprites list
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_list
+---
+
+List the sprites in the selected organization.
+
+In a terminal this prints a table. When the output is piped it prints one
+sprite name per line, for use in scripts. Use --json for full details.
+
+
+## Usage
+```
+fly sprites list [flags]
+```
+## Examples
+
+```
+  fly sprites list
+  fly sprites list -o my-org --prefix dev
+  fly sprites list --json | jq '.sprites[].name'
+```
+## Options
+
+```
+  -h, --help            help for list
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+      --prefix string   Only list sprites whose names start with this prefix
+  -w, --watch           Refresh the list until interrupted
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

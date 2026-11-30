@@ -1,0 +1,35 @@
+---
+title: fly sprites file
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_file
+---
+
+Manage files in a sprite.
+
+Remote paths may be written as \<sprite>:\<path> to name the sprite inline.
+Relative remote paths are resolved against /home/sprite.
+
+
+## Usage
+```
+fly sprites file [command] [flags]
+```
+## Available Commands
+* [edit](/flyctl/cmd/fly_sprites_file_edit)	 - Edit a file in a sprite with your local editor
+* [pull](/flyctl/cmd/fly_sprites_file_pull)	 - Copy files out of a sprite
+* [push](/flyctl/cmd/fly_sprites_file_push)	 - Copy local files into a sprite
+
+## Options
+
+```
+  -h, --help   help for file
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

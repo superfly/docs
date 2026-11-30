@@ -3,7 +3,10 @@ title: fly ssh log
 source_url: https://docs.fly.io/flyctl/cmd/fly_ssh_log
 ---
 
-Log of all issued SSH certs
+List the SSH certificates that have been issued for an organization,
+printing each certificate in full. The organization comes from `--org`,
+`FLY_ORG` or the first argument, in that order; otherwise you pick one from
+a list in a terminal. Use `--json` for machine-readable output.
 
 ## Usage
 ```
@@ -19,7 +22,7 @@ fly ssh log [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

@@ -4,10 +4,11 @@ sidebarTitle: "Manage Organizations (orgs)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs
 ---
 
-Commands for managing Fly organizations. list, create, show and
-destroy organizations.
-Organization admins can also invite or remove users from Organizations.
+Manage Fly.io organizations: list, show, create and delete them, and
+invite or remove members. Every app belongs to an organization.
 
+Start with `fly orgs list` to see your organizations' slugs, then
+`fly orgs show` for details and members.
 
 ## Usage
 ```
@@ -17,8 +18,8 @@ fly orgs [command] [flags]
 * [create](/flyctl/cmd/fly_orgs_create)	 - Create an organization
 * [cross-network-replays](/flyctl/cmd/fly_orgs_cross-network-replays)	 - Manage cross-network replay settings
 * [delete](/flyctl/cmd/fly_orgs_delete)	 - Delete an organization
-* [invite](/flyctl/cmd/fly_orgs_invite)	 - Invite user (by email) to organization
-* [list](/flyctl/cmd/fly_orgs_list)	 - Lists organizations for current user
+* [invite](/flyctl/cmd/fly_orgs_invite)	 - Invite a user to an organization by email
+* [list](/flyctl/cmd/fly_orgs_list)	 - List your organizations
 * [remove](/flyctl/cmd/fly_orgs_remove)	 - Remove a user from an organization
 * [replay-sources](/flyctl/cmd/fly_orgs_replay-sources)	 - Manage allowed replay source organizations
 * [show](/flyctl/cmd/fly_orgs_show)	 - Show information about an organization
@@ -31,7 +32,7 @@ fly orgs [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

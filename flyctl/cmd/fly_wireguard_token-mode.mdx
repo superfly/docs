@@ -11,6 +11,9 @@ them through the API. This setting is the local default; the agent also
 consults the wireguard-token-mode feature flag each time it builds a tunnel,
 and the flag can turn token mode on for a user whose local setting is off.
 
+The setting is saved in your flyctl config file, and the running agent is
+stopped so the next command that needs it starts one with the new setting.
+
 
 ## Usage
 ```
@@ -24,10 +27,10 @@ fly wireguard token-mode [enable|disable] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections

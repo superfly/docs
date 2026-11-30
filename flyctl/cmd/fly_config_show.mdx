@@ -3,8 +3,10 @@ title: fly config show
 source_url: https://docs.fly.io/flyctl/cmd/fly_config_show
 ---
 
-Show an application's configuration. The configuration is presented by default
-in JSON format. The configuration data is retrieved from the Fly service.
+Print the app's configuration as JSON, or as YAML or TOML with --yaml or
+--toml. By default it shows the configuration of the app's current
+deployment; --local parses and shows the local fly.toml instead. To write
+the deployed configuration to a file, use `fly config save`.
 
 ## Usage
 ```
@@ -23,7 +25,7 @@ fly config show [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

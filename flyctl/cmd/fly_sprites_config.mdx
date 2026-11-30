@@ -1,0 +1,34 @@
+---
+title: fly sprites config
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_config
+---
+
+Show a sprite's URL authentication, private access setting and labels.
+Use 'fly sprites config update' to change them.
+
+
+## Usage
+```
+fly sprites config [flags] [sprite-name]
+```
+## Available Commands
+* [update](/flyctl/cmd/fly_sprites_config_update)	 - Update a sprite's configuration
+
+## Options
+
+```
+  -h, --help            help for config
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

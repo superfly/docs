@@ -3,7 +3,9 @@ title: fly settings analytics disable
 source_url: https://docs.fly.io/flyctl/cmd/fly_settings_analytics_disable
 ---
 
-Disable analytics
+Stop fly from sending anonymized usage analytics from this computer, and
+save the setting in your fly config file. The `FLY_SEND_METRICS`
+environment variable, when set, overrides it.
 
 ## Usage
 ```
@@ -17,7 +19,7 @@ fly settings analytics disable [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

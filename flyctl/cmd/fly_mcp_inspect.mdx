@@ -3,7 +3,16 @@ title: fly mcp inspect
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_inspect
 ---
 
-[experimental] Inspect a MCP stdio server
+Open the MCP Inspector, a tool for testing and debugging MCP servers,
+connected to a remote MCP server through `fly mcp proxy`. The Inspector
+runs through `npx`, which needs Node.js installed.
+
+The URL and bearer token are read from an entry in an MCP client config
+file, chosen with `--server` and one client flag (such as `--claude`).
+Leave either out and it is picked as described in `fly mcp remove --help`.
+Flags such as `--url` and `--bearer-token` override the values in the
+entry. For a server that uses HTTP basic auth, pass `--user` and
+`--password`.
 
 
 ## Usage
@@ -37,10 +46,10 @@ fly mcp inspect [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

@@ -3,7 +3,17 @@ title: fly mcp wrap
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_wrap
 ---
 
-[experimental] Wrap an MCP stdio program. Options passed after double dashes ("--") will be passed to the MCP program. If user is specified, HTTP authentication will be required.
+Start a stdio MCP program and serve it over HTTP on all interfaces at
+`--port` (8080 by default). Name the program with `--mcp`, or put it
+and its arguments after "--". `fly mcp launch` uses this as the entry
+point of the Machines it deploys.
+
+Requests must carry the bearer token if one is set, or else HTTP basic auth
+if a user is set; with neither, requests are not authenticated. The
+FLY_MCP_BEARER_TOKEN, FLY_MCP_USER and FLY_MCP_PASSWORD environment variables
+take precedence over the matching flags. With `--private` (or
+FLY_MCP_PRIVATE set), requests arriving through the Fly proxy from outside
+the private network are rejected.
 
 
 ## Usage
@@ -13,21 +23,21 @@ fly mcp wrap [flags]
 ## Options
 
 ```
-      --bearer-token string   Bearer token to authenticate with. Defaults to the value of the FLY_MCP_BEARER_TOKEN environment variable.
+      --bearer-token string   Bearer token to authenticate with. Ignored when FLY_MCP_BEARER_TOKEN is set.
   -h, --help                  help for wrap
   -m, --mcp string            Path to the stdio MCP program to be wrapped.
-      --password string       Password to authenticate with. Defaults to the value of the FLY_MCP_PASSWORD environment variable.
+      --password string       Password to authenticate with. Ignored when FLY_MCP_PASSWORD is set.
   -p, --port int              Port to listen on. (default 8080)
       --private               Use private networking.
-      --user string           User to authenticate with. Defaults to the value of the FLY_MCP_USER environment variable.
+      --user string           User to authenticate with. Ignored when FLY_MCP_USER is set.
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

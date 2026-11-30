@@ -1,0 +1,32 @@
+---
+title: fly sprites url
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_url
+---
+
+Show a sprite's always-on HTTP URL and who may reach it.
+
+To change who may reach it, use 'fly sprites config update --url-auth'.
+
+
+## Usage
+```
+fly sprites url [flags] [sprite-name]
+```
+## Options
+
+```
+  -h, --help            help for url
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

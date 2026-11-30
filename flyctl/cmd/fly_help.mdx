@@ -3,64 +3,80 @@ title: fly
 source_url: https://docs.fly.io/flyctl/cmd/fly_help
 ---
 
-This is flyctl, the Fly.io command line interface.
+flyctl (fly) is the command line interface for Fly.io: create, deploy and
+run apps, Machines, volumes, databases and the rest of your Fly.io resources.
+
+To get started, log in with `fly auth login` (or create an account with
+`fly auth signup`), then run `fly launch` in your project's directory to
+create an app and deploy it. Deploy later changes with `fly deploy`.
+
+In CI and other places without a browser, set `FLY_API_TOKEN` to a token from
+`fly tokens create deploy`. An exported `FLY_ACCESS_TOKEN` takes
+precedence; if it's empty, `FLY_API_TOKEN` is ignored.
+
+Most commands that ask for confirmation take `--yes` to skip it, and many
+take `--json` for machine-readable output. Setting `FLY_NO_PROMPT=1` turns
+prompts off, even in a terminal: commands that need an answer fail, but some
+go ahead with their default instead, so pass the flags for choices that
+matter.
 
 ## Usage
 ```
 fly [flags]
 ```
 ## Available Commands
-* [agent](/flyctl/cmd/fly_agent)	 - Commands that manage the Fly agent, a background process that manages flyctl wireguard connections
-* [apps](/flyctl/cmd/fly_apps)	 - Manage apps.
+* [agent](/flyctl/cmd/fly_agent)	 - Manage the Fly agent, the background WireGuard process
+* [apps](/flyctl/cmd/fly_apps)	 - Manage Fly apps
 * [auth](/flyctl/cmd/fly_auth)	 - Manage authentication
 * [certs](/flyctl/cmd/fly_certs)	 - Manage certificates
 * [checks](/flyctl/cmd/fly_checks)	 - Manage health checks
 * [config](/flyctl/cmd/fly_config)	 - Manage an app's configuration
 * [console](/flyctl/cmd/fly_console)	 - Run a console in a new or existing machine
 * [consul](/flyctl/cmd/fly_consul)	 - Enable and manage Consul clusters
-* [dashboard](/flyctl/cmd/fly_dashboard)	 - Open web browser on Fly Web UI for this app
-* [deploy](/flyctl/cmd/fly_deploy)	 - Deploy Fly applications
+* [dashboard](/flyctl/cmd/fly_dashboard)	 - Open the app's dashboard in a browser
+* [deploy](/flyctl/cmd/fly_deploy)	 - Deploy an app
 * [dig](/flyctl/cmd/fly_dig)	 - Make DNS requests against Fly.io's internal DNS server
 * [docs](/flyctl/cmd/fly_docs)	 - View Fly documentation
-* [doctor](/flyctl/cmd/fly_doctor)	 - The DOCTOR command allows you to debug your Fly environment
+* [doctor](/flyctl/cmd/fly_doctor)	 - Check your flyctl setup and connection to Fly.io
 * [extensions](/flyctl/cmd/fly_extensions)	 - Provision and manage extensions for Fly apps
 * [feedback](/flyctl/cmd/fly_feedback)	 - Send feedback to Fly.io
-* [image](/flyctl/cmd/fly_image)	 - Manage app image
-* [incidents](/flyctl/cmd/fly_incidents)	 - Show incidents
+* [image](/flyctl/cmd/fly_image)	 - Show and update the image an app's Machines run
+* [incidents](/flyctl/cmd/fly_incidents)	 - Show Fly.io incidents that may affect your apps
 * [ips](/flyctl/cmd/fly_ips)	 - Manage IP addresses for apps
-* [jobs](/flyctl/cmd/fly_jobs)	 - Show jobs at Fly.io
-* [launch](/flyctl/cmd/fly_launch)	 - Create and configure a new app from source code or a Docker image
+* [jobs](/flyctl/cmd/fly_jobs)	 - Show where to find jobs at Fly.io
+* [launch](/flyctl/cmd/fly_launch)	 - Create and configure a new app from source or a Docker image
 * [logs](/flyctl/cmd/fly_logs)	 - View app logs
-* [machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
-* [mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines
+* [mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers
 * [mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters
-* [orgs](/flyctl/cmd/fly_orgs)	 - Commands for managing Fly organizations
+* [orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations
 * [ping](/flyctl/cmd/fly_ping)	 - Test connectivity with ICMP ping messages
-* [platform](/flyctl/cmd/fly_platform)	 - Fly platform information
-* [postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
-* [proxy](/flyctl/cmd/fly_proxy)	 - Proxies connections to a Fly Machine.
-* [redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [platform](/flyctl/cmd/fly_platform)	 - Show Fly.io platform information
+* [postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters
+* [proxy](/flyctl/cmd/fly_proxy)	 - Proxy a local port to a Fly Machine or private network host
+* [redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases
 * [releases](/flyctl/cmd/fly_releases)	 - List app releases
 * [scale](/flyctl/cmd/fly_scale)	 - Scale app resources
-* [secrets](/flyctl/cmd/fly_secrets)	 - Manage application secrets with the set and unset commands.
-* [services](/flyctl/cmd/fly_services)	 - Show the application's services
+* [secrets](/flyctl/cmd/fly_secrets)	 - Manage app secrets
+* [services](/flyctl/cmd/fly_services)	 - Show an app's services
 * [settings](/flyctl/cmd/fly_settings)	 - Manage flyctl settings
 * [setup](/flyctl/cmd/fly_setup)	 - Prepare this machine to use Fly from a coding agent
-* [sftp](/flyctl/cmd/fly_sftp)	 - Get or put files from a remote VM.
+* [sftp](/flyctl/cmd/fly_sftp)	 - Transfer files to and from a Machine over SFTP
 * [skills](/flyctl/cmd/fly_skills)	 - Manage the Fly agent skills installed into local coding agents
+* [sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents
 * [ssh](/flyctl/cmd/fly_ssh)	 - Use SSH to log into or run commands on Machines
 * [status](/flyctl/cmd/fly_status)	 - Show app status
 * [storage](/flyctl/cmd/fly_storage)	 - Provision and manage Tigris object storage buckets
-* [synthetics](/flyctl/cmd/fly_synthetics)	 - Synthetic monitoring
+* [synthetics](/flyctl/cmd/fly_synthetics)	 - Commands for Fly.io synthetic monitoring
 * [tokens](/flyctl/cmd/fly_tokens)	 - Manage Fly.io API tokens
-* [version](/flyctl/cmd/fly_version)	 - Show version information for the flyctl command
-* [volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes.
-* [wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [version](/flyctl/cmd/fly_version)	 - Show the flyctl version
+* [volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes
+* [wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections
 
 ## Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
   -h, --help                  help for fly
       --verbose               Verbose output

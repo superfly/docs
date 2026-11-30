@@ -3,8 +3,9 @@ title: fly postgres config
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_config
 ---
 
-Show and manage Postgres configuration.
-
+Show and change a set of Postgres settings on a Fly Postgres cluster, such
+as max_connections, shared_buffers and work_mem. Start with
+`fly postgres config show`, then change values with `fly postgres config update`.
 
 ## Usage
 ```
@@ -12,7 +13,7 @@ fly postgres config [command] [flags]
 ```
 ## Available Commands
 * [show](/flyctl/cmd/fly_postgres_config_show)	 - Show Postgres configuration
-* [update](/flyctl/cmd/fly_postgres_config_update)	 - Update Postgres configuration.
+* [update](/flyctl/cmd/fly_postgres_config_update)	 - Update Postgres configuration
 
 ## Options
 
@@ -22,10 +23,10 @@ fly postgres config [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

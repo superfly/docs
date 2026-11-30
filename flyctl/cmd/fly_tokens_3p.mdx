@@ -3,12 +3,19 @@ title: fly tokens 3p
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_3p
 ---
 
-Add, manage, and discharge third-party tokens for a Fly.io API token.
-The token to be manipulated may either be passed in the -t argument or in FLY_API_TOKEN.
-Third-party caveats rely on a secret shared with between the third party and the
-author of the caveat. Pass this secret with --secret, --secret-file, or through the
-TOKEN_3P_SHARED_SECRET variable.
+Add third-party caveats to a Fly.io API token and work with their
+discharge tokens. A token with a third-party caveat only works when it
+carries a discharge token from the third-party service named by the
+caveat's `--location` URL. All subcommands work locally and print their
+result to stdout.
 
+The token to change is the one fly is using, normally passed with `-t`
+or `FLY_API_TOKEN`. Third-party caveats rely on a base64 secret shared
+between the third party and the caveat's author. Pass it with
+`--secret-file` or `TOKEN_3P_SHARED_SECRET` (preferred) or `--secret`.
+
+The usual flow is `add`, then `ticket`, then `discharge` (run by
+the third party), then `add-discharge`.
 
 ## Usage
 ```
@@ -28,7 +35,7 @@ fly tokens 3p [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

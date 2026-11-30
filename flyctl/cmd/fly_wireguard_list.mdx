@@ -3,7 +3,11 @@ title: fly wireguard list
 source_url: https://docs.fly.io/flyctl/cmd/fly_wireguard_list
 ---
 
-List all WireGuard peer connections
+List the WireGuard peers of an organization with their name, region and peer
+IP. Pass the organization slug as the argument. Without it, `FLY_ORG` is
+used if set; otherwise you pick one from a list, or your personal
+organization is used if it's the only one you belong to. Use `--json` for
+machine-readable output.
 
 ## Usage
 ```
@@ -18,10 +22,10 @@ fly wireguard list [org] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections

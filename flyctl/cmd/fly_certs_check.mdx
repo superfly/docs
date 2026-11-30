@@ -3,8 +3,11 @@ title: fly certs check
 source_url: https://docs.fly.io/flyctl/cmd/fly_certs_check
 ---
 
-Shows detailed certificate information and checks the DNS configuration
-for the specified hostname.
+Ask the platform to check a hostname's certificates and DNS, then show
+each certificate's status and any validation problems with suggested
+fixes. If no certificate is active yet, fly prints the TXT record to add
+when ownership still needs verifying, or points you to
+`fly certs setup` for DNS instructions. Run it again after changing DNS.
 
 ## Usage
 ```
@@ -21,7 +24,7 @@ fly certs check <hostname> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

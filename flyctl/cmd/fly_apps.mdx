@@ -4,21 +4,23 @@ sidebarTitle: "Manage Apps (apps)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_apps
 ---
 
-Manage your Fly applications.
+Create, list, restart, move and destroy Fly apps. Run `fly apps list` to see
+the apps you can access, or `fly launch` to create and deploy a new app from
+source code.
 
 ## Usage
 ```
 fly apps [command] [flags]
 ```
 ## Available Commands
-* [create](/flyctl/cmd/fly_apps_create)	 - Create a new application.
-* [destroy](/flyctl/cmd/fly_apps_destroy)	 - Permanently destroy one or more apps.
+* [create](/flyctl/cmd/fly_apps_create)	 - Create a new app
+* [destroy](/flyctl/cmd/fly_apps_destroy)	 - Permanently destroy one or more apps
 * [errors](/flyctl/cmd/fly_apps_errors)	 - View application errors on Sentry.io
-* [list](/flyctl/cmd/fly_apps_list)	 - List applications.
-* [move](/flyctl/cmd/fly_apps_move)	 - Move an app to another organization.
-* [open](/flyctl/cmd/fly_apps_open)	 - Open browser to current deployed application
+* [list](/flyctl/cmd/fly_apps_list)	 - List apps
+* [move](/flyctl/cmd/fly_apps_move)	 - Move an app to another organization
+* [open](/flyctl/cmd/fly_apps_open)	 - Open the app's URL in a browser
 * [releases](/flyctl/cmd/fly_apps_releases)	 - List app releases
-* [restart](/flyctl/cmd/fly_apps_restart)	 - Restart an application.
+* [restart](/flyctl/cmd/fly_apps_restart)	 - Restart an app's running Machines
 
 ## Options
 
@@ -28,7 +30,7 @@ fly apps [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

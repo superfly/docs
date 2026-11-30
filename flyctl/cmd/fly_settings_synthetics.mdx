@@ -3,7 +3,14 @@ title: fly settings synthetics
 source_url: https://docs.fly.io/flyctl/cmd/fly_settings_synthetics
 ---
 
-Control synthetics agent execution
+Show whether the synthetics agent is enabled. When enabled, the
+background fly agent runs HTTP checks against Fly.io infrastructure
+endpoints on request from Fly.io and reports the results, to help monitor
+the platform. It's on by default and never runs in CI.
+
+Change the setting with `fly settings synthetics enable` or
+`fly settings synthetics disable`. The `FLY_SYNTHETICS_AGENT` environment
+variable, when set, overrides the saved setting.
 
 ## Usage
 ```
@@ -21,7 +28,7 @@ fly settings synthetics [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

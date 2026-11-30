@@ -1,0 +1,33 @@
+---
+title: fly sprites checkpoint create
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_checkpoint_create
+---
+
+Save the sprite's current writable filesystem state as a new checkpoint,
+which 'fly sprites restore' can roll back to later. Use --comment to say what
+the checkpoint holds.
+
+
+## Usage
+```
+fly sprites checkpoint create [flags]
+```
+## Options
+
+```
+      --comment string   A comment describing this checkpoint
+  -h, --help             help for create
+  -j, --json             JSON output
+  -o, --org string       The target Fly.io organization
+  -s, --sprite string    The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites checkpoint](/flyctl/cmd/fly_sprites_checkpoint)	 - Save and restore a sprite's filesystem state

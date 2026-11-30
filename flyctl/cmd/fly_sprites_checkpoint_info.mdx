@@ -1,0 +1,36 @@
+---
+title: fly sprites checkpoint info
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_checkpoint_info
+---
+
+Show when a checkpoint was created, its comment, and the history of
+versions it was built from.
+
+
+## Usage
+```
+fly sprites checkpoint info [flags] <version-id>
+```
+## Examples
+
+```
+  fly sprites checkpoint info v2
+```
+## Options
+
+```
+  -h, --help            help for info
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites checkpoint](/flyctl/cmd/fly_sprites_checkpoint)	 - Save and restore a sprite's filesystem state

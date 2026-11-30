@@ -3,8 +3,9 @@ title: fly postgres list
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_list
 ---
 
-List postgres clusters
-
+List the Fly Postgres apps in all of your organizations, with each app's
+owner, status and latest deploy. This doesn't include Managed Postgres
+clusters; for those, use `fly mpg list`.
 
 ## Usage
 ```
@@ -19,10 +20,10 @@ fly postgres list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

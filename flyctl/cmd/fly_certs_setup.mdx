@@ -3,8 +3,11 @@ title: fly certs setup
 source_url: https://docs.fly.io/flyctl/cmd/fly_certs_setup
 ---
 
-Shows setup instructions for configuring DNS records for a certificate.
-Takes hostname as a parameter to show the setup instructions for that certificate.
+Show the DNS records you can create to point a hostname at the app and
+get its certificate validated: A and AAAA records, a CNAME alternative, the
+ACME DNS challenge record and the ownership TXT record, with notes on when
+each is needed. Run it after adding the hostname with `fly certs add`
+or `fly certs import`.
 
 ## Usage
 ```
@@ -21,7 +24,7 @@ fly certs setup <hostname> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

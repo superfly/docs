@@ -3,8 +3,16 @@ title: fly machine create
 source_url: https://docs.fly.io/flyctl/cmd/fly_machine_create
 ---
 
-Create, but don't start, a machine
+Create a new Fly Machine from a container image without starting it. It
+takes the same arguments as `fly machine run`: the image is a registry
+reference, or "." to build the Dockerfile in the working directory, or the
+one set by `--dockerfile` or `fly.toml`. Any image argument that starts with
+"." or "/" builds from the working directory, whatever path it names.
+Arguments after the image become the machine's command.
 
+The machine goes into the app from `--app`, `FLY_APP` or `fly.toml`. With no
+app, or an app that doesn't exist yet, fly asks whether to create one; this
+needs a terminal. Start the machine later with `fly machine start`.
 
 ## Usage
 ```
@@ -59,10 +67,10 @@ fly machine create <image> [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

@@ -3,7 +3,8 @@ title: fly jobs
 source_url: https://docs.fly.io/flyctl/cmd/fly_jobs
 ---
 
-Show jobs at Fly.io, including maybe ones you should apply to
+Print a short description of engineering work at Fly.io and where to find
+open roles. `fly jobs open` opens the jobs page in your browser.
 
 ## Usage
 ```
@@ -20,7 +21,7 @@ fly jobs [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

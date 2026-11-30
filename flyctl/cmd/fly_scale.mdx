@@ -4,7 +4,10 @@ sidebarTitle: "Scaling Apps (scale)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_scale
 ---
 
-Scale application resources
+Change how many Machines an app runs and how big they are. Use
+`fly scale count` to add or remove Machines, `fly scale vm` and
+`fly scale memory` to resize them, and `fly scale show` to see the
+current size and count of each process group.
 
 ## Usage
 ```
@@ -14,7 +17,7 @@ fly scale [command] [flags]
 * [count](/flyctl/cmd/fly_scale_count)	 - Change an app's VM count to the given value
 * [memory](/flyctl/cmd/fly_scale_memory)	 - Set VM memory
 * [show](/flyctl/cmd/fly_scale_show)	 - Show current resources
-* [vm](/flyctl/cmd/fly_scale_vm)	 - Change an app's VM to a named size (eg. shared-cpu-1x, performance-1x, performance-2x...)
+* [vm](/flyctl/cmd/fly_scale_vm)	 - Change an app's VM to a named size
 
 ## Options
 
@@ -24,7 +27,7 @@ fly scale [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

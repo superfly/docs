@@ -3,7 +3,12 @@ title: fly redis destroy
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_destroy
 ---
 
-Permanently destroy an Upstash Redis database
+Permanently destroy the Upstash Redis database given by name as the
+argument. This can't be undone.
+
+You're asked to confirm first. Pass `--yes` to skip the prompt; without
+a terminal, `--yes` is required. Find database names with
+`fly redis list`.
 
 ## Usage
 ```
@@ -18,10 +23,10 @@ fly redis destroy <name> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

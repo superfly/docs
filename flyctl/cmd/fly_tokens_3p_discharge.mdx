@@ -3,8 +3,12 @@ title: fly tokens 3p discharge
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_3p_discharge
 ---
 
-Given the ticket for a third-party caveat, generate the discharge token
-that satisfies the caveat.
+Generate the discharge token for a third-party caveat from its ticket
+(`--ticket`) and print it in base64. This is the third party's side of
+the exchange and requires the shared secret and the caveat's `--location`.
+
+Fails if the ticket contains caveats that the third party must check; those
+need to be discharged through the service's API instead.
 
 ## Usage
 ```
@@ -22,7 +26,7 @@ fly tokens 3p discharge [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

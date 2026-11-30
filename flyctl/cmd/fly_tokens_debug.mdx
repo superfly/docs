@@ -3,10 +3,12 @@ title: fly tokens debug
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_debug
 ---
 
-Decode and print a Fly.io API token. The token to be
-				debugged may either be passed in the -t argument or in FLY_API_TOKEN.
-				See https://github.com/superfly/macaroon for details Fly.io macaroon
-				tokens.
+Decode a Fly.io API token and print its contents, including caveats, as
+JSON. This happens locally, with no API call.
+
+The token to decode is the one fly is using, normally passed with `-t`
+or `FLY_API_TOKEN`. See https://github.com/superfly/macaroon for details
+on Fly.io macaroon tokens.
 
 ## Usage
 ```
@@ -21,7 +23,7 @@ fly tokens debug [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

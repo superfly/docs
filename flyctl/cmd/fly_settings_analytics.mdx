@@ -3,7 +3,12 @@ title: fly settings analytics
 source_url: https://docs.fly.io/flyctl/cmd/fly_settings_analytics
 ---
 
-Control anonymized analytics collection
+Show whether fly sends anonymized usage analytics to Fly.io. Analytics
+are on by default. Change the setting with
+`fly settings analytics enable` or `fly settings analytics disable`.
+
+The `FLY_SEND_METRICS` environment variable, when set, overrides the saved
+setting.
 
 ## Usage
 ```
@@ -21,7 +26,7 @@ fly settings analytics [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

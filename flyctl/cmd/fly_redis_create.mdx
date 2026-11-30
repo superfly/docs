@@ -3,7 +3,27 @@ title: fly redis create
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_create
 ---
 
-Create an Upstash Redis database
+Create an Upstash Redis database in an organization. In a terminal, you're
+asked for the organization (from `--org` or `FLY_ORG` if set, or your
+personal organization if it's your only one), a name (blank generates one),
+the primary region (from `--region` or `FLY_REGION` if set), whether to
+enable eviction and ProdPack ($200/mo), and optional replica regions. On
+fixed-price plans you're also asked about auto-upgrade.
+
+The plan defaults to pay-as-you-go; pass `--plan` to choose another, and
+see `fly redis plans` for the options. Legacy plans can't be used for
+new databases.
+
+To skip every prompt in a terminal, pass `--org`, `--name`, `--region`,
+`--enable-eviction` or `--disable-eviction`, `--enable-prodpack` (or
+`--enable-prodpack=false`), and `--replica-regions` or `--no-replicas`. On a
+fixed-price plan, also pass `--enable-auto-upgrade` (or
+`--enable-auto-upgrade=false`).
+
+Without a terminal, only the region is required, plus the organization
+unless your personal organization is your only one. The name is generated if you don't pass one, and eviction, auto-upgrade,
+ProdPack and replicas are off unless you turn them on with flags. When the
+database is ready, its connection URL is printed.
 
 ## Usage
 ```
@@ -27,10 +47,10 @@ fly redis create [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

@@ -3,7 +3,16 @@ title: fly volumes extend
 source_url: https://docs.fly.io/flyctl/cmd/fly_volumes_extend
 ---
 
-Extend a volume to the specified size. Most Machines don't require a restart after extending a volume. Some older Machines get a message to manually restart the Machine to increase the size of the file system.
+Grow a Fly Volume to the size given by `--size`, which is required. Give a
+size in gigabytes (such as 20) or with units (such as 20gb), or prefix it
+with + to add to the current size (such as +10). With no volume ID, you pick
+a volume of the app from a list in a terminal; without a terminal, the ID is
+required. The app comes from `--app`, `FLY_APP` or
+fly.toml, even when you pass a volume ID.
+
+Most machines see the new size without a restart. If a machine needs one,
+fly says so; stop and start it with `fly machine stop` and
+`fly machine start`.
 
 ## Usage
 ```
@@ -22,10 +31,10 @@ fly volumes extend <volume id> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes.
+* [fly volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes

@@ -1,0 +1,38 @@
+---
+title: fly sprites checkpoint
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_checkpoint
+---
+
+Manage checkpoints, which capture a sprite's writable filesystem overlay.
+
+Restoring a checkpoint replaces the current filesystem state with the
+checkpoint's and restarts the sprite's environment. Create a checkpoint first
+if you have work you want to keep.
+
+
+## Usage
+```
+fly sprites checkpoint [command] [flags]
+```
+## Available Commands
+* [create](/flyctl/cmd/fly_sprites_checkpoint_create)	 - Create a checkpoint
+* [delete](/flyctl/cmd/fly_sprites_checkpoint_delete)	 - Delete a checkpoint
+* [info](/flyctl/cmd/fly_sprites_checkpoint_info)	 - Show a checkpoint's details
+* [list](/flyctl/cmd/fly_sprites_checkpoint_list)	 - List checkpoints
+* [restore](/flyctl/cmd/fly_sprites_checkpoint_restore)	 - Restore from a checkpoint
+
+## Options
+
+```
+  -h, --help   help for checkpoint
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

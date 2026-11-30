@@ -3,8 +3,12 @@ title: fly postgres backup list
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_backup_list
 ---
 
-List backups
+List the backups of a Fly Postgres cluster. The Postgres app comes from
+--app, FLY_APP or fly.toml. It works only on clusters managed by repmgr
+(Flex), the default for `fly postgres create`, and only after
+`fly postgres backup enable`.
 
+Restore one into a new cluster with `fly postgres backup restore`.
 
 ## Usage
 ```
@@ -20,10 +24,10 @@ fly postgres backup list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres backup](/flyctl/cmd/fly_postgres_backup)	 - Backup commands
+* [fly postgres backup](/flyctl/cmd/fly_postgres_backup)	 - Manage Fly Postgres backups
