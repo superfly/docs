@@ -42,6 +42,8 @@ Once you confirm your settings, the launcher will:
 
 If your organization is on the [Free plan](/about/free-plan), `fly launch --db=mpg` can't create the cluster: launch uses the Basic plan, and the Free plan includes only the \$4 [Developer plan](/postgres/developer-plan). Instead, run `fly launch --no-db --no-deploy`, create a Developer plan cluster with `fly mpg create --plan dev-256`, [attach it](/postgres/create-and-connect) with `fly mpg attach <CLUSTER_ID>`, and then run `fly deploy`.
 
+If your app needs Redis later (for example, as a Celery broker), `fly redis create` provisions an [Upstash Redis](/upstash/redis) database in your Fly.io organization. Its usage is billed on your Fly.io bill, so you don't need a separate Redis provider.
+
 ## Dockerfile and fly.toml
 
 The `fly launch` command creates two new files in the project that are automatically configured: `Dockerfile` and `fly.toml`.
