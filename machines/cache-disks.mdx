@@ -18,8 +18,7 @@ Fly.io makes a best effort to keep a cache disk's contents across Machine stops,
 | Created and managed | With the Machine | In the Machine config | Separately, with `fly volumes` |
 | IOPS and bandwidth | Image layer: 2,000 IOPS, 8 MiB/s. Writes: same as volumes | [Same as volumes](/volumes/overview#volume-limits) | [By Machine size](/volumes/overview#volume-limits) |
 | Max size | Depends on image | 50 GiB | 500GB |
-
-{/* TODO: add a billing row once pricing is set. */}
+| Billing | \$0.15/GB-month, only while the Machine is stopped or suspended | \$0.12/GB-month of provisioned size, only while the Machine is stopped or suspended | \$0.15/GB-month of provisioned size, all the time |
 
 ## What happens to the data
 
@@ -71,7 +70,7 @@ Add a `[[cache_disk]]` section to your app's `fly.toml`, then run `fly deploy`:
 
 Each Machine can have only one cache disk, so a process group can match only one `[[cache_disk]]` entry. To remove the cache disk, delete the section and deploy again.
 
-{/* TODO: add the minimum flyctl version once a release includes flyctl#5469. */}
+The `[[cache_disk]]` section needs flyctl v0.5.12 or later.
 
 ## Add a cache disk with flyctl
 
@@ -82,6 +81,8 @@ fly machine update <machine-id> --cache-disk-size 1gb --cache-disk-path /cache
 ```
 
 To resize an existing cache disk, pass only `--cache-disk-size`. To remove it, set `--cache-disk-size 0`.
+
+These flags need flyctl v0.5.12 or later.
 
 ## Add a cache disk with the Machines API
 
@@ -120,7 +121,9 @@ See the [`fly.MachineCacheDrive`](/api/machines/models#fly-machinecachedrive) re
 
 ## Pricing
 
-{/* TODO: pricing not decided yet. Add it here and in /about/pricing. */}
+A cache disk costs \$0.12/GB per month, billed on its provisioned size, not the data on it. It's free while the Machine is running. You pay only while the Machine is stopped or suspended, the same way the root file system is billed.
+
+A cache disk keeps data across stops more cheaply than a volume, which is billed all the time at \$0.15/GB per month. See [Fly.io resource pricing](/about/pricing) for all rates.
 
 ## Related
 

@@ -27,6 +27,7 @@ Monthly Machine prices assume 30 days of continuous runtime. Machines are billed
 | Additional Machine RAM | \$6.00/GB/month | RAM added beyond the amount included with the CPU preset |
 | Stopped or suspended Machine | \$0.15/GB/month of rootfs | Only the Machine's root file system is billed while it's stopped |
 | Volume | \$0.15/GB/month | Based on provisioned capacity, including while detached or attached to a stopped Machine |
+| [Cache disk](/machines/cache-disks) | \$0.12/GB/month | Based on provisioned size, only while the Machine is stopped or suspended |
 | Volume snapshots | \$0.08/GB/month | First 10GB free each month. Based on data stored, not provisioned volume size |
 | Dedicated IPv4 address | \$2/month | Optional. Apps get a shared IPv4 address and IPv6 addresses at no charge |
 | Static egress IP | \$0.005/hour (~\$3.60/month) | Optional |
@@ -175,6 +176,10 @@ Current pricing for Managed Postgres plans and storage is available [here](/post
 [Volume billing](/about/billing#volume-billing) is pro-rated to the hour.
 
 You'll be charged for volumes that you create, whether they are attached to a Machine or not, including when an attached Machine is stopped.
+
+### Cache disks
+
+A [cache disk](/machines/cache-disks) is local scratch storage attached to one Machine. It costs \$0.12/GB per month, billed on its provisioned size. It's free while the Machine is running, and billed only while the Machine is stopped or suspended.
 
 ### Volume Snapshots
 
