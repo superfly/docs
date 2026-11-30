@@ -990,6 +990,10 @@ The persistence of the root filesystem across restarts and updates. Valid values
 - `restart`: The root filesystem is persisted across restarts, but not across updates.
 - `always`: The root filesystem is persisted across restarts and updates.
 
+Data kept with `restart` or `always` counts toward the Machine's rootfs size, which is [billed while the Machine is stopped or suspended](/about/billing#machine-billing).
+
+{/* TODO: once docs#2655 merges, suggest a cache disk (/machines/cache-disks) for large data kept across restarts. Rian: "cache disk is preferred over persist_rootfs=restart/always". */}
+
 ### `processes`
 
 Optionally, you can specify a list of [processes](#the-processes-section) to limit by process group. You can even specify two different `[[vm]]` sections to have different compute requirements per process group. Note the need to use double brackets if there are multiple `[[vm]]` sections defined.

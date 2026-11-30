@@ -40,6 +40,12 @@ For example, a Machine described in your dashboard as "shared-1x-cpu@1024MB" is 
 
 Stopped and suspended Machines are billed based on their root file system (rootfs) usage per second (the time they spend in the `stopped` or `suspended` state) by \$0.15 per GB per month.
 
+A Machine's rootfs size is the uncompressed size of its image, plus any data the Machine wrote on top of the image that's still kept while it's stopped. Writes are normally discarded when a Machine stops, so they only count if you've set [`persist_rootfs`](/reference/configuration#persist_rootfs) to `restart` or `always`. To see a Machine's rootfs size, run `fly machine status <machine-id>` or open the Machine in the dashboard.
+
+<Note>
+Charges for the rootfs of stopped and suspended Machines start on February 1, 2027, and first appear on your March 2027 invoice. Until then, the [Cost Explorer](https://fly.io/dashboard/personal/billing/cost-explorer) shows a preview of these charges so you can see what you'd pay.
+</Note>
+
 For example, a Machine described in your dashboard as having 1GB of rootfs stopped for 10 days in the entire month will cost \$0.05. If you have 3 stopped Machines of 1GB rootfs each stopped for 30 days it will cost \$0.45 (\$0.15 x 3).
 
 ---
