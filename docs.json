@@ -1265,6 +1265,60 @@
                             ]
                           },
                           {
+                            "group": "fly sprites",
+                            "root": "flyctl/cmd/fly_sprites",
+                            "pages": [
+                              "flyctl/cmd/fly_sprites_api",
+                              "flyctl/cmd/fly_sprites_attach",
+                              {
+                                "group": "fly sprites checkpoint",
+                                "root": "flyctl/cmd/fly_sprites_checkpoint",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_checkpoint_create",
+                                  "flyctl/cmd/fly_sprites_checkpoint_delete",
+                                  "flyctl/cmd/fly_sprites_checkpoint_info",
+                                  "flyctl/cmd/fly_sprites_checkpoint_list",
+                                  "flyctl/cmd/fly_sprites_checkpoint_restore"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites config",
+                                "root": "flyctl/cmd/fly_sprites_config",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_config_update"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_console",
+                              "flyctl/cmd/fly_sprites_create",
+                              "flyctl/cmd/fly_sprites_destroy",
+                              "flyctl/cmd/fly_sprites_exec",
+                              {
+                                "group": "fly sprites file",
+                                "root": "flyctl/cmd/fly_sprites_file",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_file_edit",
+                                  "flyctl/cmd/fly_sprites_file_pull",
+                                  "flyctl/cmd/fly_sprites_file_push"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_info",
+                              "flyctl/cmd/fly_sprites_list",
+                              "flyctl/cmd/fly_sprites_proxy",
+                              "flyctl/cmd/fly_sprites_restore",
+                              {
+                                "group": "fly sprites sessions",
+                                "root": "flyctl/cmd/fly_sprites_sessions",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_sessions_attach",
+                                  "flyctl/cmd/fly_sprites_sessions_kill",
+                                  "flyctl/cmd/fly_sprites_sessions_list"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_url",
+                              "flyctl/cmd/fly_sprites_use"
+                            ]
+                          },
+                          {
                             "group": "fly ssh",
                             "root": "flyctl/cmd/fly_ssh",
                             "pages": [
