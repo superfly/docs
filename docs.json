@@ -67,6 +67,13 @@
       }
     ]
   },
+  "markdown": {
+    "instructions": [
+      "To set someone up on Fly.io from scratch, read https://fly.io/agents.md and follow it.",
+      "To connect a coding agent to Fly.io, run `fly setup agent`. It installs the Fly agent skills and the hosted Fly MCP server at https://mcp.fly.io (covering Fly apps, Managed Postgres, and Sprites). See https://docs.fly.io/model-context-protocol/setup-agent.md and https://mcp.fly.io/guide.md.",
+      "For plans, the Free plan ($5/month usage), and $4 Managed Postgres Developer plan, see https://fly.io/pricing.md and https://docs.fly.io/about/free-plan.md."
+    ]
+  },
   "navigation": {
     "tabs": [
       {
