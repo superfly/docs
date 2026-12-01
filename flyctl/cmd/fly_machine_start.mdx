@@ -12,7 +12,9 @@ The command returns once each start request is accepted, unless you pass
 `--wait`, which waits up to five minutes for each machine to start and then
 for its health checks to pass. If a machine is still being created, is
 already starting or is being replaced by an update, the command waits up to
-a minute for that either way. Use `fly machine wait` or
+a minute for that either way. If a start is refused because the machine is
+stopping, `--wait` waits up to a minute for the same version to start
+without retrying the start request. Use `fly machine wait` or
 `fly machine status` to follow the machine's state.
 
 ## Usage

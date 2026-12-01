@@ -4,8 +4,9 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_machine_status
 ---
 
 Show a Fly Machine's state, image, region, size, health checks and recent
-events, in any state. With `--display-config`, print only the machine's
-config as JSON.
+events, in any state. With `--json`, print the whole machine, including its
+state, config, checks and events, as JSON. With `--display-config`, print only
+the machine's config as JSON.
 
 Pass a machine ID; the app is looked up from it unless `--app`, `FLY_APP` or
 `fly.toml` sets it. With no ID, you pick a machine of the app from a list in
@@ -21,8 +22,9 @@ fly machine status [id] [flags]
 ```
   -a, --app string       Application name
   -c, --config string    Path to application configuration file
-  -d, --display-config   Display the machine config as JSON
+  -d, --display-config   Display only the machine config as JSON, even with FLY_JSON set
   -h, --help             help for status
+  -j, --json             JSON output
 ```
 ## Global Options
 

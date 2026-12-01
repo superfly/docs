@@ -15,7 +15,8 @@ list in a terminal.
 `--app`, `--config` and `--scope app` always list the app's tokens, even
 with `--org`, which must then be the app's organization.
 
-Use the IDs with `fly tokens revoke`.
+Use the IDs with `fly tokens revoke`. With `--json`, it prints the same
+fields as a JSON array.
 
 ## Usage
 ```
@@ -27,6 +28,7 @@ fly tokens list [flags]
   -a, --app string      Application name
   -c, --config string   Path to application configuration file
   -h, --help            help for list
+  -j, --json            JSON output
   -o, --org string      The target Fly.io organization
   -s, --scope string    either 'app' or 'org'
 ```
