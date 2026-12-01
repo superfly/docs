@@ -4,7 +4,10 @@ sidebarTitle: "Manage IP addresses (ips)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_ips
 ---
 
-Commands for managing IP addresses associated with an application
+Allocate, list and release the IP addresses of an app. Public (Anycast)
+IPv4 and IPv6 addresses route internet traffic to the app's services;
+egress IPs give Machines a static outgoing address. Start with
+`fly ips list` and `fly ips allocate`.
 
 ## Usage
 ```
@@ -16,7 +19,7 @@ fly ips [command] [flags]
 * [allocate-v4](/flyctl/cmd/fly_ips_allocate-v4)	 - Allocate an IPv4 address
 * [allocate-v6](/flyctl/cmd/fly_ips_allocate-v6)	 - Allocate an IPv6 address
 * [list](/flyctl/cmd/fly_ips_list)	 - List allocated IP addresses
-* [private](/flyctl/cmd/fly_ips_private)	 - List instances private IP addresses
+* [private](/flyctl/cmd/fly_ips_private)	 - List the private IP addresses of an app's Fly Launch Machines
 * [release](/flyctl/cmd/fly_ips_release)	 - Release ingress IP addresses
 * [release-egress](/flyctl/cmd/fly_ips_release-egress)	 - Release egress IP addresses
 
@@ -28,7 +31,7 @@ fly ips [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

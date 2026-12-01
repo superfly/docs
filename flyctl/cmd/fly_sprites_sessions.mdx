@@ -1,0 +1,33 @@
+---
+title: fly sprites sessions
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_sessions
+---
+
+List, attach to, and kill the sessions running in a sprite. A session is a
+command started with 'fly sprites exec' or 'fly sprites console'.
+
+
+## Usage
+```
+fly sprites sessions [command] [flags]
+```
+## Available Commands
+* [attach](/flyctl/cmd/fly_sprites_sessions_attach)	 - Attach to a running session by ID
+* [kill](/flyctl/cmd/fly_sprites_sessions_kill)	 - Kill a running session
+* [list](/flyctl/cmd/fly_sprites_sessions_list)	 - List running sessions
+
+## Options
+
+```
+  -h, --help   help for sessions
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

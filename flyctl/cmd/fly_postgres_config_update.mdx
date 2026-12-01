@@ -3,7 +3,18 @@ title: fly postgres config update
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_config_update
 ---
 
-Update Postgres configuration.
+Change Postgres settings on a Fly Postgres cluster. The Postgres app comes
+from --app, FLY_APP or fly.toml; pass each setting to change as a flag.
+
+The new values are checked against the current settings and shown as a
+table, and you're asked to confirm. If any change needs a restart, you're
+also asked whether to restart the cluster now; the restart goes one
+machine at a time. Pass --yes to confirm both, which is required without a
+terminal.
+
+With --force, values aren't checked, you aren't asked to confirm, and the
+cluster isn't restarted, so changes that need a restart wait for
+`fly postgres restart`.
 
 ## Usage
 ```
@@ -32,10 +43,10 @@ fly postgres config update [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres config](/flyctl/cmd/fly_postgres_config)	 - Show and manage Postgres configuration.
+* [fly postgres config](/flyctl/cmd/fly_postgres_config)	 - Show and update Postgres configuration

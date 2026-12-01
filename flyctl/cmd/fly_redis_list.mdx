@@ -3,7 +3,10 @@ title: fly redis list
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_list
 ---
 
-List Upstash Redis databases for an organization
+List the Upstash Redis databases you have access to, with each one's
+organization, plan, eviction and ProdPack settings, primary region and read
+regions. Pass `--org` or set `FLY_ORG` to list only one organization's
+databases.
 
 ## Usage
 ```
@@ -18,10 +21,10 @@ fly redis list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

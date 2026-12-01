@@ -3,7 +3,9 @@ title: fly redis reset
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_reset
 ---
 
-Reset the password for an Upstash Redis database
+Reset the password for the Upstash Redis database given by name as the
+argument, and print the new connection URL. There's no confirmation
+prompt. Update any app secrets or configuration that use the old URL.
 
 ## Usage
 ```
@@ -17,10 +19,10 @@ fly redis reset <name> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

@@ -3,8 +3,12 @@ title: fly machine leases
 source_url: https://docs.fly.io/flyctl/cmd/fly_machine_leases
 ---
 
-Manage machine leases
-
+View and clear Fly Machine leases. fly takes a lease on a machine while
+it changes it, so two commands don't change the same machine at once. A
+lease left behind by an interrupted command can make later commands wait
+or fail to obtain a lease; find it with `fly machine leases view` and
+remove it with
+`fly machine leases clear`.
 
 ## Usage
 ```
@@ -22,10 +26,10 @@ fly machine leases [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

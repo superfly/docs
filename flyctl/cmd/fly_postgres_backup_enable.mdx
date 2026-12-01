@@ -3,8 +3,14 @@ title: fly postgres backup enable
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_backup_enable
 ---
 
-Enable backups on a Postgres cluster, creating a Tigris bucket for storage
+Enable WAL-based backups on a Fly Postgres cluster. This creates a Tigris
+bucket for the backups and stores its details as a secret on the Postgres
+app, which comes from --app, FLY_APP or fly.toml.
 
+The cluster must be managed by repmgr (Flex), the default for
+`fly postgres create`, and its primary needs at least 512MB of memory. The
+new configuration takes effect after you restart the cluster with
+`fly secrets deploy`.
 
 ## Usage
 ```
@@ -20,10 +26,10 @@ fly postgres backup enable [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres backup](/flyctl/cmd/fly_postgres_backup)	 - Backup commands
+* [fly postgres backup](/flyctl/cmd/fly_postgres_backup)	 - Manage Fly Postgres backups

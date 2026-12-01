@@ -1,0 +1,38 @@
+---
+title: fly sprites checkpoint delete
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_checkpoint_delete
+---
+
+Permanently delete a checkpoint, which can then no longer be restored. The
+active checkpoint cannot be deleted. Asks for confirmation unless --yes is set.
+
+
+## Usage
+```
+fly sprites checkpoint delete [flags] <version-id>
+```
+## Examples
+
+```
+  fly sprites checkpoint delete v3
+  fly sprites checkpoint delete --yes v3
+```
+## Options
+
+```
+  -h, --help            help for delete
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites checkpoint](/flyctl/cmd/fly_sprites_checkpoint)	 - Save and restore a sprite's filesystem state

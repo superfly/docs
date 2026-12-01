@@ -3,9 +3,14 @@ title: fly orgs create
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_create
 ---
 
-Create a new organization. Other users can be invited to join the
-organization later.
+Create a new organization with the given name, and print its name and
+slug. Invite members afterwards with `fly orgs invite`.
 
+With no name, you're prompted for one in a terminal; without a terminal,
+the name is required. On accounts where new organizations start on the
+Pay As You Go plan, you're also asked to confirm unless you pass a name.
+Add a payment method in the dashboard before deploying to the new
+organization.
 
 ## Usage
 ```
@@ -20,10 +25,10 @@ fly orgs create [name] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly orgs](/flyctl/cmd/fly_orgs)	 - Commands for managing Fly organizations
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations

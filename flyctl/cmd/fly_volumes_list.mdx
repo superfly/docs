@@ -3,7 +3,12 @@ title: fly volumes list
 source_url: https://docs.fly.io/flyctl/cmd/fly_volumes_list
 ---
 
-List the volumes associated with an app.
+List the Fly Volumes of the app from `--app`, `FLY_APP` or fly.toml, with
+each volume's state, size, region, zone, encryption and attached machine.
+Destroyed volumes are hidden unless you pass `--all`. Volumes whose host
+can't be reached are marked with *.
+
+Show one volume in detail with `fly volumes show`.
 
 ## Usage
 ```
@@ -21,10 +26,10 @@ fly volumes list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes.
+* [fly volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes

@@ -3,7 +3,12 @@ title: fly wireguard remove
 source_url: https://docs.fly.io/flyctl/cmd/fly_wireguard_remove
 ---
 
-Remove a WireGuard peer connection from an organization
+Delete a WireGuard peer from an organization, immediately and without a
+confirmation prompt. Pass the organization and peer name as arguments.
+Without a name, you pick a peer from a list. Without an organization,
+`FLY_ORG` is used if set; otherwise you pick one from a list, or your
+personal organization is used if it's the only one you belong to. Without a
+terminal, both are required. See peer names with `fly wireguard list`.
 
 ## Usage
 ```
@@ -17,10 +22,10 @@ fly wireguard remove [org] [name] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections

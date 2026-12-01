@@ -4,7 +4,8 @@ sidebarTitle: "View services configured on an App (services)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_services
 ---
 
-Shows information about the services of the application.
+See the network services configured on an app's Machines. Run
+`fly services list` to list them.
 
 ## Usage
 ```
@@ -21,7 +22,7 @@ fly services [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

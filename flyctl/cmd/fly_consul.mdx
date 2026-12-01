@@ -4,7 +4,8 @@ sidebarTitle: "Manage Consul clusters (consul)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_consul
 ---
 
-Enable and manage Consul clusters
+Connect an app to a Fly.io-managed Consul cluster. `fly consul attach`
+stores the cluster URL as an app secret; `fly consul detach` removes it.
 
 ## Usage
 ```
@@ -22,7 +23,7 @@ fly consul [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

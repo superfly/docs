@@ -3,8 +3,13 @@ title: fly postgres backup config update
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_backup_config_update
 ---
 
-Update backup configuration
+Update the backup configuration of a Fly Postgres cluster. Only the settings
+you pass as flags change; they're applied on the primary. The Postgres app
+comes from --app, FLY_APP or fly.toml. It works only on clusters managed by
+repmgr (Flex), the default for `fly postgres create`, and only after
+`fly postgres backup enable`.
 
+See the current settings with `fly postgres backup config show`.
 
 ## Usage
 ```
@@ -24,7 +29,7 @@ fly postgres backup config update [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

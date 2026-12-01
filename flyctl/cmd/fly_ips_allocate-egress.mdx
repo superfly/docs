@@ -3,7 +3,15 @@ title: fly ips allocate-egress
 source_url: https://docs.fly.io/flyctl/cmd/fly_ips_allocate-egress
 ---
 
-Allocates a pair of egress IP addresses for an app
+Allocate a pair of static egress addresses (one IPv4, one IPv6) for the
+app in the region given by `--region`, which is required. Machines in that
+region use them for outgoing connections; they can't be used to reach the
+app. Newly allocated egress IPs can take 5 to 10 minutes to apply to
+existing Machines.
+
+fly asks you to confirm, and asks again if the app has no Machines in that
+region. Pass `--yes` to skip the prompts; it's required without a terminal.
+Release them with `fly ips release-egress`.
 
 ## Usage
 ```
@@ -21,7 +29,7 @@ fly ips allocate-egress [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

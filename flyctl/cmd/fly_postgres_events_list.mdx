@@ -3,8 +3,11 @@ title: fly postgres events list
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_events_list
 ---
 
-Outputs a formatted list of cluster events
-
+List events recorded by a Fly Postgres cluster, read from its primary. The
+Postgres app comes from --app, FLY_APP or fly.toml. Narrow the list by event
+type or node with the flags, or pass --all to see every entry. This works
+only on clusters managed by repmgr (Flex), the default for
+`fly postgres create`.
 
 ## Usage
 ```
@@ -26,10 +29,10 @@ fly postgres events list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres events](/flyctl/cmd/fly_postgres_events)	 - Track major cluster events
+* [fly postgres events](/flyctl/cmd/fly_postgres_events)	 - View Fly Postgres cluster events

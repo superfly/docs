@@ -3,7 +3,12 @@ title: fly wireguard reset
 source_url: https://docs.fly.io/flyctl/cmd/fly_wireguard_reset
 ---
 
-Reset WireGuard peer connection for an organization
+Have the Fly agent replace the WireGuard peer it uses for an organization
+with a new one, and print the new peer's name. Try this when `fly ssh` or
+`fly proxy` can't connect to that organization. Pass the organization slug
+as the argument. Without it, `FLY_ORG` is used if set; otherwise you pick
+one from a list, or your personal organization is used if it's the only one
+you belong to. Starts the agent if it isn't running.
 
 ## Usage
 ```
@@ -17,10 +22,10 @@ fly wireguard reset [org] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections

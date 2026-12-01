@@ -3,7 +3,23 @@ title: fly mcp launch
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_launch
 ---
 
-[experimental] Launch an MCP stdio server
+Deploy a stdio MCP program as a new Fly app, served over HTTP by
+`fly mcp wrap`. Pass the program's command line as one quoted argument,
+for example `fly mcp launch "npx -y @modelcontextprotocol/server-memory"`,
+or use `--image` to run an image's own entrypoint and CMD.
+
+The app is created with `fly launch --yes --no-deploy` and then deployed
+to a single Machine, which suspends when idle unless you change
+`--auto-stop`. The app is named after `--name`, else `--server`, else a
+name derived from the command, and gets a random suffix if that name is
+taken. This creates billable resources; remove them with
+`fly mcp destroy`.
+
+With a client flag (such as `--claude`) or `--config` (an absolute path),
+the server is also added to that client's config with `fly mcp add`, which
+by default sets up bearer-token authentication. Without one (and without
+`--inspector`, which also runs `fly mcp add`), no client is configured
+and no token is generated.
 
 
 ## Usage
@@ -47,10 +63,10 @@ fly mcp launch command [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

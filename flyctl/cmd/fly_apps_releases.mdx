@@ -3,9 +3,10 @@ title: fly apps releases
 source_url: https://docs.fly.io/flyctl/cmd/fly_apps_releases
 ---
 
-List all the releases of the application onto the Fly platform,
-including type, when, success/fail and which user triggered the release.
-
+List the app's 25 most recent releases, newest first. Each row shows the
+release version, status, description, the user who made it and when. --image
+adds each release's Docker image reference, and --json prints the releases
+as JSON.
 
 ## Usage
 ```
@@ -23,10 +24,10 @@ fly apps releases [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly apps](/flyctl/cmd/fly_apps)	 - Manage apps.
+* [fly apps](/flyctl/cmd/fly_apps)	 - Manage Fly apps

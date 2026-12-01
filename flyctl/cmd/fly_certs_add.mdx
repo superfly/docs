@@ -3,8 +3,15 @@ title: fly certs add
 source_url: https://docs.fly.io/flyctl/cmd/fly_certs_add
 ---
 
-Add a certificate for an application. Takes a hostname
-as a parameter for the certificate.
+Request a Fly-managed TLS certificate for a hostname, such as
+`www.example.com` or `'*.example.com'` (quoted, so your shell doesn't expand
+the asterisk). fly prints the DNS records to create: A and AAAA records
+pointing at the app's IPs, plus a CNAME for the ACME DNS challenge for
+wildcard hostnames. If fly reports that the app has no public IPs, run
+`fly ips allocate`, then `fly certs setup` for the records to create.
+
+After creating the records, follow validation with `fly certs check`,
+and see other DNS setups with `fly certs setup`.
 
 ## Usage
 ```
@@ -21,7 +28,7 @@ fly certs add <hostname> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

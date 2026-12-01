@@ -3,11 +3,16 @@ title: fly tokens attenuate
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_attenuate
 ---
 
-Attenuate a Fly.io API token by appending caveats to it. The
-				token to be attenuated may either be passed in the -t argument
-				or in FLY_API_TOKEN. Caveats must be JSON encoded. See
-				https://github.com/superfly/macaroon for details on
-				macaroons and caveats.
+Restrict a Fly.io API token by appending caveats to it, and print the new
+token. The original token keeps working; the new one can do only what both
+the original and the caveats allow. This happens locally, with no API call.
+
+The token to restrict is the one fly is using, normally passed with `-t`
+or `FLY_API_TOKEN`. Caveats are a JSON-encoded caveat set read from
+`--file` or standard input. See https://github.com/superfly/macaroon
+for the caveat format.
+
+The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
 ## Usage
 ```
@@ -22,7 +27,7 @@ fly tokens attenuate [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

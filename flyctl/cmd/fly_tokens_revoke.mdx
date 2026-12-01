@@ -3,7 +3,15 @@ title: fly tokens revoke
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_revoke
 ---
 
-Revoke one or more tokens.
+Revoke one or more API tokens, passed as token IDs. Get IDs from
+`fly tokens list`.
+
+If a token can't be revoked, the error is printed and the remaining IDs are
+still processed.
+
+To revoke a token you supply with `--access-token`, `FLY_ACCESS_TOKEN` or
+`FLY_API_TOKEN`, use `fly tokens revoke supplied`. To revoke the login saved
+by `fly auth login`, use `fly auth logout`.
 
 ## Usage
 ```
@@ -20,7 +28,7 @@ fly tokens revoke [flags] ID ID ...
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

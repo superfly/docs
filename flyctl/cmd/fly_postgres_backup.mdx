@@ -3,8 +3,10 @@ title: fly postgres backup
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_backup
 ---
 
-Backup commands
-
+Manage WAL-based backups of a Fly Postgres cluster, stored in a Tigris
+bucket. Backups work only on clusters managed by repmgr (Flex), the
+default for `fly postgres create`. Turn them on with `fly postgres backup enable`,
+then use `fly postgres backup list` and `fly postgres backup restore`.
 
 ## Usage
 ```
@@ -12,10 +14,10 @@ fly postgres backup [command] [flags]
 ```
 ## Available Commands
 * [config](/flyctl/cmd/fly_postgres_backup_config)	 - Manage backup configuration
-* [create](/flyctl/cmd/fly_postgres_backup_create)	 - Create a backup
-* [enable](/flyctl/cmd/fly_postgres_backup_enable)	 - Enable backups on a Postgres cluster, creating a Tigris bucket for storage
-* [list](/flyctl/cmd/fly_postgres_backup_list)	 - List backups
-* [restore](/flyctl/cmd/fly_postgres_backup_restore)	 - Performs a WAL-based restore into a new Postgres cluster.
+* [create](/flyctl/cmd/fly_postgres_backup_create)	 - Create a backup of a Fly Postgres cluster
+* [enable](/flyctl/cmd/fly_postgres_backup_enable)	 - Enable backups on a Fly Postgres cluster
+* [list](/flyctl/cmd/fly_postgres_backup_list)	 - List backups of a Fly Postgres cluster
+* [restore](/flyctl/cmd/fly_postgres_backup_restore)	 - Restore a Fly Postgres cluster into a new cluster
 
 ## Options
 
@@ -25,10 +27,10 @@ fly postgres backup [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

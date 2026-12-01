@@ -3,7 +3,10 @@ title: fly agent stop
 source_url: https://docs.fly.io/flyctl/cmd/fly_agent_stop
 ---
 
-Stop the Fly agent
+Stop the running Fly agent. Its open WireGuard tunnels close, which
+interrupts any `fly proxy` or `fly ssh` sessions using it. Fails
+if no agent is running. The next command that needs the agent starts a new
+one.
 
 
 ## Usage
@@ -18,10 +21,10 @@ fly agent stop [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly agent](/flyctl/cmd/fly_agent)	 - Commands that manage the Fly agent, a background process that manages flyctl wireguard connections
+* [fly agent](/flyctl/cmd/fly_agent)	 - Manage the Fly agent, the background WireGuard process

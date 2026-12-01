@@ -3,8 +3,15 @@ title: fly postgres failover
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_failover
 ---
 
-Failover to a new primary
+Make a replica the new primary of a Fly Postgres cluster. The Postgres app
+comes from --app, FLY_APP or fly.toml. There's no confirmation prompt.
 
+The cluster needs more than one machine, and clusters managed by repmgr
+(Flex) need at least three. For Flex clusters, the new primary comes from
+the primary region unless --allow-secondary-region allows another region.
+The command fails if no machine currently reports itself as the primary,
+even with --force. --force affects only Flex clusters, where it passes -F to
+the `repmgr standby promote` run on the new primary.
 
 ## Usage
 ```
@@ -16,16 +23,16 @@ fly postgres failover [flags]
       --allow-secondary-region   Allow failover to a machine in a secondary region. This is useful when the primary region is unavailable, but the secondary region is still healthy. This is only available for flex machines.
   -a, --app string               Application name
   -c, --config string            Path to application configuration file
-      --force                    Force a failover even if we can't connect to the active leader
+      --force                    On Flex clusters, pass -F to repmgr standby promote. Doesn't help when there is no primary
   -h, --help                     help for failover
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

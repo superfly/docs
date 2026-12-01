@@ -3,7 +3,11 @@ title: fly platform regions
 source_url: https://docs.fly.io/flyctl/cmd/fly_platform_regions
 ---
 
-View a list of regions where Fly has datacenters.
+List the regions where you can run Fly Machines, grouped by area, with each
+region's name and code and whether Managed Postgres is available there.
+Deprecated regions are left out. Use a region code with flags such as
+--region. --json prints the regions as JSON. No login is needed, so you can
+pick a region before signing up.
 
 ## Usage
 ```
@@ -18,10 +22,10 @@ fly platform regions [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly platform](/flyctl/cmd/fly_platform)	 - Fly platform information
+* [fly platform](/flyctl/cmd/fly_platform)	 - Show Fly.io platform information

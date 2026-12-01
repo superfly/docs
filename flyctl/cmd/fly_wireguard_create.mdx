@@ -3,7 +3,19 @@ title: fly wireguard create
 source_url: https://docs.fly.io/flyctl/cmd/fly_wireguard_create
 ---
 
-Add a WireGuard peer connection to an organization
+Create a WireGuard peer in an organization and write a configuration file
+for a standard WireGuard client. Arguments are positional: organization,
+region, peer name and output file. Without an organization, `FLY_ORG` is
+used if set; otherwise you pick one from a list, or your personal
+organization is used if it's the only one you belong to. Region and name are
+optional; to leave them out but still give a file, pass empty strings, as in
+`fly wireguard create my-org "" "" wg0.conf`.
+
+The output file must not exist yet; pass "stdout" to print the configuration
+instead. Without a file argument you are prompted for one, and without a
+terminal the file argument is required. The configuration contains the
+peer's private key, which cannot be recovered later; if you lose it, remove
+the peer and create a new one.
 
 ## Usage
 ```
@@ -18,10 +30,10 @@ fly wireguard create [org] [region] [name] [file] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections

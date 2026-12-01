@@ -1,0 +1,36 @@
+---
+title: fly sprites sessions kill
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_sessions_kill
+---
+
+Kill a running session. The session is sent --signal, then SIGKILL if it is
+still running after --timeout.
+
+It does not ask for confirmation; --yes is accepted so scripts can pass it.
+
+
+## Usage
+```
+fly sprites sessions kill [flags] <session-id>
+```
+## Options
+
+```
+  -h, --help               help for kill
+  -j, --json               JSON output
+  -o, --org string         The target Fly.io organization
+      --signal string      Signal to send (default "TERM")
+  -s, --sprite string      The target sprite. Defaults to the one set with 'fly sprites use'
+      --timeout duration   How long to wait before sending SIGKILL (default 10s)
+  -y, --yes                Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites sessions](/flyctl/cmd/fly_sprites_sessions)	 - Manage a sprite's running sessions

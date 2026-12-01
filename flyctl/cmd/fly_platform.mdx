@@ -4,9 +4,9 @@ sidebarTitle: "Platform information (platform)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_platform
 ---
 
-The PLATFORM commands are for users looking for information
-about the Fly platform.
-
+Look up information about the Fly.io platform. `fly platform regions` lists
+regions, `fly platform vm-sizes` lists Machine sizes, and
+`fly platform status` shows the platform's current status.
 
 ## Usage
 ```
@@ -14,8 +14,8 @@ fly platform [command] [flags]
 ```
 ## Available Commands
 * [regions](/flyctl/cmd/fly_platform_regions)	 - List regions
-* [status](/flyctl/cmd/fly_platform_status)	 - Show current platform status with an optional filter for maintenance or incidents in json mode (eg. incidents, maintenance)
-* [vm-sizes](/flyctl/cmd/fly_platform_vm-sizes)	 - List VM Sizes
+* [status](/flyctl/cmd/fly_platform_status)	 - Show Fly.io platform status
+* [vm-sizes](/flyctl/cmd/fly_platform_vm-sizes)	 - List VM sizes
 
 ## Options
 
@@ -25,7 +25,7 @@ fly platform [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

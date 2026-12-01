@@ -3,7 +3,11 @@ title: fly synthetics agent
 source_url: https://docs.fly.io/flyctl/cmd/fly_synthetics_agent
 ---
 
-Runs the Synthetics agent in the foreground.
+Run the synthetics agent in the foreground until you interrupt it. The agent
+connects to the Fly.io synthetics service over a WebSocket, runs the HTTP
+probes it's sent against Fly.io infrastructure (hosts under fly.io,
+flyio.net and machines.dev; other targets are skipped), and sends back the
+results.
 
 ## Usage
 ```
@@ -17,10 +21,10 @@ fly synthetics agent [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly synthetics](/flyctl/cmd/fly_synthetics)	 - Synthetic monitoring
+* [fly synthetics](/flyctl/cmd/fly_synthetics)	 - Commands for Fly.io synthetic monitoring

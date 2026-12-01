@@ -3,7 +3,10 @@ title: fly agent restart
 source_url: https://docs.fly.io/flyctl/cmd/fly_agent_restart
 ---
 
-Restart the Fly agent
+Stop the running Fly agent, if there is one, and start a new one in the
+background. Restarting closes the agent's open WireGuard tunnels, so any
+`fly proxy` or `fly ssh` sessions using it are interrupted. Requires
+you to be logged in.
 
 
 ## Usage
@@ -18,10 +21,10 @@ fly agent restart [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly agent](/flyctl/cmd/fly_agent)	 - Commands that manage the Fly agent, a background process that manages flyctl wireguard connections
+* [fly agent](/flyctl/cmd/fly_agent)	 - Manage the Fly agent, the background WireGuard process

@@ -3,9 +3,14 @@ title: fly tokens 3p add-discharge
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_3p_add-discharge
 ---
 
-Once obtained by exchanging a caveat ticket with a third-party service,
-add the matching discharge token to the Fly.io API token header, to include it with
-authentication attempts.
+Append a discharge token (`--discharge`, base64) to the current Fly.io
+API token and print the combined token. Use the combined token so the
+discharge is sent along with every request.
+
+Get the discharge token from the third-party service by giving it the
+caveat's ticket from `fly tokens 3p ticket`.
+
+The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
 ## Usage
 ```
@@ -20,7 +25,7 @@ fly tokens 3p add-discharge [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

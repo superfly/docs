@@ -3,7 +3,15 @@ title: fly scale memory
 source_url: https://docs.fly.io/flyctl/cmd/fly_scale_memory
 ---
 
-Set VM memory to a number of megabytes
+Set the memory of every active Machine in a process group. Give the size
+in megabytes (such as 2048) or with units (such as 2gb). Each Machine is
+updated in turn without a confirmation prompt; fly waits for each one to
+settle and, if it's running, to pass its health checks.
+
+Apps with more than one process group need `--process-group`. If
+`fly.toml` has a `[[vm]]` section with a different memory size, fly warns you,
+because the next `fly deploy` applies the `fly.toml` values; update
+`fly.toml` to keep the change.
 
 ## Usage
 ```
@@ -20,7 +28,7 @@ fly scale memory [memoryMB] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

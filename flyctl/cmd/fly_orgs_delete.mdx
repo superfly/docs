@@ -3,12 +3,17 @@ title: fly orgs delete
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_delete
 ---
 
-Delete an existing organization.
+Delete an organization. This is not reversible.
 
+Pass the organization's slug as an argument. If `FLY_ORG` is set, it's used
+instead and the argument is ignored, so check which organization the prompt
+names before you confirm. With neither, you pick from the organizations you
+administer in a terminal. You're asked to confirm unless you pass `--yes`;
+without a terminal, both an organization and `--yes` are required.
 
 ## Usage
 ```
-fly orgs delete [-yes] [slug] [flags]
+fly orgs delete [slug] [flags]
 ```
 ## Options
 
@@ -19,10 +24,10 @@ fly orgs delete [-yes] [slug] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly orgs](/flyctl/cmd/fly_orgs)	 - Commands for managing Fly organizations
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations

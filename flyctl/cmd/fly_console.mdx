@@ -4,10 +4,16 @@ sidebarTitle: "Run a console (console)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_console
 ---
 
-Run a console in a new or existing machine. The console command is
-specified by the `console_command` configuration field. By default, a
-new machine is created by default using the app's most recently deployed
-image. An existing machine can be used instead with --machine.
+Open an interactive console session over SSH, running the command set by
+`console_command` in fly.toml, or the one passed with `--command`.
+
+By default this creates a temporary Machine from the app's latest release
+image (or from `--image`), using the `console` VM size from fly.toml when
+set. The Machine is stopped and destroyed when the session ends. The app
+must have been deployed at least once unless you pass `--image`.
+
+To use a running Machine instead, pass its ID with `--machine`, or use
+`--select` to choose from a list that also offers a temporary Machine.
 
 ## Usage
 ```
@@ -47,7 +53,7 @@ fly console [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

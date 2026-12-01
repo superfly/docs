@@ -3,8 +3,11 @@ title: fly config env
 source_url: https://docs.fly.io/flyctl/cmd/fly_config_env
 ---
 
-Display an app's runtime environment variables. It displays a section for
-secrets and another for config file defined environment variables.
+Show the app's secrets and environment variables, in two tables. Secrets are
+listed by name and digest only, never by value. Environment variables come
+from the [env] section of the app's deployed configuration, not your local
+fly.toml. The app comes from --app, FLY_APP or fly.toml. Manage secrets with
+`fly secrets`.
 
 ## Usage
 ```
@@ -20,7 +23,7 @@ fly config env [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

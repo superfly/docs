@@ -3,7 +3,12 @@ title: fly consul detach
 source_url: https://docs.fly.io/flyctl/cmd/fly_consul_detach
 ---
 
-Detach Consul cluster from an app, and unsetting the FLY_CONSUL_URL secret
+Remove the FLY_CONSUL_URL secret (or the one named by
+`--variable-name`) from the app, then update the Machines that Fly Launch
+manages, restarting the running ones, so they drop it. Only the secret is
+removed; this command does not delete the Consul cluster. If the app has
+never been deployed and has no Machines, the change is staged for the first
+deploy instead.
 
 ## Usage
 ```
@@ -20,7 +25,7 @@ fly consul detach [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

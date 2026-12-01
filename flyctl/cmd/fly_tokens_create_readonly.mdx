@@ -3,7 +3,21 @@ title: fly tokens create readonly
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_create_readonly
 ---
 
-Create an API token limited to reading a single org and its resources. Tokens are valid for 20 years by default. We recommend using a shorter expiry if practical. The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
+Create an API token with read-only access to one organization and its
+apps and resources, and print it. The token is valid for 20 years unless
+you pass a shorter `--expiry`, which is recommended.
+
+The organization comes from `--org`, `FLY_ORG` or a slug passed as an
+argument, in that order. With none of these, you pick one from a list in a
+terminal; without a terminal, it's required.
+
+With `--from-existing`, no new token is created on the server; instead the
+token fly is currently using (for example from `FLY_API_TOKEN`) is
+restricted to read-only access locally. That token must be limited to a
+single organization. Its own expiry still applies, so `--expiry` can only
+shorten it, and `--org` and `--name` have no effect.
+
+The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
 ## Usage
 ```
@@ -22,7 +36,7 @@ fly tokens create readonly [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

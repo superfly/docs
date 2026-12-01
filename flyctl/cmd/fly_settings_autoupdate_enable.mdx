@@ -3,7 +3,11 @@ title: fly settings autoupdate enable
 source_url: https://docs.fly.io/flyctl/cmd/fly_settings_autoupdate_enable
 ---
 
-Enable automatic updates
+Turn on automatic updates for fly, and save the setting in your fly
+config file. When a newer release is available, fly updates itself in the
+background (except on Windows), or before running your command if the
+installed version is far behind. Updates never run in CI or for
+installations fly can't update itself.
 
 ## Usage
 ```
@@ -17,7 +21,7 @@ fly settings autoupdate enable [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

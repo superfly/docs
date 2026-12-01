@@ -3,7 +3,10 @@ title: fly sftp get
 source_url: https://docs.fly.io/flyctl/cmd/fly_sftp_get
 ---
 
-The SFTP GET retrieves a file from a remote VM.
+Download a file from one of the app's Machines. The local path defaults to
+the remote file's name in the current directory. Existing local files are
+never overwritten; the command fails instead. Downloading a directory needs
+`--recursive`, and the local directory must not exist yet.
 
 ## Usage
 ```
@@ -32,10 +35,10 @@ fly sftp get <remote-path> [local-path] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly sftp](/flyctl/cmd/fly_sftp)	 - Get or put files from a remote VM.
+* [fly sftp](/flyctl/cmd/fly_sftp)	 - Transfer files to and from a Machine over SFTP

@@ -1,0 +1,33 @@
+---
+title: fly sprites checkpoint list
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_checkpoint_list
+---
+
+List a sprite's checkpoints, newest first, with when each was created and
+its comment. Automatic checkpoints are left out unless --include-auto is set.
+
+
+## Usage
+```
+fly sprites checkpoint list [flags]
+```
+## Options
+
+```
+  -h, --help             help for list
+      --history string   Only list checkpoints with this version in their history
+      --include-auto     Include automatically created checkpoints
+  -j, --json             JSON output
+  -o, --org string       The target Fly.io organization
+  -s, --sprite string    The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites checkpoint](/flyctl/cmd/fly_sprites_checkpoint)	 - Save and restore a sprite's filesystem state

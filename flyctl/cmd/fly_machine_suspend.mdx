@@ -3,8 +3,13 @@ title: fly machine suspend
 source_url: https://docs.fly.io/flyctl/cmd/fly_machine_suspend
 ---
 
-Suspend one or more Fly machines
+Suspend one or more Fly Machines. Pass machine IDs as arguments; the app is
+looked up from the first ID unless `--app`, `FLY_APP` or `fly.toml` sets it.
+With no IDs, you pick machines of the app from a list in a terminal; without
+a terminal, IDs are required.
 
+The command doesn't wait for machines to reach the suspended state unless
+you set `--wait-timeout`, which waits at most 60 seconds for each machine.
 
 ## Usage
 ```
@@ -21,10 +26,10 @@ fly machine suspend [<id>...] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

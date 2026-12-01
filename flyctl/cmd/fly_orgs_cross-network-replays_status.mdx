@@ -3,7 +3,13 @@ title: fly orgs cross-network-replays status
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_cross-network-replays_status
 ---
 
-Show whether cross-network replays are allowed for this organization.
+Show whether apps in an organization can replay requests to apps on other
+networks in the same organization.
+
+Choose the organization with `--org` (or `FLY_ORG`). Without it, a slug
+passed as an argument is used; with neither, you pick from the organizations
+you administer in a terminal, and without a terminal the organization is
+required.
 
 ## Usage
 ```
@@ -19,7 +25,7 @@ fly orgs cross-network-replays status [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

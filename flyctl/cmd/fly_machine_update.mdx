@@ -3,8 +3,18 @@ title: fly machine update
 source_url: https://docs.fly.io/flyctl/cmd/fly_machine_update
 ---
 
-Update a machine
+Change the configuration of a Fly Machine: its image, command, size,
+environment, services, files and so on. Settings you don't pass are kept,
+including the image unless you give `--image`, `--dockerfile` or a
+`--machine-config` that sets one. With no machine ID, you pick a machine of
+the app from a list in a terminal; without a terminal, the ID is required.
 
+fly shows a diff of the config changes and asks you to confirm; if nothing
+would change, it exits with an error. `--yes` applies the update without the
+diff, the prompt or that check, and is required without a terminal. After
+the update, fly waits for the machine to settle and, if it started, for its
+health checks to pass (skip this with `--skip-health-checks`).
+`--skip-start` applies the update without starting the machine.
 
 ## Usage
 ```
@@ -61,10 +71,10 @@ fly machine update [machine_id] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

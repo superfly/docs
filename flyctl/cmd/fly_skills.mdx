@@ -4,6 +4,9 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_skills
 ---
 
 Install, update and remove the Fly agent skills from github.com/superfly/skills.
+These are skill files for AI coding agents; they are unrelated to the
+background WireGuard process managed by `fly agent`. To install the
+skills and the hosted Fly MCP server together, use `fly setup agent`.
 
 Skills are installed into ~/.agents/skills and into the global skills
 directory of every detected coding agent: Claude Code, Codex, Cursor,
@@ -35,7 +38,7 @@ fly skills [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

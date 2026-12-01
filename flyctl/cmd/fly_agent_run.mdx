@@ -3,7 +3,13 @@ title: fly agent run
 source_url: https://docs.fly.io/flyctl/cmd/fly_agent_run
 ---
 
-Run the Fly agent in the foreground
+Run the Fly agent in the current process instead of in the background,
+logging to stdout until you stop it. Use it to watch the agent's log while
+debugging WireGuard connections. Fails if another agent is already running;
+stop it first with `fly agent stop`. Requires you to be logged in.
+
+flyctl starts the background agent by running this command with a log file
+path as the argument; you don't normally pass one yourself.
 
 
 ## Usage
@@ -18,10 +24,10 @@ fly agent run [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly agent](/flyctl/cmd/fly_agent)	 - Commands that manage the Fly agent, a background process that manages flyctl wireguard connections
+* [fly agent](/flyctl/cmd/fly_agent)	 - Manage the Fly agent, the background WireGuard process
