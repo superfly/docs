@@ -992,7 +992,7 @@ The persistence of the root filesystem across restarts and updates. Valid values
 
 Data kept with `restart` or `always` counts toward the Machine's rootfs size, which is [billed while the Machine is stopped or suspended](/about/billing#machine-billing).
 
-{/* TODO: once docs#2655 merges, suggest a cache disk (/machines/cache-disks) for large data kept across restarts. Rian: "cache disk is preferred over persist_rootfs=restart/always". */}
+For large data your app can rebuild, such as build or model caches, a [cache disk](/machines/cache-disks) is usually a better fit than `persist_rootfs`.
 
 ### `processes`
 
