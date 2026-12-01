@@ -3,7 +3,9 @@ title: fly settings autoupdate
 source_url: https://docs.fly.io/flyctl/cmd/fly_settings_autoupdate
 ---
 
-Control automatic updates
+Show whether fly updates itself automatically. Automatic updates are on
+by default. Change the setting with `fly settings autoupdate enable` or
+`fly settings autoupdate disable`.
 
 ## Usage
 ```
@@ -21,7 +23,7 @@ fly settings autoupdate [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

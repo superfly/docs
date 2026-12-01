@@ -3,9 +3,16 @@ title: fly orgs remove
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_remove
 ---
 
-Remove a user from an organization. User must have accepted a previous
-invitation to join (if not, see orgs revoke).
+Remove a member from an organization, identified by email. The user must
+already be a member; if no member has that email, the command fails.
 
+Pass the organization slug and the email address as arguments. If `FLY_ORG`
+is set, it's used instead of the slug, but the email must still be the
+second argument. With neither, you pick from the organizations you
+administer in a terminal, and with no email you're prompted for one; without
+a terminal, both the organization and the email are required. There's no
+confirmation step. Afterwards, the command prints a link to the
+organization's offboarding checklist.
 
 ## Usage
 ```
@@ -19,10 +26,10 @@ fly orgs remove [slug] [email] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly orgs](/flyctl/cmd/fly_orgs)	 - Commands for managing Fly organizations
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations

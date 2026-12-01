@@ -3,7 +3,11 @@ title: fly mcp list
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_list
 ---
 
-[experimental] List MCP servers
+List the MCP servers configured in local MCP client config files, grouped by
+file. Without a client flag (such as `--claude`), the config files of all
+known clients are read; missing files are skipped. For each server it shows
+the details flyctl can read from its entry, such as the URL and app name.
+Use `--json` for machine-readable output.
 
 
 ## Usage
@@ -27,10 +31,10 @@ fly mcp list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

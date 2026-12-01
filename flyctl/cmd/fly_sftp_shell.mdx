@@ -3,7 +3,8 @@ title: fly sftp shell
 source_url: https://docs.fly.io/flyctl/cmd/fly_sftp_shell
 ---
 
-The SFTP SHELL command brings up an interactive SFTP session to fetch and push files from/to a VM.
+Start an interactive SFTP session on one of the app's Machines, starting in
+/. The session accepts cd, ls, get, put and chmod. Press Ctrl+D to leave.
 
 ## Usage
 ```
@@ -31,10 +32,10 @@ fly sftp shell [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly sftp](/flyctl/cmd/fly_sftp)	 - Get or put files from a remote VM.
+* [fly sftp](/flyctl/cmd/fly_sftp)	 - Transfer files to and from a Machine over SFTP

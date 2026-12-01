@@ -3,8 +3,15 @@ title: fly config save
 source_url: https://docs.fly.io/flyctl/cmd/fly_config_save
 ---
 
-Save an application's configuration locally. The configuration data is
-retrieved from the Fly service and saved in TOML format.
+Fetch the app's deployed configuration and write it to fly.toml in the
+working directory, or to the file given with --config, which must already
+exist. --json and --yaml write the same file name with a .json or .yaml
+extension instead.
+
+If the file already exists, you're asked before it's overwritten; pass --yes
+to overwrite without asking, and without a terminal --yes is required. The
+deployed configuration has no [build] section, so when the existing file has
+one you're also asked whether to keep it; --yes keeps it.
 
 ## Usage
 ```
@@ -23,7 +30,7 @@ fly config save [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

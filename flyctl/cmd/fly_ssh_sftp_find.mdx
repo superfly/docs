@@ -3,7 +3,8 @@ title: fly ssh sftp find
 source_url: https://docs.fly.io/flyctl/cmd/fly_ssh_sftp_find
 ---
 
-The SFTP FIND command lists files (from an optional root directory) on a remote VM.
+Print the path of every file and directory under a path on one of the
+app's Machines, recursively. With no path, it starts at /.
 
 ## Usage
 ```
@@ -31,10 +32,10 @@ fly ssh sftp find [path] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly ssh sftp](/flyctl/cmd/fly_ssh_sftp)	 - Get or put files from a remote VM.
+* [fly ssh sftp](/flyctl/cmd/fly_ssh_sftp)	 - Transfer files to and from a Machine over SFTP

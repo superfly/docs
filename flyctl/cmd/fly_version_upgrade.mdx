@@ -3,8 +3,14 @@ title: fly version upgrade
 source_url: https://docs.fly.io/flyctl/cmd/fly_version_upgrade
 ---
 
-Checks for an update and if one is available, runs the appropriate
-command to upgrade the application.
+Check for a newer flyctl release and, if there is one, install it. Nothing
+changes when you already have the latest version.
+
+Whether there's a newer release is decided by your update channel. Homebrew
+installs then run `brew upgrade flyctl` and get the version Homebrew has.
+Other installs get the channel's latest release from the Fly.io install
+script; flyctl must be in the
+install directory (FLYCTL_INSTALL, or ~/.fly by default).
 
 ## Usage
 ```
@@ -18,10 +24,10 @@ fly version upgrade [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly version](/flyctl/cmd/fly_version)	 - Show version information for the flyctl command
+* [fly version](/flyctl/cmd/fly_version)	 - Show the flyctl version

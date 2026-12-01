@@ -3,9 +3,10 @@ title: fly tokens 3p ticket
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_3p_ticket
 ---
 
-If a third-party caveat tied to the URL at --location is present in
-the Fly.io API token, retrieve its ticket, so it can be submitted to the service
-to retrieve a discharge token.
+Print the base64 ticket for the third-party caveat with the given
+`--location` URL in the current Fly.io API token. Submit the ticket to that
+service to get a discharge token, then attach it with
+`fly tokens 3p add-discharge`. Fails if the token has no such caveat.
 
 ## Usage
 ```
@@ -20,7 +21,7 @@ fly tokens 3p ticket [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

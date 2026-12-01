@@ -3,7 +3,19 @@ title: fly redis update
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_update
 ---
 
-Update an Upstash Redis database
+Change the plan, replica regions, eviction, auto-upgrade and ProdPack
+settings of the Upstash Redis database given by name as the argument. In a
+terminal you're asked about each setting, starting from its current value. A
+database on a legacy plan can keep that plan; other legacy plans aren't
+offered.
+
+Passing `--enable-prodpack` or `--disable-prodpack` changes only ProdPack
+and skips the other prompts, so it works without a terminal; add
+`--replica-regions` to change replicas at the same time. It takes a
+comma-separated list of region codes that replaces the current replica
+regions. Otherwise the command needs a terminal. When the update succeeds,
+the plan, eviction, auto-upgrade and ProdPack settings are printed; see the
+replica regions with `fly redis status`.
 
 ## Usage
 ```
@@ -22,10 +34,10 @@ fly redis update <name> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

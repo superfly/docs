@@ -3,7 +3,12 @@ title: fly mcp logs
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_logs
 ---
 
-[experimental] Show log for an MCP server
+Show the logs of the Fly app behind an MCP server, by running `fly logs`
+for it. The server is an entry in an MCP client config, chosen with
+`--server` and one client flag (such as `--claude`). Leave either out and
+it is picked as described in `fly mcp remove --help`. The app name is
+worked out from the entry's URL. Logs stream until you stop the command,
+unless you pass `--no-tail`.
 
 
 ## Usage
@@ -29,10 +34,10 @@ fly mcp logs [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

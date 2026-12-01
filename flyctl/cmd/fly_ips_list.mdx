@@ -3,7 +3,10 @@ title: fly ips list
 source_url: https://docs.fly.io/flyctl/cmd/fly_ips_list
 ---
 
-Lists the IP addresses allocated to the application
+List the public, private (Flycast) and egress IP addresses allocated to the
+app from `--app`, `FLY_APP` or fly.toml, with each address's type and
+region. For the private addresses of individual Machines, use
+`fly ips private`.
 
 ## Usage
 ```
@@ -20,7 +23,7 @@ fly ips list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

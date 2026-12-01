@@ -3,7 +3,14 @@ title: fly mcp
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp
 ---
 
-flyctl Model Context Protocol.
+Experimental commands for Model Context Protocol (MCP) servers, which AI
+clients such as Claude, Cursor and VS Code use to call tools.
+
+`fly mcp server` runs flyctl itself as an MCP server. `fly mcp launch`
+deploys an stdio MCP program as a Fly app, and `fly mcp add`,
+`fly mcp remove` and `fly mcp list` manage the entries in local MCP
+client config files. To connect coding agents to the hosted Fly MCP server
+instead, use `fly setup agent`.
 
 
 ## Usage
@@ -11,14 +18,14 @@ flyctl Model Context Protocol.
 fly mcp [command] [flags]
 ```
 ## Available Commands
-* [add](/flyctl/cmd/fly_mcp_add)	 - [experimental] Add MCP proxy client to a MCP client configuration
+* [add](/flyctl/cmd/fly_mcp_add)	 - [experimental] Add an app's MCP server to MCP client configs
 * [destroy](/flyctl/cmd/fly_mcp_destroy)	 - [experimental] Destroy an MCP stdio server
-* [inspect](/flyctl/cmd/fly_mcp_inspect)	 - [experimental] Inspect a MCP stdio server
+* [inspect](/flyctl/cmd/fly_mcp_inspect)	 - [experimental] Inspect an MCP server with the MCP Inspector
 * [launch](/flyctl/cmd/fly_mcp_launch)	 - [experimental] Launch an MCP stdio server
 * [list](/flyctl/cmd/fly_mcp_list)	 - [experimental] List MCP servers
-* [logs](/flyctl/cmd/fly_mcp_logs)	 - [experimental] Show log for an MCP server
+* [logs](/flyctl/cmd/fly_mcp_logs)	 - [experimental] Show logs for an MCP server
 * [proxy](/flyctl/cmd/fly_mcp_proxy)	 - [experimental] Start an MCP proxy client
-* [remove](/flyctl/cmd/fly_mcp_remove)	 - [experimental] Remove MCP proxy client from a MCP client configuration
+* [remove](/flyctl/cmd/fly_mcp_remove)	 - [experimental] Remove an MCP server from an MCP client config
 * [server](/flyctl/cmd/fly_mcp_server)	 - [experimental] Start a flyctl MCP server
 * [wrap](/flyctl/cmd/fly_mcp_wrap)	 - [experimental] Wrap an MCP stdio program
 
@@ -30,7 +37,7 @@ fly mcp [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

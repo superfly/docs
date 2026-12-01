@@ -3,7 +3,10 @@ title: fly settings synthetics enable
 source_url: https://docs.fly.io/flyctl/cmd/fly_settings_synthetics_enable
 ---
 
-Enable synthetics
+Let the background fly agent run synthetics checks against Fly.io
+infrastructure, and save the setting in your fly config file. The change
+applies the next time the agent starts. The `FLY_SYNTHETICS_AGENT`
+environment variable, when set, overrides it.
 
 ## Usage
 ```
@@ -17,7 +20,7 @@ fly settings synthetics enable [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

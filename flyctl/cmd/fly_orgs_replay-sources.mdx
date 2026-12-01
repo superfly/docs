@@ -3,7 +3,11 @@ title: fly orgs replay-sources
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_replay-sources
 ---
 
-Commands for managing cross-organization replay permissions.
+Manage which other organizations may replay requests to apps in an
+organization.
+
+See the current list with `fly orgs replay-sources list`, and change it
+with `add` and `remove`.
 
 ## Usage
 ```
@@ -22,10 +26,10 @@ fly orgs replay-sources [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly orgs](/flyctl/cmd/fly_orgs)	 - Commands for managing Fly organizations
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations

@@ -3,8 +3,9 @@ title: fly postgres users list
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_users_list
 ---
 
-List users
-
+List the database users in a Fly Postgres cluster, whether each is a
+superuser, and the databases each can access. The Postgres app comes from
+--app, FLY_APP or fly.toml.
 
 ## Usage
 ```
@@ -21,10 +22,10 @@ fly postgres users list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres users](/flyctl/cmd/fly_postgres_users)	 - Manage users in a postgres cluster
+* [fly postgres users](/flyctl/cmd/fly_postgres_users)	 - Manage users in a Fly Postgres cluster

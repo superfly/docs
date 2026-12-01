@@ -3,8 +3,9 @@ title: fly redis status
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_status
 ---
 
-Show status of a Redis database
-
+Show details of the Upstash Redis database given by name as the
+argument: its ID, plan, primary and replica regions, eviction,
+auto-upgrade and ProdPack settings, and connection URL.
 
 ## Usage
 ```
@@ -18,10 +19,10 @@ fly redis status <name> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

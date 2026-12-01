@@ -3,7 +3,11 @@ title: fly ips allocate-v6
 source_url: https://docs.fly.io/flyctl/cmd/fly_ips_allocate-v6
 ---
 
-Allocates an IPv6 address to the application
+Allocate a dedicated public IPv6 address to the app, without a prompt.
+
+With `--private`, allocate a private Flycast IPv6 address instead, for
+traffic from inside Fly's private network; `--org` (or `FLY_ORG`) and
+`--network` apply only to these. See the result with `fly ips list`.
 
 ## Usage
 ```
@@ -23,7 +27,7 @@ fly ips allocate-v6 [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

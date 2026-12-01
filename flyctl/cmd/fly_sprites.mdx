@@ -1,0 +1,53 @@
+---
+title: fly sprites
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites
+---
+
+Manage Sprites: persistent, hardware-isolated Linux environments.
+
+A sprite has its own filesystem, URL, services and network policy. It pauses
+when idle and resumes on demand, and its filesystem can be checkpointed and
+restored.
+
+Commands act on the sprite named with --sprite, or the one set for the current
+directory with 'fly sprites use'. They use your Fly.io login; set SPRITE_TOKEN
+to use a Sprites API token instead.
+
+
+## Usage
+```
+fly sprites [command] [flags]
+```
+## Available Commands
+* [api](/flyctl/cmd/fly_sprites_api)	 - Make an authenticated Sprites API request with curl
+* [attach](/flyctl/cmd/fly_sprites_attach)	 - Attach to a running session
+* [checkpoint](/flyctl/cmd/fly_sprites_checkpoint)	 - Save and restore a sprite's filesystem state
+* [config](/flyctl/cmd/fly_sprites_config)	 - Show or update a sprite's configuration
+* [console](/flyctl/cmd/fly_sprites_console)	 - Open an interactive shell in a sprite
+* [create](/flyctl/cmd/fly_sprites_create)	 - Create a new sprite
+* [destroy](/flyctl/cmd/fly_sprites_destroy)	 - Destroy a sprite
+* [exec](/flyctl/cmd/fly_sprites_exec)	 - Run a command in a sprite
+* [file](/flyctl/cmd/fly_sprites_file)	 - Copy files to and from a sprite, or edit one in place
+* [info](/flyctl/cmd/fly_sprites_info)	 - Show a sprite's details, including its URL and labels
+* [list](/flyctl/cmd/fly_sprites_list)	 - List sprites
+* [proxy](/flyctl/cmd/fly_sprites_proxy)	 - Forward local ports to a sprite
+* [restore](/flyctl/cmd/fly_sprites_restore)	 - Restore a sprite from a checkpoint
+* [sessions](/flyctl/cmd/fly_sprites_sessions)	 - Manage a sprite's running sessions
+* [url](/flyctl/cmd/fly_sprites_url)	 - Show a sprite's URL
+* [use](/flyctl/cmd/fly_sprites_use)	 - Set the sprite used in the current directory
+
+## Options
+
+```
+  -h, --help   help for sprites
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly](/flyctl/cmd/fly_help)	 - The Fly.io command line interface

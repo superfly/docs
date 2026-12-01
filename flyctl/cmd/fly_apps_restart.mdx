@@ -3,7 +3,16 @@ title: fly apps restart
 source_url: https://docs.fly.io/flyctl/cmd/fly_apps_restart
 ---
 
-Restart an application. Perform a rolling restart against all running Machines.
+Restart every started Fly Launch Machine in an app, one at a time, waiting
+for each to start and pass its health checks unless --skip-health-checks is
+set. Stopped and suspended Machines are left alone, and so are release
+command and console Machines and those created outside Fly Launch, such as
+with `fly machine run`.
+
+Pass the app name as an argument; without one, the app comes from FLY_APP or
+fly.toml (this command has no --app flag). Postgres apps are refused: use
+`fly postgres restart` for those. To restart specific Machines or those
+outside Fly Launch, use `fly machine restart`.
 
 ## Usage
 ```
@@ -19,10 +28,10 @@ fly apps restart <app name> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly apps](/flyctl/cmd/fly_apps)	 - Manage apps.
+* [fly apps](/flyctl/cmd/fly_apps)	 - Manage Fly apps

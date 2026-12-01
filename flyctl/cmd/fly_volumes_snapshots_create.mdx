@@ -3,8 +3,10 @@ title: fly volumes snapshots create
 source_url: https://docs.fly.io/flyctl/cmd/fly_volumes_snapshots_create
 ---
 
-Snapshot a volume
-
+Request an on-demand snapshot of a Fly Volume. The command returns once the
+snapshot is scheduled, not when it's complete; check progress with
+`fly volumes snapshots list`. Unless `--app`, `FLY_APP` or fly.toml sets
+the app, it's looked up from the volume ID.
 
 ## Usage
 ```
@@ -20,10 +22,10 @@ fly volumes snapshots create <volume id> [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly volumes snapshots](/flyctl/cmd/fly_volumes_snapshots)	 - Manage volume snapshots.
+* [fly volumes snapshots](/flyctl/cmd/fly_volumes_snapshots)	 - Manage volume snapshots

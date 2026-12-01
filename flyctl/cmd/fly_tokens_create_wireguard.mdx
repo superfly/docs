@@ -3,7 +3,17 @@ title: fly tokens create wireguard
 source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_create_wireguard
 ---
 
-Create an API token limited to WireGuard peer management for an organization. Tokens are valid for 20 years by default. We recommend using a shorter expiry if practical. The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
+Create an API token that can manage WireGuard peers for one organization,
+and print it. The token has no access to the organization's apps or its
+other features, and read-only access to the organization itself.
+
+The organization comes from `--org`, `FLY_ORG` or a slug passed as an
+argument, in that order. With none of these, you pick one from a list in a
+terminal; without a terminal, it's required.
+
+The token is valid for 20 years unless you pass a shorter `--expiry`.
+
+The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
 ## Usage
 ```
@@ -21,7 +31,7 @@ fly tokens create wireguard [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

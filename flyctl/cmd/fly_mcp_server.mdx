@@ -3,7 +3,26 @@ title: fly mcp server
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_server
 ---
 
-[experimental] Start a flyctl MCP server
+Run flyctl as a local MCP server whose tools run fly commands with your
+access token: apps, machines, volumes, secrets, certificates, IPs, logs,
+organizations and status. Those tools include destructive ones, such as
+destroying apps, Machines and volumes. By default it serves MCP over stdio.
+With `--stream` or `--sse`, it serves HTTP on 127.0.0.1 port 8080
+instead (see `--port` and `--bind-addr`). HTTP mode has no
+authentication: a request without its own token runs with yours, so anyone
+who can reach the port can run these tools as you. Don't bind it to an
+address other machines can reach.
+
+With a client flag (such as `--claude`) or `--config`, the server doesn't
+start: instead an entry named "flyctl" (or `--server`) is written to that
+client's config, which runs `fly mcp server`. With `--stream` or `--sse`,
+the entry instead connects to http://localhost at `--port` and contains
+your access token; start that server separately, by running this command
+with the same flag and port and no client flag. `--inspector` opens the
+MCP Inspector through `npx`.
+
+This is distinct from the hosted Fly MCP server that `fly setup agent`
+configures.
 
 
 ## Usage
@@ -31,10 +50,10 @@ fly mcp server [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

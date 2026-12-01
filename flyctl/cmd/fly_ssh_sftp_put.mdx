@@ -3,7 +3,11 @@ title: fly ssh sftp put
 source_url: https://docs.fly.io/flyctl/cmd/fly_ssh_sftp_put
 ---
 
-The SFTP PUT uploads a file to a remote VM.
+Upload a local file to one of the app's Machines. The remote path defaults
+to the local file's name. Existing remote files are never overwritten; the
+command fails instead. New files get mode 0644 unless you set `--mode`.
+Uploading a directory needs `--recursive`, and the remote directory
+must not exist yet.
 
 ## Usage
 ```
@@ -33,10 +37,10 @@ fly ssh sftp put <local-path> [remote-path] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly ssh sftp](/flyctl/cmd/fly_ssh_sftp)	 - Get or put files from a remote VM.
+* [fly ssh sftp](/flyctl/cmd/fly_ssh_sftp)	 - Transfer files to and from a Machine over SFTP

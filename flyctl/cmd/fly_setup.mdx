@@ -3,10 +3,12 @@ title: fly setup
 source_url: https://docs.fly.io/flyctl/cmd/fly_setup
 ---
 
-Commands that prepare a local environment for Fly.io.
+Prepare this computer so AI coding agents (such as Claude Code, Codex or
+Cursor) can work with Fly.io.
 
-The agent subcommand installs the Fly agent skills and the hosted MCP server
-into the coding agents detected on this machine.
+`fly setup agent` installs the Fly agent skills and adds the hosted Fly
+MCP server to every coding agent it detects. Here "agent" means an AI coding
+agent, not the background WireGuard process managed by `fly agent`.
 
 ## Usage
 ```
@@ -23,7 +25,7 @@ fly setup [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

@@ -3,15 +3,15 @@ title: fly postgres db
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_db
 ---
 
-Manage databases in a cluster
-
+Work with the databases in a Fly Postgres cluster. Use
+`fly postgres db list` to see them.
 
 ## Usage
 ```
 fly postgres db [command] [flags]
 ```
 ## Available Commands
-* [list](/flyctl/cmd/fly_postgres_db_list)	 - list databases
+* [list](/flyctl/cmd/fly_postgres_db_list)	 - List databases in a Fly Postgres cluster
 
 ## Options
 
@@ -22,10 +22,10 @@ fly postgres db [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

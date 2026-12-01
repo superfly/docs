@@ -4,21 +4,25 @@ sidebarTitle: "Manage Disks (volumes)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_volumes
 ---
 
-Manage Fly Volumes. Volumes are persistent storage for Fly Machines. Learn how volumes work: https://docs.fly.io/volumes/overview
+Create, list, extend, fork and destroy Fly Volumes, the persistent
+storage for Fly Machines. Each volume is pinned to one physical host in
+one region. Start with `fly volumes list` or `fly volumes create`.
+
+Learn how volumes work: https://docs.fly.io/volumes/overview
 
 ## Usage
 ```
 fly volumes [command] [flags]
 ```
 ## Available Commands
-* [create](/flyctl/cmd/fly_volumes_create)	 - Create a new volume for an app.
-* [destroy](/flyctl/cmd/fly_volumes_destroy)	 - Destroy one or more volumes.
-* [extend](/flyctl/cmd/fly_volumes_extend)	 - Extend a volume to the specified size.
-* [fork](/flyctl/cmd/fly_volumes_fork)	 - Fork the specified volume.
-* [list](/flyctl/cmd/fly_volumes_list)	 - List the volumes associated with an app.
-* [show](/flyctl/cmd/fly_volumes_show)	 - Show the details of the specified volume.
-* [snapshots](/flyctl/cmd/fly_volumes_snapshots)	 - Manage volume snapshots.
-* [update](/flyctl/cmd/fly_volumes_update)	 - Update a volume for an app.
+* [create](/flyctl/cmd/fly_volumes_create)	 - Create a new volume for an app
+* [destroy](/flyctl/cmd/fly_volumes_destroy)	 - Destroy one or more volumes
+* [extend](/flyctl/cmd/fly_volumes_extend)	 - Extend a volume to the specified size
+* [fork](/flyctl/cmd/fly_volumes_fork)	 - Fork the specified volume
+* [list](/flyctl/cmd/fly_volumes_list)	 - List the volumes associated with an app
+* [show](/flyctl/cmd/fly_volumes_show)	 - Show the details of the specified volume
+* [snapshots](/flyctl/cmd/fly_volumes_snapshots)	 - Manage volume snapshots
+* [update](/flyctl/cmd/fly_volumes_update)	 - Update a volume for an app
 
 ## Options
 
@@ -28,7 +32,7 @@ fly volumes [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

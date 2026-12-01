@@ -4,7 +4,12 @@ sidebarTitle: "Manage Redis instances (redis)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis
 ---
 
-Launch and manage Redis databases managed by Upstash.com
+Create and manage Redis databases run by Upstash. A database belongs to
+an organization rather than an app, and apps in that organization
+connect to it with the URL shown by `fly redis status`.
+
+Start with `fly redis create`. Use `fly redis connect` for a redis-cli
+session and `fly redis plans` to compare plans.
 
 ## Usage
 ```
@@ -15,11 +20,11 @@ fly redis [command] [flags]
 * [create](/flyctl/cmd/fly_redis_create)	 - Create an Upstash Redis database
 * [dashboard](/flyctl/cmd/fly_redis_dashboard)	 - View your Upstash Redis databases on the Upstash web console
 * [destroy](/flyctl/cmd/fly_redis_destroy)	 - Permanently destroy an Upstash Redis database
-* [list](/flyctl/cmd/fly_redis_list)	 - List Upstash Redis databases for an organization
-* [plans](/flyctl/cmd/fly_redis_plans)	 - List available Redis plans
-* [proxy](/flyctl/cmd/fly_redis_proxy)	 - Proxy to a Redis database
+* [list](/flyctl/cmd/fly_redis_list)	 - List Upstash Redis databases
+* [plans](/flyctl/cmd/fly_redis_plans)	 - List available Upstash Redis plans
+* [proxy](/flyctl/cmd/fly_redis_proxy)	 - Proxy a local port to an Upstash Redis database
 * [reset](/flyctl/cmd/fly_redis_reset)	 - Reset the password for an Upstash Redis database
-* [status](/flyctl/cmd/fly_redis_status)	 - Show status of a Redis database
+* [status](/flyctl/cmd/fly_redis_status)	 - Show the status of an Upstash Redis database
 * [update](/flyctl/cmd/fly_redis_update)	 - Update an Upstash Redis database
 
 ## Options
@@ -30,7 +35,7 @@ fly redis [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

@@ -3,17 +3,21 @@ title: fly ssh sftp
 source_url: https://docs.fly.io/flyctl/cmd/fly_ssh_sftp
 ---
 
-Get or put files from a remote VM.
+Copy files between your computer and one of the app's started Machines over
+SFTP, through a WireGuard tunnel. Use `get` and `put` for single
+transfers, `find` to list remote files, and `shell` for an
+interactive session. The Machine is chosen as in `fly ssh console`: the
+first started one unless you pass `--machine` or `--select`.
 
 ## Usage
 ```
 fly ssh sftp [command] [flags]
 ```
 ## Available Commands
-* [find](/flyctl/cmd/fly_ssh_sftp_find)	 - The SFTP FIND command lists files (from an optional root directory) on a remote VM.
-* [get](/flyctl/cmd/fly_ssh_sftp_get)	 - The SFTP GET retrieves a file from a remote VM.
-* [put](/flyctl/cmd/fly_ssh_sftp_put)	 - The SFTP PUT uploads a file to a remote VM.
-* [shell](/flyctl/cmd/fly_ssh_sftp_shell)	 - The SFTP SHELL command brings up an interactive SFTP session to fetch and push files from/to a VM.
+* [find](/flyctl/cmd/fly_ssh_sftp_find)	 - List files on a Machine
+* [get](/flyctl/cmd/fly_ssh_sftp_get)	 - Download a file or directory from a Machine
+* [put](/flyctl/cmd/fly_ssh_sftp_put)	 - Upload a file or directory to a Machine
+* [shell](/flyctl/cmd/fly_ssh_sftp_shell)	 - Start an interactive SFTP session on a Machine
 
 ## Options
 
@@ -23,7 +27,7 @@ fly ssh sftp [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

@@ -3,14 +3,15 @@ title: fly synthetics
 source_url: https://docs.fly.io/flyctl/cmd/fly_synthetics
 ---
 
-Synthetic monitoring management.
+Fly.io uses synthetic monitoring to probe its own infrastructure.
+`fly synthetics agent` runs the agent that performs those probes.
 
 ## Usage
 ```
 fly synthetics [command] [flags]
 ```
 ## Available Commands
-* [agent](/flyctl/cmd/fly_synthetics_agent)	 - Runs the Synthetics agent
+* [agent](/flyctl/cmd/fly_synthetics_agent)	 - Run the synthetics agent
 
 ## Options
 
@@ -20,7 +21,7 @@ fly synthetics [command] [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

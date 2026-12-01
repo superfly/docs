@@ -3,7 +3,12 @@ title: fly ips private
 source_url: https://docs.fly.io/flyctl/cmd/fly_ips_private
 ---
 
-List instances private IP addresses, accessible from within the Fly network
+List the ID, region and private IP address of each of the app's active
+Fly Launch Machines, for connections over Fly's private network. Machines
+made with `fly machine run`, consoles and release-command Machines aren't
+listed. With `--json`,
+print just the list of addresses. For the app's public and Flycast
+addresses, use `fly ips list`.
 
 ## Usage
 ```
@@ -20,7 +25,7 @@ fly ips private [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

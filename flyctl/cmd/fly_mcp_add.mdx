@@ -3,7 +3,20 @@ title: fly mcp add
 source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_add
 ---
 
-[experimental] Add MCP proxy client to a MCP client configuration
+Add an entry for an MCP server running on a Fly app to the config file of
+each MCP client you name with a client flag (such as `--claude` or
+`--cursor`) or `--config`. The entry runs `fly mcp proxy` and is named
+after the app unless you pass `--server`. An existing entry with the same
+name is replaced. The command fails unless you pass a client flag or
+`--config`.
+
+The server URL is the app's public URL, the app's .flycast address with
+`--flycast`, or `--url`. By default a random bearer token is
+generated, stored in the app's FLY_MCP_BEARER_TOKEN secret and written into
+the client entry. With `--user`, FLY_MCP_USER and FLY_MCP_PASSWORD are
+set instead, and you are prompted for the password if `--password` is
+not given. Secrets are set with `fly secrets set`, which restarts the
+app's Machines if it has been deployed.
 
 
 ## Usage
@@ -32,10 +45,10 @@ fly mcp add [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers

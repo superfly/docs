@@ -3,7 +3,10 @@ title: fly certs list
 source_url: https://docs.fly.io/flyctl/cmd/fly_certs_list
 ---
 
-List the certificates associated with a deployed application.
+List the certificates of the app from `--app`, `FLY_APP` or fly.toml, with
+each hostname, its source (Fly-managed or custom) and its status. Only the
+first 50 certificates are shown. See one hostname in detail with
+`fly certs check`.
 
 ## Usage
 ```
@@ -20,7 +23,7 @@ fly certs list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

@@ -1,0 +1,45 @@
+---
+title: fly sprites create
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_create
+---
+
+Create a new sprite in the selected organization.
+
+A sprite runs a base Ubuntu image with a writable overlay that holds your
+changes. It pauses when idle and resumes on demand.
+
+After creating the sprite, this command opens a console in it unless
+--skip-console or --json is passed or the command is not running in a terminal.
+
+
+## Usage
+```
+fly sprites create [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites create my-sprite
+  fly sprites create -o my-org dev-sprite --label env:dev
+  fly sprites create my-sprite --skip-console
+```
+## Options
+
+```
+  -h, --help                help for create
+  -j, --json                JSON output
+      --label stringArray   Label to apply to the sprite (can be repeated)
+  -o, --org string          The target Fly.io organization
+      --skip-console        Exit after creating the sprite instead of opening a console
+  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

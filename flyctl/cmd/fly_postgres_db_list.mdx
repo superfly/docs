@@ -3,8 +3,8 @@ title: fly postgres db list
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_db_list
 ---
 
-list databases
-
+List the databases in a Fly Postgres cluster and the users that can access
+each one. The Postgres app comes from --app, FLY_APP or fly.toml.
 
 ## Usage
 ```
@@ -20,10 +20,10 @@ fly postgres db list [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres db](/flyctl/cmd/fly_postgres_db)	 - Manage databases in a cluster
+* [fly postgres db](/flyctl/cmd/fly_postgres_db)	 - Manage databases in a Fly Postgres cluster

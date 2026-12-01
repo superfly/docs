@@ -3,8 +3,10 @@ title: fly postgres connect
 source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_connect
 ---
 
-Connect to the Postgres console
-
+Open an interactive Postgres console on the cluster's primary over SSH. The
+Postgres app comes from --app, FLY_APP or fly.toml. You connect to the
+postgres database as the postgres user unless --database and --user say
+otherwise.
 
 ## Usage
 ```
@@ -23,10 +25,10 @@ fly postgres connect [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

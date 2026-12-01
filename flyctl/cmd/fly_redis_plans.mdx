@@ -3,7 +3,10 @@ title: fly redis plans
 source_url: https://docs.fly.io/flyctl/cmd/fly_redis_plans
 ---
 
-List available Redis plans
+List the Upstash Redis plans you can choose for a new database, with
+each plan's maximum data size, monthly price and description. Legacy
+plans are not shown. Choose a plan with `fly redis create --plan` or
+change it with `fly redis update`.
 
 ## Usage
 ```
@@ -17,10 +20,10 @@ fly redis plans [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

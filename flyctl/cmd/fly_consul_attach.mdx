@@ -3,7 +3,13 @@ title: fly consul attach
 source_url: https://docs.fly.io/flyctl/cmd/fly_consul_attach
 ---
 
-Attach Consul cluster to an app, and setting the FLY_CONSUL_URL secret
+Enable a Fly.io-managed Consul cluster for the app and store its URL in
+the FLY_CONSUL_URL secret, or in the secret named by `--variable-name`.
+
+Setting the secret then updates the Machines that Fly Launch manages,
+restarting the running ones, so they pick it up. Other Machines in the app
+aren't updated. If the app has never been deployed and has no Machines, the
+secret is staged for the first deploy instead.
 
 ## Usage
 ```
@@ -20,7 +26,7 @@ fly consul attach [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```

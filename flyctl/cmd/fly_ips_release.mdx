@@ -3,7 +3,9 @@ title: fly ips release
 source_url: https://docs.fly.io/flyctl/cmd/fly_ips_release
 ---
 
-Releases one or more ingress IP addresses from the application
+Release one or more public or private IP addresses from the app,
+immediately and without a confirmation prompt. Pass the addresses as
+arguments; find them with `fly ips list`.
 
 ## Usage
 ```
@@ -19,7 +21,7 @@ fly ips release [flags] ADDRESS ADDRESS ...
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
       --debug                 Print additional logs and traces
       --verbose               Verbose output
 ```
