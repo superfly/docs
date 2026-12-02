@@ -5,8 +5,9 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_list
 
 List the sprites in the selected organization.
 
-In a terminal this prints a table. When the output is piped it prints one
-sprite name per line, for use in scripts. Use --json for full details.
+In a terminal this prints a table. When the output is piped, or with --quiet,
+it prints one sprite name per line, for use in scripts. Use --json for full
+details.
 
 
 ## Usage
@@ -18,6 +19,7 @@ fly sprites list [flags]
 ```
   fly sprites list
   fly sprites list -o my-org --prefix dev
+  fly sprites list -q
   fly sprites list --json | jq '.sprites[].name'
 ```
 ## Options
@@ -27,6 +29,7 @@ fly sprites list [flags]
   -j, --json            JSON output
   -o, --org string      The target Fly.io organization
       --prefix string   Only list sprites whose names start with this prefix
+  -q, --quiet           Only list sprite names, one per line, even in a terminal
   -w, --watch           Refresh the list until interrupted
 ```
 ## Global Options

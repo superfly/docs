@@ -10,12 +10,14 @@ of the app from a list in a terminal; without a terminal, IDs are required.
 There's no confirmation prompt, except with `--image`.
 
 A machine must be stopped or suspended first, unless you pass `--force`,
-which kills a running machine. With `--image`, every machine of the app
-running that image is destroyed after you confirm, stopped ones included,
-except release command and console machines; this needs a terminal. Running
-machines still need `--force`. The command stops at the first machine it
-can't destroy, which leaves the remaining ones in place. Stop machines with
-`fly machine stop`.
+which kills a running machine. Stop machines with `fly machine stop`.
+
+With `--image`, every machine of the app running that image is destroyed
+after you confirm, stopped ones included, except release command and console
+machines; without a terminal, pass `--yes` to confirm. Without `--force`,
+it refuses up front if any match is running. Without `--image`, or if a
+machine starts after that check, the command stops at the first machine it
+can't destroy, which leaves the remaining ones in place.
 
 ## Usage
 ```
@@ -29,6 +31,7 @@ fly machine destroy [flags] ID ID ...
   -f, --force           force kill machine regardless of current state
   -h, --help            help for destroy
   -i, --image string    remove all machines with the specified image hash
+  -y, --yes             Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
