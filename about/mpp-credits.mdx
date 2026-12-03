@@ -13,13 +13,13 @@ description: "Let an AI agent add prepaid credit to your Fly.io organization wit
 1. The agent pays the challenge with [Link](https://link.com), Stripe's wallet, and you approve the payment in the Link app.
 1. Fly.io adds the credit to your organization.
 
-The credit works like credit you buy from the dashboard. Your usage is taken from the credit first, and anything above it goes on your monthly invoice as usual. An organization with no card runs on its credit alone, on the [Agent Plan](#the-agent-plan).
+The credit works like credit you buy from the dashboard. On Pay As You Go, we draw down your credit first and bill any remaining usage on your monthly invoice. Organizations without a card on file run on prepaid credit alone, on the [Agent Plan](#the-agent-plan).
 
 ## Before you start
 
-- **An organization that can buy credit.** That's one of:
-  - a Pay As You Go organization with a credit card or Link as its payment method, or
-  - a new organization with no card, on its \$1 starter credit. Its first purchase puts it on the [Agent Plan](#the-agent-plan).
+- **A Fly.io organization.** You can buy credit with MPP if:
+  - Your organization is on Pay As You Go and has a credit card or Link as its payment method.
+  - Your organization is new, has no payment method on file, and is still on its \$1 starter credit.
 
   Organizations billed through a [Billing Organization](/about/billing#unified-billing) can't buy credit this way.
 - **A Link account**, so you can approve payments.
@@ -33,16 +33,16 @@ The credit works like credit you buy from the dashboard. Your usage is taken fro
   See [Access tokens](/security/tokens) for more about tokens.
 
 <Note>
-On the [Free plan](/about/free-plan) with a card, credit you buy doesn't add to the \$5 of monthly usage. Buy MPP credit for Pay As You Go organizations, or for a new organization with no card.
+On the [Free plan](/about/free-plan) with a card, buying credit doesn't increase your \$5 monthly usage allowance.
 </Note>
 
 ## The Agent Plan
 
-A new organization with no card can buy credit with MPP too. Its first purchase puts it on the Agent Plan, and it runs on the credit it buys:
+If your new organization has no card on file, your first MPP credit purchase moves it to the Agent Plan. Here's how the plan works:
 
-- **Organizations per card:** one card can start up to 3 Agent Plan organizations.
+- **Organizations per card:** you can use the same card to fund up to 3 Agent Plan organizations through Link.
 - **Limits:** the [Free plan limits](/about/free-plan#free-plan-limits): up to 3 Machines, 3 Sprites, volumes up to 5GB, and no performance Machines. There's no app limit. Dedicated IPv4 addresses, static egress IP addresses and extensions need a card.
-- **When the credit runs low:** a little before the credit runs out, Fly.io stops the organization's Machines and Sprites. "A little before" is the larger of \$1 or 3 hours of spend, plus 7 days of Managed Postgres. Managed Postgres keeps running, and the organization's admins get an email.
+- **When your credit runs low:** We stop your Machines and Sprites before you run out of credit. We reserve the greater of \$1 or 3 hours of usage, plus enough to cover 7 days of Managed Postgres. Your Managed Postgres clusters keep running, and we email your organization's admins.
 - **Top up:** another purchase lifts the stop, and the organization's Machines and Sprites can run again.
 - **Add a card:** the organization leaves the Agent Plan and pays by card as usual.
 
