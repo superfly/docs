@@ -1,6 +1,6 @@
 ---
 title: App Availability and Resiliency
-description: "Fly.io resiliency features, from two Machines per process group and standby Machines to health check routing, and what your app must handle itself."
+description: "Fly.io resiliency features, from two Machines per process group to health check routing, and what your app must handle itself."
 source_url: https://fly.io/docs/apps/app-availability/
 ---
 
@@ -53,7 +53,7 @@ You get redundancy by default on first deploy and when you deploy after scaling 
 Here's what Fly Launch (the `fly launch` or `fly deploy` command) does, based on your app configuration:
 
 * creates and starts [two Machines](#two-machines-for-process-groups-with-services) for process groups with services, sets automatic start and stop to true and minimum machines running to zero
-* creates and starts one Machine and creates one stopped [standby Machine](#standby-machines-for-process-groups-without-services) for process groups without services
+* creates and starts only one Machine for process groups without services, because a second copy of a worker can change how your app behaves. Learn more about [process groups without services](#process-groups-without-services).
 * creates and starts only one Machine if the process group has volumes mounted, because there's no built-in replication between volumes
 
 ### Two Machines for process groups with services
@@ -66,19 +66,19 @@ If a process group has services defined, two Machines are automatically created 
 * you redeploy an app using `fly deploy` after scaling down to zero, or
 * you add a new process group with services in the `fly.toml` file and then run `fly deploy`
 
-### Standby Machines for process groups without services
+### Process groups without services
 
-Standby Machines provide low-effort redundancy for process groups with no services defined. A process group with no services has no mappings to the external internet or to a private (Flycast) network, so Fly Proxy can't manage its connections and operation.
+A process group with no services has no mappings to the external internet or to a private (Flycast) network, so Fly Proxy can't manage its connections or start its Machines. Fly Launch creates one Machine for this kind of process group. A worker that runs scheduled jobs or pulls from a queue might do its work twice if you run two copies, so adding a second Machine is your decision.
 
-A standby Machine is a stopped Machine that's essentially paired to and watching a running Machine. The standby starts only if the paired Machine becomes unavailable.
+If your worker can safely run on more than one Machine, add one with [`fly scale count`](/launch/scale-count). For example, for a process group named `worker`:
 
-If a process group doesn't have services defined, then a standby Machine is automatically created, along with a running Machine, when:
+```bash
+fly scale count worker=2
+```
 
-* you deploy an app for the first time using `fly launch` or `fly deploy`,
-* you redeploy an app using `fly deploy` after scaling down to zero, or
-* you add a new process group in fly.toml and then run `fly deploy`
+### Existing standby Machines
 
-The standby Machine doesn't consume resources or start up until it's needed.
+Before flyctl v0.5.15, `fly launch` and `fly deploy` also created a stopped standby Machine for each process group without services. A standby Machine is paired to a running Machine and starts only if that Machine's host fails. flyctl no longer creates standby Machines, and the `--standby-for` flag is deprecated. Standby Machines you already have keep working.
 
 #### Remove a standby Machine
 
@@ -95,11 +95,9 @@ If you destroy a standby Machine, it is not recreated when you [scale up or back
 
 If you add services for a process group in `fly.toml` that previously had no services, then the standby designation is removed from the standby Machine on the next deploy.
 
-#### Create a standby Machine
+#### Make a standby Machine a regular Machine
 
-You can recreate the standby Machine if you scale down to 0 and then run `fly deploy`, which will create one Machine and one standby Machine again.
-
-At a lower level, you can also use the `fly machines update` command with the `--standby-for` option to create a standby configuration using two existing Machines.
+To clear a Machine's standby configuration so that it can start like any other Machine, [update it with an empty `--standby-for` value](/machines/flyctl/fly-machine-update#make-a-standby-machine-a-regular-machine).
 
 ### Turn off redundancy on deploy
 

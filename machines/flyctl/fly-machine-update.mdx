@@ -108,11 +108,7 @@ This sets the Machine's [`config.mounts.path`](/machines/api/machines-resource#m
 
 As for [`fly machine run`](/machines/flyctl/fly-machine-run#place-data-into-files-on-the-machine).
 
-## Make the Machine a stopped standby
-
-As for [`fly machine run`](/machines/flyctl/fly-machine-run#create-a-standby-machine).
-
-## Make a standby Machine a normal Machine
+## Make a standby Machine a regular Machine
 
 If a Machine is configured as a standby, it doesn't start unless one of its watched Machines experiences host failure. To clear a Machine's standby configuration and allow it to be started under other conditions, use the `--standby-for` flag with an empty string:
 
