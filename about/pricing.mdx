@@ -122,7 +122,11 @@ We charge for started and stopped Machines differently. For more details about h
 
 ### Stopped Fly Machines
 
-For stopped Machines we charge only for the root file system (rootfs) needed for each Machine. Each 1GB of rootfs for a Machine stopped for 30 days is \$0.15. The amount of rootfs needed is defined by your OCI image generated on your app plus a few [containerd](https://containerd.io/) tweaks on the underlying file system.
+For stopped and suspended Machines we charge only for the root file system (rootfs) needed for each Machine. Each 1GB of rootfs for a Machine stopped for 30 days is \$0.15. The rootfs size is the uncompressed size of your app's image, plus any writes the Machine keeps: all of them while it's suspended, and while it's stopped only those kept with [`persist_rootfs`](/reference/configuration#persist_rootfs). See [Machine billing](/about/billing#machine-billing) for details.
+
+<Note>
+Charges for the rootfs of stopped and suspended Machines start on February 1, 2027, and first appear on your March 2027 invoice. Until then, the [Cost Explorer](https://fly.io/dashboard/personal/billing/cost-explorer) shows a preview of these charges so you can see what you'd pay.
+</Note>
 
 ### Machine reservation blocks
 
