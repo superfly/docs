@@ -119,6 +119,16 @@
         "summary": "Create App",
         "description": "Create an app with the specified details in the request body.\n",
         "operationId": "Apps_create",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Makes a retry safe. Same as idempotency_key in the request body; if both are sent, they must match. The value may be quoted.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "description": "App body",
           "content": {
