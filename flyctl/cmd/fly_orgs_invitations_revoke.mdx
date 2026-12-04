@@ -1,0 +1,42 @@
+---
+title: fly orgs invitations revoke
+source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_invitations_revoke
+---
+
+Revoke the pending invitations to an organization sent to an email
+address, so the links in them stop working. An invitation that was already
+accepted can't be revoked; remove the member with `fly orgs remove`
+instead.
+
+Pass the organization slug and the email address as arguments. If `FLY_ORG`
+is set, pass only the email; a slug that names a different organization is
+an error. With neither, you pick from the organizations you administer in a
+terminal, and with no email you're prompted for one. There's no confirmation
+step.
+
+## Usage
+```
+fly orgs invitations revoke [slug] [email] [flags]
+```
+## Examples
+
+```
+  fly orgs invitations revoke my-org bob@example.com
+```
+## Options
+
+```
+  -h, --help   help for revoke
+  -j, --json   JSON output
+  -y, --yes    Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly orgs invitations](/flyctl/cmd/fly_orgs_invitations)	 - Manage invitations to an organization

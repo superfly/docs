@@ -1,0 +1,40 @@
+---
+title: fly orgs invitations list
+source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_invitations_list
+---
+
+List the invitations to an organization that haven't been accepted yet,
+oldest first, with who sent each one and when. Pass `--all` to include
+accepted invitations too.
+
+Pass the organization slug as an argument, or set `FLY_ORG`. With neither,
+you pick from the organizations you administer in a terminal; without a
+terminal, one of them is required.
+
+## Usage
+```
+fly orgs invitations list [slug] [flags]
+```
+## Examples
+
+```
+  fly orgs invitations list my-org
+  fly orgs invitations list my-org --all --json
+```
+## Options
+
+```
+      --all    Include invitations that were already accepted
+  -h, --help   help for list
+  -j, --json   JSON output
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly orgs invitations](/flyctl/cmd/fly_orgs_invitations)	 - Manage invitations to an organization

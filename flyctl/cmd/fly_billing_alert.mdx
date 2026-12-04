@@ -1,0 +1,40 @@
+---
+title: fly billing alert
+source_url: https://docs.fly.io/flyctl/cmd/fly_billing_alert
+---
+
+Show the organization's spend alert. Fly.io emails the org's admins and
+billing email when this month's usage invoice, after credits, reaches 90% and
+100% of the amount. The alert stops nothing. Org admins only.
+
+## Usage
+```
+fly billing alert [flags]
+```
+## Available Commands
+* [clear](/flyctl/cmd/fly_billing_alert_clear)	 - Remove the organization's spend alert
+* [set](/flyctl/cmd/fly_billing_alert_set)	 - Set the organization's spend alert
+
+## Examples
+
+```
+  fly billing alert -o my-org
+  fly billing alert -o my-org --json
+```
+## Options
+
+```
+  -h, --help         help for alert
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly billing](/flyctl/cmd/fly_billing)	 - Show and manage an organization's billing
