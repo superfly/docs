@@ -781,6 +781,29 @@
                             ]
                           },
                           {
+                            "group": "fly billing",
+                            "root": "flyctl/cmd/fly_billing",
+                            "pages": [
+                              {
+                                "group": "fly billing alert",
+                                "root": "flyctl/cmd/fly_billing_alert",
+                                "pages": [
+                                  "flyctl/cmd/fly_billing_alert_clear",
+                                  "flyctl/cmd/fly_billing_alert_set"
+                                ]
+                              },
+                              {
+                                "group": "fly billing credits",
+                                "root": "flyctl/cmd/fly_billing_credits",
+                                "pages": [
+                                  "flyctl/cmd/fly_billing_credits_buy"
+                                ]
+                              },
+                              "flyctl/cmd/fly_billing_show",
+                              "flyctl/cmd/fly_billing_usage"
+                            ]
+                          },
+                          {
                             "group": "fly certs",
                             "root": "flyctl/cmd/fly_certs",
                             "pages": [
@@ -1073,8 +1096,23 @@
                                 ]
                               },
                               "flyctl/cmd/fly_orgs_delete",
+                              {
+                                "group": "fly orgs invitations",
+                                "root": "flyctl/cmd/fly_orgs_invitations",
+                                "pages": [
+                                  "flyctl/cmd/fly_orgs_invitations_list",
+                                  "flyctl/cmd/fly_orgs_invitations_revoke"
+                                ]
+                              },
                               "flyctl/cmd/fly_orgs_invite",
                               "flyctl/cmd/fly_orgs_list",
+                              {
+                                "group": "fly orgs members",
+                                "root": "flyctl/cmd/fly_orgs_members",
+                                "pages": [
+                                  "flyctl/cmd/fly_orgs_members_update"
+                                ]
+                              },
                               "flyctl/cmd/fly_orgs_remove",
                               {
                                 "group": "fly orgs replay-sources",
@@ -1286,6 +1324,14 @@
                                 "root": "flyctl/cmd/fly_sprites_config",
                                 "pages": [
                                   "flyctl/cmd/fly_sprites_config_update"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites connectors",
+                                "root": "flyctl/cmd/fly_sprites_connectors",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_connectors_find",
+                                  "flyctl/cmd/fly_sprites_connectors_list"
                                 ]
                               },
                               "flyctl/cmd/fly_sprites_console",
