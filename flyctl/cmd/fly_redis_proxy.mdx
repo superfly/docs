@@ -5,15 +5,17 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_redis_proxy
 
 Forward local port 16379 to an Upstash Redis database over your
 organization's private network, and print the database password so you can
-connect with any Redis client. You pick the database from a list, so this
-needs a terminal; pass `--org` or set `FLY_ORG` to list only one
-organization's databases.
+connect with any Redis client.
+
+Give the database's name as the argument, or leave it out to pick from a
+list, which needs a terminal; pass `--org` or set `FLY_ORG` to list
+only one organization's databases.
 
 For a redis-cli session, use `fly redis connect` instead.
 
 ## Usage
 ```
-fly redis proxy [flags]
+fly redis proxy [name] [flags]
 ```
 ## Options
 

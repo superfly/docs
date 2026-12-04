@@ -1,0 +1,38 @@
+---
+title: fly billing credits
+source_url: https://docs.fly.io/flyctl/cmd/fly_billing_credits
+---
+
+Show each credit the organization can spend, with what is left and when it
+expires.
+
+## Usage
+```
+fly billing credits [flags]
+```
+## Available Commands
+* [buy](/flyctl/cmd/fly_billing_credits_buy)	 - Buy credit for the organization
+
+## Examples
+
+```
+  fly billing credits -o my-org
+  fly billing credits -o my-org --json
+```
+## Options
+
+```
+  -h, --help         help for credits
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly billing](/flyctl/cmd/fly_billing)	 - Show and manage an organization's billing

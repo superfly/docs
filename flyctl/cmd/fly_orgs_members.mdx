@@ -1,0 +1,31 @@
+---
+title: fly orgs members
+source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_members
+---
+
+Manage the members of an organization. To see the members and their
+roles, run `fly orgs show`; to add or remove them, use `fly orgs invite` and
+`fly orgs remove`.
+
+## Usage
+```
+fly orgs members [command] [flags]
+```
+## Available Commands
+* [update](/flyctl/cmd/fly_orgs_members_update)	 - Change a member's role or email alerts
+
+## Options
+
+```
+  -h, --help   help for members
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations

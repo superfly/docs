@@ -1,0 +1,50 @@
+---
+title: fly sprites connectors find
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_connectors_find
+---
+
+Match a service name, keyword, host or URL against the connectors the sprite
+can see, and print the best match, what to do next, and the runner-up
+candidates. With --json, print sprite-env's result as JSON.
+
+The JSON result has a "match" of connected, restricted, available, unsupported or
+none, the matching "connector", up to 5 runner-up "candidates", and a
+"next_step" to act on or relay. A connected HTTP connector is called at its
+gateway_base_url without an Authorization header: the gateway attaches the
+credential. For its request paths, see its usage_snippet or the provider's
+examples at GET \<gateway>/v1/gateway/list?provider=\<provider>.
+
+Quote a query that has more than one word. Exits 1 on errors, including a
+gateway response that is not a connector list.
+
+
+## Usage
+```
+fly sprites connectors find [flags] <service or host>
+```
+## Examples
+
+```
+  fly sprites connectors find grafana
+  fly sprites connectors find "hugging face"
+  fly sprites connectors find https://api.github.com/repos/acme/web/issues
+  fly sprites connectors find slack -s my-sprite --json | jq -r .next_step
+```
+## Options
+
+```
+  -h, --help            help for find
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites connectors](/flyctl/cmd/fly_sprites_connectors)	 - Find third-party API connectors a sprite can use

@@ -1,0 +1,34 @@
+---
+title: fly billing alert clear
+source_url: https://docs.fly.io/flyctl/cmd/fly_billing_alert_clear
+---
+
+Remove the spend alert, so Fly.io sends no more spend emails for this organization. Org admins only.
+
+## Usage
+```
+fly billing alert clear [flags]
+```
+## Examples
+
+```
+  fly billing alert clear -o my-org --yes
+```
+## Options
+
+```
+  -h, --help         help for clear
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+  -y, --yes          Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly billing alert](/flyctl/cmd/fly_billing_alert)	 - Show the organization's spend alert

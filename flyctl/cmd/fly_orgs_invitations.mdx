@@ -1,0 +1,32 @@
+---
+title: fly orgs invitations
+source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_invitations
+---
+
+List and revoke the invitations sent to join an organization. Send a new
+one with `fly orgs invite`. An invitation can't be resent: revoke it and
+invite the address again.
+
+## Usage
+```
+fly orgs invitations [command] [flags]
+```
+## Available Commands
+* [list](/flyctl/cmd/fly_orgs_invitations_list)	 - List pending invitations to an organization
+* [revoke](/flyctl/cmd/fly_orgs_invitations_revoke)	 - Revoke pending invitations to an organization
+
+## Options
+
+```
+  -h, --help   help for invitations
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly orgs](/flyctl/cmd/fly_orgs)	 - Manage Fly.io organizations
