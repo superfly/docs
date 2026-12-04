@@ -4,6 +4,8 @@ description: "Let Fly Proxy stop, suspend and restart your Machines based on tra
 source_url: https://fly.io/docs/launch/autostop-autostart/
 ---
 
+import ReplicatedDbAutostopSnippet from '/snippets/docs/replicated-db-autostop.mdx';
+
 Your app can meet peak demand without keeping extra Machines running. Use autostop/autostart to automatically start and stop or suspend existing Machines based on incoming requests. Fly Machines are fast to start and stop, and you [don't pay for their CPU and RAM](/about/pricing#stopped-fly-machines) when they're in a `stopped` or `suspended` state.
 
 Get all the details of [how Fly Proxy autostop/autostart works](/reference/fly-proxy-autostop-autostart).
@@ -46,6 +48,8 @@ On a mostly idle app, a volume can cost more than everything else combined. If y
 Autostop/autostart works well for apps with highly variable workloads, for smaller apps with low or sporadic traffic, and for most apps that aren't receiving requests continuously. You can reduce resource usage and costs by using autostop/autostart to manage your Fly Machines as demand decreases and increases. You'll never have to run excess Machines to handle peak load; you'll only run, and get charged for, the number of Machines that you need. You can choose to keep one or more Machines running in your primary region.
 
 Autostop/autostart isn't a fit for every workload. The Fly Proxy's stop loop runs every few minutes and stops at most one Machine per region per pass. That's fine for normal apps, but if you're running thousands of Machines in a single app (for example, [per-user dev environments](/blueprints/per-user-dev-environments)), the loop can't keep up. In that case, use [one app per user](/machines/guides-examples/one-app-per-user-why) with [dynamic routing](/networking/dynamic-request-routing), or have your app shut itself down when idle.
+
+<ReplicatedDbAutostopSnippet />
 
 ## Configure autostop/autostart {#configure-autostop-autostart}
 
