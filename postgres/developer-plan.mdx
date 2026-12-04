@@ -1,7 +1,7 @@
 ---
 title: Managed Postgres Developer plan
 sidebarTitle: Developer plan
-description: "Run a small, highly available Managed Postgres cluster for $4 a month on the Developer plan: what it includes, its limits, auto-pause, and how to upgrade."
+description: "Run a small, highly available Managed Postgres cluster for $4 a month on the Developer plan: what it includes, pricing, limits, and how to upgrade."
 ---
 
 **The Developer plan is Managed Postgres for side projects, prototypes and small apps. You get a highly available, two-node Postgres cluster with daily backups for \$4 a month.**
@@ -12,7 +12,6 @@ description: "Run a small, highly available Managed Postgres cluster for $4 a mo
 - **Daily backups:** one full backup a day, kept for 1 day. See [Backups](#backups).
 - **Storage:** 1GB to start, growing automatically up to 5GB.
 - **Up to 20 connections**, straight to Postgres.
-- **Auto-pause:** the cluster pauses when nothing is connected and wakes on the next connection. See [Auto-pause](#auto-pause).
 - Everything else in [Managed Postgres](/postgres): encryption, [extensions](/postgres/extensions), [metrics](/postgres/metrics), and access from your organization's [private network](/networking/private-networking).
 
 ## Pricing
@@ -35,7 +34,7 @@ The Developer plan is smaller and simpler than the other [Managed Postgres plans
 | Backups | One full backup a day, kept for 1 day | Kept for 10 days |
 | Restore | From a backup only | From a backup or a point in time |
 | Maintenance | Any time | In a [weekly window](/postgres/maintenance-windows) you choose |
-| Auto-pause | Yes | No |
+| Auto-pause | After 15 min with zero connections (stays awake while connected) | No |
 | Support | No direct support contact. We still respond to alerts on your cluster | Direct support from Fly.io |
 
 ## Backups
@@ -50,9 +49,9 @@ Developer plan clusters don't have a maintenance window. We can run maintenance 
 
 ## Auto-pause
 
-A Developer plan cluster pauses after 15 minutes with no client connections. While it's paused, the dashboard shows that it wakes on the next connection.
+A Developer plan cluster stays awake while any client holds a connection open. It pauses only after 15 minutes with zero client connections and wakes automatically on the next connection. While it's paused, the dashboard shows that it wakes on the next connection.
 
-When a client connects, the cluster wakes. This usually takes about 15 seconds, and can take up to 25. The connection waits for the cluster to wake, so set your client's connection timeout to at least 30 seconds.
+When a client connects, the cluster wakes in about 15 to 25 seconds. The connection waits for the cluster to wake, so set your client's connection timeout to at least 30 seconds.
 
 ## Storage limit
 
