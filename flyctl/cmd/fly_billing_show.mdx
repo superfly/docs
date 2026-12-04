@@ -1,0 +1,34 @@
+---
+title: fly billing show
+source_url: https://docs.fly.io/flyctl/cmd/fly_billing_show
+---
+
+Show the organization's billing status, plan, credit, this month's usage and,
+for org admins only, its spend alert. The same as fly billing.
+
+## Usage
+```
+fly billing show [flags]
+```
+## Examples
+
+```
+  fly billing show -o my-org
+```
+## Options
+
+```
+  -h, --help         help for show
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly billing](/flyctl/cmd/fly_billing)	 - Show and manage an organization's billing

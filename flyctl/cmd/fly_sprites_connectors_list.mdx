@@ -1,0 +1,41 @@
+---
+title: fly sprites connectors list
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_connectors_list
+---
+
+List the connectors the sprite can see, in one table per bucket. With --json,
+print the connector gateway's list for the sprite, GET \<gateway>/v1/gateway/list,
+as returned.
+
+If the gateway fails, its response body is printed on stderr and the
+command exits 1.
+
+
+## Usage
+```
+fly sprites connectors list [flags]
+```
+## Examples
+
+```
+  fly sprites connectors list
+  fly sprites connectors list -s my-sprite --json | jq '.connections[].provider'
+```
+## Options
+
+```
+  -h, --help            help for list
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites connectors](/flyctl/cmd/fly_sprites_connectors)	 - Find third-party API connectors a sprite can use

@@ -1,0 +1,46 @@
+---
+title: fly sprites connectors
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_connectors
+---
+
+Find the third-party API connectors a sprite can use without an API key.
+
+Connectors call third-party APIs with credentials the organization holds, so
+the sprite never sees them. The connector gateway answers for the sprite
+that calls it, so these commands run sprite-env in the target sprite. They
+print a summary by default; with --json they print sprite-env's JSON
+unchanged, for scripts and agents. The list has three buckets:
+
+  connections   connectors the sprite may use (gateway_base_url for HTTP)
+  restricted    connectors the sprite's access policy denies (manage_url,
+                access_reason)
+  available     providers that can be set up from the dashboard, including
+                ones already connected (setup_url for a person)
+
+Run 'find' before asking anyone for an API key or token. Agents should pass
+--json.
+
+
+## Usage
+```
+fly sprites connectors [command] [flags]
+```
+## Available Commands
+* [find](/flyctl/cmd/fly_sprites_connectors_find)	 - Find the connector for a service, host or URL
+* [list](/flyctl/cmd/fly_sprites_connectors_list)	 - List the connectors a sprite can see
+
+## Options
+
+```
+  -h, --help   help for connectors
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

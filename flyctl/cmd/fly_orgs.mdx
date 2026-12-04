@@ -4,8 +4,9 @@ sidebarTitle: "Manage Organizations (orgs)"
 source_url: https://docs.fly.io/flyctl/cmd/fly_orgs
 ---
 
-Manage Fly.io organizations: list, show, create and delete them, and
-invite or remove members. Every app belongs to an organization.
+Manage Fly.io organizations: list, show, create and delete them, invite
+or remove members, change members' roles, and manage pending invitations.
+Every app belongs to an organization.
 
 Start with `fly orgs list` to see your organizations' slugs, then
 `fly orgs show` for details and members.
@@ -18,8 +19,10 @@ fly orgs [command] [flags]
 * [create](/flyctl/cmd/fly_orgs_create)	 - Create an organization
 * [cross-network-replays](/flyctl/cmd/fly_orgs_cross-network-replays)	 - Manage cross-network replay settings
 * [delete](/flyctl/cmd/fly_orgs_delete)	 - Delete an organization
+* [invitations](/flyctl/cmd/fly_orgs_invitations)	 - Manage invitations to an organization
 * [invite](/flyctl/cmd/fly_orgs_invite)	 - Invite a user to an organization by email
 * [list](/flyctl/cmd/fly_orgs_list)	 - List your organizations
+* [members](/flyctl/cmd/fly_orgs_members)	 - Manage organization members
 * [remove](/flyctl/cmd/fly_orgs_remove)	 - Remove a user from an organization
 * [replay-sources](/flyctl/cmd/fly_orgs_replay-sources)	 - Manage allowed replay source organizations
 * [show](/flyctl/cmd/fly_orgs_show)	 - Show information about an organization
