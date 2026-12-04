@@ -1,6 +1,6 @@
 ---
 title: "High availability: run multiple Machines"
-description: "A Fly Machine runs on one host and won't move if that host fails. Run at least two Machines per process, using autostop/autostart or standbys to limit cost."
+description: "A Fly Machine runs on one host and won't move if that host fails. Run at least two Machines per process, using autostop/autostart to limit cost."
 source_url: https://fly.io/docs/blueprints/resilient-apps-multiple-machines/
 ---
 
@@ -12,7 +12,7 @@ source_url: https://fly.io/docs/blueprints/resilient-apps-multiple-machines/
 
 ## Overview
 
-To make your app resilient to single-host failure, create at least two Machines per app or process. Fly Proxy autostop/autostart and standby Machines are built-in platform features that you can use to start extra Machines only when needed.
+To make your app resilient to single-host failure, create at least two Machines per app or process. Fly Proxy autostop/autostart is a built-in platform feature that you can use to start extra Machines only when needed.
 
 ---
 
@@ -94,37 +94,17 @@ Learn more about [scaling the number of Machines](/launch/scale-count).
 
 ---
 
-## Standby Machines for apps without services
+## Apps without services
 
-When apps or processes are running tools like cron that don't require local storage or accept external requests, it's common to run only one Machine. Since these Machines don't have services configured, they can't be automatically started and stopped by the Fly Proxy. To add redundancy against host failures for this kind of Machine, use a standby Machine; it stays stopped and ready to take over in case the original Machine becomes unavailable.
+When apps or processes are running tools like cron that don't require local storage or accept external requests, it's common to run only one Machine. Since these Machines don't have services configured, Fly Proxy can't start and stop them automatically, and the first deploy creates only one Machine for them.
 
-Unlike Fly Proxy autostop/autostart, which starts Machines based on app traffic, a standby Machine watches the Machine it's paired to and starts only if that Machine becomes unavailable. Learn more about [standby Machines](/apps/app-availability#standby-machines-for-process-groups-without-services).
+To add redundancy against host failures for this kind of process, run a second Machine, but only if your worker can safely run twice. A cron job on two Machines runs every job twice unless something like a lock prevents it. To add a Machine to a process group named `worker`:
 
-### You get a standby Machine on first deploy
-
-When you deploy an app for the first time with the `fly launch` or `fly deploy` command, you automatically get a standby Machine for processes that don't have services configured in `fly.toml` (and therefore aren't visible to Fly Proxy). That standby Machine is a copy of the original, running Machine. You'll also get this standby Machine when you `fly deploy` after scaling to zero.
-
-### Create a standby Machine yourself
-
-If you don't already have a standby Machine for your worker Machines, then you can create one yourself.
-
-To create a standby Machine that will take over the same tasks when a worker Machine is down, use this one command to clone the worker Machine and make the clone a standby:
-
-```
-fly machine clone <worker machine id> --standby-for <worker machine id>
+```bash
+fly scale count worker=2
 ```
 
-**Using the Machines API:** To create a standby Machine with the Machines API, get and modify your worker Machine config and use that config to create a new standby Machine. Specify the standby in the Machine's config object: [config.standbys](/machines/api/machines-resource#machine-config-object-properties).
-
-### Bonus uses for standby Machines
-
-A standby Machine doesn't need to be a copy of the Machine it's watching. You can configure the standby Machine to run with any image you like when a watched Machine becomes unavailable; you can use it to run a recovery script, trigger alerts, or anything else. You can create a standby Machine for any Machine, including one with services.
-
-To create a standby Machine from a different image:
-
-```
-fly machine run <image> --standby-for <machine-id>
-```
+If you have standby Machines that an earlier flyctl version created, they keep working. Learn more about [existing standby Machines](/apps/app-availability#existing-standby-machines).
 
 ---
 
