@@ -24,6 +24,7 @@ The credit works like credit you buy from the dashboard. On Pay As You Go, we dr
   Organizations billed through a [Billing Organization](/about/billing#unified-billing) can't buy credit this way.
 - **A Link account**, so you can approve payments.
 - **Link CLI** (`@stripe/link-cli`) where your agent runs. Link CLI pays the MPP challenge for the agent. Connect it to your Link account once with `link-cli auth login`.
+- **To pay with USDC on Tempo instead**, you need a Tempo wallet and an MPP client in place of the Link account and Link CLI. See [Pay with USDC on Tempo](#pay-with-usdc-on-tempo).
 - **A Fly.io API token** for the organization. A short-lived organization token is best:
 
   ```bash
