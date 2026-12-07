@@ -1,16 +1,16 @@
 ---
 title: Buy Fly.io Credit with MPP
 sidebarTitle: Buy Credit with MPP
-description: "Let an AI agent add prepaid credit to your Fly.io organization with the Machine Payments Protocol (MPP) and Link, without opening the dashboard."
+description: "Let an AI agent add prepaid credit to your Fly.io organization with the Machine Payments Protocol (MPP), paid with Link or with USDC on Tempo, without opening the dashboard."
 ---
 
-**An AI agent can add prepaid credit to your Fly.io organization by paying over HTTP with the [Machine Payments Protocol](https://mpp.dev) (MPP). You approve each payment in the Link app. This page explains how it works and how to set your agent up.**
+**An AI agent can add prepaid credit to your Fly.io organization by paying over HTTP with the [Machine Payments Protocol](https://mpp.dev) (MPP), with Link or with USDC on Tempo. With Link, you approve each payment in the Link app. This page explains how it works and how to set your agent up.**
 
 ## How it works
 
 1. Your agent sends a request to the Fly.io credits endpoint with a Fly.io API token and the amount.
 1. Fly.io answers with an HTTP `402 Payment Required` challenge for that amount.
-1. The agent pays the challenge with [Link](https://link.com), Stripe's wallet, and you approve the payment in the Link app.
+1. The agent pays the challenge with [Link](https://link.com), Stripe's wallet, and you approve the payment in the Link app. Or it pays from its own wallet with [USDC on Tempo](#pay-with-usdc-on-tempo).
 1. Fly.io adds the credit to your organization.
 
 The credit works like credit you buy from the dashboard. On Pay As You Go, we draw down your credit first and bill any remaining usage on your monthly invoice. Organizations without a card on file run on prepaid credit alone, on the [Agent Plan](#the-agent-plan).
@@ -78,6 +78,31 @@ A successful purchase returns `200`:
 
 The `status` is `added` when the credit is on your balance. You can see it on the **Billing** page in the dashboard.
 
+## Pay with USDC on Tempo
+
+An organization that pays by card or tops up prepaid credit can also pay with USDC on [Tempo](https://tempo.xyz). A new organization with no card on file makes its first purchase with Link.
+
+Your agent needs:
+
+- **A wallet on Tempo mainnet** (chain 4217) that holds USDC.e, token `0x20c000000000000000000000b9537d11c60e8b50`. To make one, run `npx mppx account create --network mainnet`, then send USDC.e to its address.
+- **An MPP client** such as `mppx`.
+
+Tempo Wallet sells OpenUSD (OUSD), not USDC.e. A wallet that holds OUSD swaps it first on Tempo's Stablecoin DEX, or lets mppx swap in the same payment with `--auto-swap --pay-with 0x20c0000000000000000000006a37da5c996874be` (the OUSD token).
+
+With mppx, the agent runs one command:
+
+```bash
+npx mppx https://fly.io/api/v1/mpp/credits \
+  --network mainnet \
+  --currency 0x20c000000000000000000000b9537d11c60e8b50 \
+  -H "Authorization: $(fly tokens create org -o personal --expiry 1h)" \
+  -J '{"org_slug": "personal", "amount": "25"}' -i
+```
+
+`--currency` picks the Tempo challenge. Without it, mppx takes the Link challenge and stops. Add the two swap flags when the wallet holds OUSD.
+
+Fly.io answers `200` with `"status": "pending"`, because Stripe verifies the transfer onchain first. Fly.io checks again after about 10 minutes, and the credit usually follows then. Don't pay again. The network fee is a fraction of a cent, paid in a stablecoin.
+
 ## Check the result
 
 Link CLI exits with status `0` even when Fly.io doesn't return `200`, so check the HTTP status and `credit.status` in the response.
@@ -85,7 +110,7 @@ Link CLI exits with status `0` even when Fly.io doesn't return `200`, so check t
 | Response | What it means |
 | --- | --- |
 | `200` with `"status": "added"` | The credit is on your balance. |
-| `200` with `"status": "pending"` | The payment is still settling. Fly.io checks again after about 10 minutes, so the credit usually follows within 15 minutes. A bank payment through Link can take a few days. Don't pay again. |
+| `200` with `"status": "pending"` | The payment is still settling. Fly.io checks again after about 10 minutes, so the credit usually follows within 15 minutes. A USDC payment is pending at first, and its credit usually follows within about 10 minutes. A bank payment through Link can take a few days. Don't pay again. |
 | `400` | `org_slug` is missing, or `amount` isn't one of the allowed amounts. |
 | `401` | The Fly.io token is missing or has expired. Send a valid token in `Authorization`. Short-lived tokens, such as one created with `--expiry 1h`, expire quickly. |
 | `402` | The payment challenge. Without a token, it's only a price quote. |
