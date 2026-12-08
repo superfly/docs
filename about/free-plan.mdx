@@ -13,7 +13,7 @@ The Free plan is for your personal organization, the one we create when you sign
 - **Without a credit card:** you get **\$1 of credit** when you create your account. It's a one-time credit, and it expires after 7 days.
 - **With a credit card:** you get **\$5 of usage every month**.
 
-Adding a card doesn't move you to Pay As You Go. Your organization stays on the Free plan, with the same limits. Moving to Pay As You Go is a separate plan change that you choose. See [Upgrade to Pay As You Go](#upgrade-to-pay-as-you-go).
+Adding a card doesn't move you to Pay As You Go. Your organization stays on the Free plan. Moving to Pay As You Go is a separate plan change that you choose. See [Upgrade to Pay As You Go](#upgrade-to-pay-as-you-go).
 
 ## What the credit covers
 
@@ -38,7 +38,7 @@ Each card can be on only one organization's Free plan.
 - **Managed Postgres:** 1 cluster, on the Developer plan.
 - **Support:** [community support](https://community.fly.io).
 
-These limits are the same with or without a card.
+While you're using the \$1 credit without a card, Fly.io stops each Machine after 5 minutes of continuous runtime, even if it's busy or autostop is disabled. This includes workers and private Machines. If a Machine has no service configured for autostart, incoming requests won't restart it. Add a credit card to run Machines for longer.
 
 <Tip>
 `fly deploy` creates 2 Machines per app by default. Use `fly deploy --ha=false` to run 1 Machine per app, so you can run up to 3 apps.
