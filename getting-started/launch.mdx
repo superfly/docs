@@ -18,6 +18,14 @@ To deploy your app on Fly.io for the first time:
 4. If prompted, run `fly deploy` to deploy your new app (or to redeploy after changes!).
 </Card>
 
+If your Dockerfile is in a subdirectory, run this from your project root in step 3, using the path to your Dockerfile:
+
+```sh
+fly launch --dockerfile support/docker/production/Dockerfile
+```
+
+The project root is the build context, so source paths in Dockerfile `COPY` instructions are relative to that root.
+
   <img src="/images/moto-jump.png" alt="Illustration by Annie Ruygt of a phoenix jumping with a motor bike" />
 
 ## Next steps
