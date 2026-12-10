@@ -42,6 +42,8 @@ When the month's upcoming invoice, after credits, reaches 90% of the amount, Fly
 
 A spend alert only warns you. It doesn't stop your Machines or other resources, and it doesn't cap your bill.
 
+If your organization has a usage threshold, each threshold charge lowers the upcoming invoice that the alert watches. Refer to [Usage threshold charges](#usage-threshold-charges).
+
 Spend alerts work on every plan, including the [Free plan](/about/free-plan), and they include [Sprites](https://docs.sprites.dev) usage. Because the alert is based on the invoice after credits, free credits are used up before usage counts toward the alert.
 
 With [Unified Billing](#unified-billing), Linked Organizations don't have their own spend alert, because their usage goes on the Billing Organization's invoice. Set the alert on the Billing Organization. It counts the usage of all its Linked Organizations.
@@ -67,7 +69,7 @@ Usage takes some time to reach billing, so a charge can come a little after your
 
 Organizations created before December 9, 2026 don't have a usage threshold, and neither do organizations on an Enterprise plan or that pay by invoice. With [Unified Billing](#unified-billing), Linked Organizations don't have their own threshold. A Billing Organization's threshold counts the usage of all its Linked Organizations.
 
-A usage threshold is separate from a [spend alert](#spend-alerts), which only emails you. Neither one caps your bill.
+A [spend alert](#spend-alerts) only emails you, and neither a spend alert nor a usage threshold caps your bill. But each threshold charge lowers the upcoming invoice that a spend alert watches. So with a usage threshold, a spend alert set above the threshold usually doesn't go off, and an alert set below the threshold can go off again after each threshold charge.
 
 ### How the threshold goes up
 
