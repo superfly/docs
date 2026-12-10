@@ -1,0 +1,46 @@
+---
+title: fly sprites suspend
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_suspend
+---
+
+Save a sprite's memory and stop it. Its next start carries on where it
+left off, with the same processes and in-memory state, in a few seconds.
+
+A sprite that cannot be suspended, such as one with a network policy or an
+ephemeral disk, is stopped warm instead, and the result says why.
+--wake-after starts the sprite again after a delay. --shutdown-timeout sets
+how long the sprite's processes get to exit before they are killed, up to 5m.
+
+
+## Usage
+```
+fly sprites suspend [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites suspend my-sprite
+  fly sprites suspend --wake-after 8h
+  fly sprites suspend --shutdown-timeout 30s
+```
+## Options
+
+```
+  -h, --help                        help for suspend
+  -j, --json                        JSON output
+  -o, --org string                  The target Fly.io organization
+      --shutdown-timeout duration   How long the sprite's processes get to exit before they are killed, such as 30s, up to 5m
+  -s, --sprite string               The target sprite. Defaults to the one set with 'fly sprites use'
+      --wake-after duration         Start the sprite again after this long, such as 30m or 8h
+  -y, --yes                         Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

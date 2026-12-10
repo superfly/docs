@@ -1,0 +1,39 @@
+---
+title: fly sprites services status
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services_status
+---
+
+Show one service: its description, endpoint, command, desired state and
+restart policy, and its runtime state, including whether it is running and its
+last error. A sprite that is not running reports the service as not running
+without being woken.
+
+
+## Usage
+```
+fly sprites services status [flags] [sprite-name] <service>
+```
+## Examples
+
+```
+  fly sprites services status web
+  fly sprites services status my-sprite web --json
+```
+## Options
+
+```
+  -h, --help            help for status
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites services](/flyctl/cmd/fly_sprites_services)	 - Manage a sprite's services

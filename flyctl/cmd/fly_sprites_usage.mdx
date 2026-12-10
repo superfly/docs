@@ -1,0 +1,62 @@
+---
+title: fly sprites usage
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_usage
+---
+
+Show the usage recorded for the organization, or for one sprite: CPU time,
+reserved memory, hot and stored disk, and storage requests and traffic.
+Reading usage never wakes a sprite.
+
+The period runs from --start to --end, by default the last 24 hours. Each
+takes an RFC 3339 time, such as 2026-12-01T00:00:00Z, or a duration before
+now, such as 2h or 7d. --interval splits the period into buckets: a duration
+such as 1h, or auto for the finest that fits. --group-by sprite breaks the
+organization's usage down by sprite.
+
+--follow reads a sprite's usage once per --interval (1m by default) and prints
+a row for each, until interrupted. Each row ends 30 seconds before it is read,
+since usage is recorded with a delay.
+
+A single period prints every figure. Several periods, or --group-by sprite,
+print a table of CPU, memory, storage and egress; --json carries every
+figure, including hot storage and storage requests and ingress.
+
+Usage still being recorded, or with gaps in the records, is marked partial.
+
+
+## Usage
+```
+fly sprites usage [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites usage
+  fly sprites usage --start 7d --interval 1d --group-by sprite
+  fly sprites usage my-sprite --start 2026-12-01T00:00:00Z --end 2026-12-02T00:00:00Z
+  fly sprites usage my-sprite --follow --interval 30s
+  fly sprites usage --json | jq '.usage[0].cpu_time_sec'
+```
+## Options
+
+```
+      --end string        End of the period: an RFC 3339 time, or a duration before now (default now)
+  -f, --follow            Keep printing a sprite's usage until interrupted
+      --group-by string   Break the organization's usage down: sprite
+  -h, --help              help for usage
+      --interval string   Bucket size, such as 1h or 1d, or auto. With --follow, how often to read (default 1m)
+  -j, --json              JSON output
+  -o, --org string        The target Fly.io organization
+  -s, --sprite string     The target sprite. Defaults to the one set with 'fly sprites use'
+      --start string      Start of the period: an RFC 3339 time, or a duration before now such as 2h (default 24h before --end)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

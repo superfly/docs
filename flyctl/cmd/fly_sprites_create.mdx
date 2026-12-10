@@ -5,11 +5,16 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_create
 
 Create a new sprite in the selected organization.
 
-A sprite runs a base Ubuntu image with a writable overlay that holds your
-changes. It pauses when idle and resumes on demand.
+A sprite runs a base Ubuntu image, or the image --image names, with a
+writable overlay that holds your changes. It pauses when idle and resumes on
+demand. An image needs an explicit tag other than "latest", or a digest; a
+private one needs registry credentials from --image-auth or
+--image-auth-from-docker.
 
 After creating the sprite, this command opens a console in it unless
---skip-console or --json is passed or the command is not running in a terminal.
+--skip-console or --json is passed or flyctl isn't running interactively: no
+terminal, FLY_NO_PROMPT=1, or a coding agent ran it. When it skips the console
+for one of those reasons, it says so and prints the command that opens one.
 
 
 ## Usage
@@ -22,16 +27,33 @@ fly sprites create [flags] [sprite-name]
   fly sprites create my-sprite
   fly sprites create -o my-org dev-sprite --label env:dev
   fly sprites create my-sprite --skip-console
+  fly sprites create my-sprite --max-cpus 4 --max-ram-gb 8 --idle-timeout 10m
+  fly sprites create my-sprite --image ghcr.io/acme/app:1.2.3 --image-auth-from-docker
+  fly sprites create my-sprite --service web:3000 --service db:5432:tcp --no-start
 ```
 ## Options
 
 ```
-  -h, --help                help for create
-  -j, --json                JSON output
-      --label stringArray   Label to apply to the sprite (can be repeated)
-  -o, --org string          The target Fly.io organization
-      --skip-console        Exit after creating the sprite instead of opening a console
-  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
+      --ephemeral-disk               Rebuild the sprite's disk from its image at every cold start. A sprite with one has no checkpoints
+      --external-group-id string     Your own identifier for grouping sprites
+  -h, --help                         help for create
+      --idle-timeout duration        How long the sprite stays running once idle, from 10s to 24h
+      --image string                 Container image to build the sprite from, with an explicit tag other than latest, or a digest
+      --image-auth string            Registry credentials for --image, as base64(username:token)
+      --image-auth-from-docker       Read registry credentials for --image from the Docker config (~/.docker/config.json)
+      --init string                  What runs as the sprite's init: "auto", "systemd" or "none"
+  -j, --json                         JSON output
+      --label stringArray            Label to add to the sprite (can be repeated)
+      --max-cpus int                 Number of vCPUs the sprite can use
+      --max-disk-gb float            Size of the sprite's root filesystem, in GiB. It can grow but not shrink
+      --max-ram-gb float             Memory the sprite can use, in GiB
+      --no-auto-idle                 Keep the sprite running when idle, until it is stopped
+      --no-start                     Create the sprite without starting it
+  -o, --org string                   The target Fly.io organization
+      --required-label stringArray   Label a token must allow to reach the sprite (can be repeated)
+      --service stringArray          Service to declare, as NAME:PORT or NAME:PORT:http|tcp (can be repeated)
+      --skip-console                 Exit after creating the sprite instead of opening a console
+  -s, --sprite string                The target sprite. Defaults to the one set with 'fly sprites use'
 ```
 ## Global Options
 

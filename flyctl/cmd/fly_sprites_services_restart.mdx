@@ -1,0 +1,39 @@
+---
+title: fly sprites services restart
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services_restart
+---
+
+Restart a service in a sprite, starting the sprite first if it is not running.
+The command waits until the service has been told to restart and reports the
+result.
+
+
+## Usage
+```
+fly sprites services restart [flags] [sprite-name] <service>
+```
+## Examples
+
+```
+  fly sprites services restart web
+  fly sprites services restart my-sprite web --json
+```
+## Options
+
+```
+  -h, --help            help for restart
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites services](/flyctl/cmd/fly_sprites_services)	 - Manage a sprite's services

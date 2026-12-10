@@ -5,7 +5,8 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_attenuate
 
 Restrict a Fly.io API token by appending caveats to it, and print the new
 token. The original token keeps working; the new one can do only what both
-the original and the caveats allow. This happens locally, with no API call.
+the original and the caveats allow. For a Fly.io token this happens locally,
+with no API call.
 
 The token to restrict is the one fly is using, normally passed with `-t`
 or `FLY_API_TOKEN`. Caveats are a JSON-encoded caveat set read from
@@ -14,6 +15,31 @@ for the caveat format.
 
 The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
+To narrow a Sprites API token instead, pass any of the Sprites narrowing
+flags. The token comes from `SPRITE_TOKEN`, or else `--access-token`
+(`-t`), and the Sprites API narrows it, since Sprite names resolve to
+ids there; like a Fly.io token's caveats, the narrower copy is revoked with
+the original. It is printed bare, as "fm2_...", with what it allows on
+stderr, or with `--json` as its token and caveats. With `--json`, a
+Fly.io token is printed as {"token": "..."}; FLY_JSON alone leaves it bare.
+
+Narrowing flags, each of which only takes access away:
+
+  --sprite NAME            only this Sprite, with every action on it; repeat
+                           for more. NAME=ACTION[,ACTION...] allows only those
+                           actions (read, exec, fs, console, checkpoint,
+                           restore, fork, start, stop, destroy, services,
+                           mailbox, create, update, automations, proxy)
+  --label LABEL            only Sprites with this label; repeatable
+  --name-prefix PREFIX     only Sprites whose names start with PREFIX
+  --max-sprites N          create at most N Sprites
+  --read-only              read Sprites and the organization, change nothing
+  --privilege NAME         only these privileges (service.proxy, usage.read,
+                           sprite.full_access); repeatable
+  --expiry DURATION        expire after DURATION, at most a year (8760h)
+
+The narrowed token cannot mint further tokens.
+
 ## Usage
 ```
 fly tokens attenuate [flags]
@@ -21,8 +47,16 @@ fly tokens attenuate [flags]
 ## Options
 
 ```
-  -f, --file string   Filename to read caveats from. Defaults to stdin
-  -h, --help          help for attenuate
+  -x, --expiry duration         Sprites tokens: the duration that the token will be valid, at most a year
+  -f, --file string             Filename to read caveats from. Defaults to stdin
+  -h, --help                    help for attenuate
+  -j, --json                    JSON output
+      --label stringArray       Allow only Sprites with this label. Can be repeated
+      --max-sprites int         The most Sprites the token may create
+      --name-prefix string      Allow only Sprites whose names start with this prefix
+      --privilege stringArray   Allow only this privilege (service.proxy, usage.read, sprite.full_access). Can be repeated
+      --read-only               Allow only reading Sprites and the organization
+      --sprite stringArray      Allow only this Sprite, as NAME or NAME=ACTION[,ACTION...]. Can be repeated
 ```
 ## Global Options
 

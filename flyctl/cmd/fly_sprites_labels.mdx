@@ -1,0 +1,36 @@
+---
+title: fly sprites labels
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_labels
+---
+
+Add a label to, or remove one from, one or more sprites. Each sprite changes on
+its own: one that fails, for example because it does not exist, is reported
+and the rest still change. The command exits non-zero when any failed.
+
+Labels decide which service grants, connectors and tokens cover a sprite.
+To see a sprite's labels, run 'fly sprites info'.
+
+
+## Usage
+```
+fly sprites labels [command] [flags]
+```
+## Available Commands
+* [add](/flyctl/cmd/fly_sprites_labels_add)	 - Add a label to sprites
+* [remove](/flyctl/cmd/fly_sprites_labels_remove)	 - Remove a label from sprites
+
+## Options
+
+```
+  -h, --help   help for labels
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

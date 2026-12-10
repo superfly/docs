@@ -1,0 +1,47 @@
+---
+title: fly mpg plans
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_plans
+---
+
+List the Managed Postgres plans an organization can use, cheapest first,
+with each plan's CPU, memory and monthly price. Pass a value from the Plan
+column (plan in --json) to `fly mpg create --plan`. The default plan is the one `fly mpg create`
+uses without --plan.
+
+The organization comes from --org (or FLY_ORG), or you're asked for it in a
+terminal. If your only organization is your personal one, it's used without
+asking.
+
+If flyctl can't fetch the organization's plans, it warns on stderr and lists
+every plan it knows; your organization may not be able to use all of them.
+
+With --json, stdout gets an array of objects with the keys plan, name, cpu,
+memory, price_per_month_usd and default.
+
+## Usage
+```
+fly mpg plans [flags]
+```
+## Examples
+
+```
+  fly mpg plans --org my-org
+  fly mpg plans --org my-org --json
+```
+## Options
+
+```
+  -h, --help         help for plans
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

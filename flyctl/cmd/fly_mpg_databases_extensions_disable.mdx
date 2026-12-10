@@ -17,6 +17,13 @@ required.
 ```
 fly mpg databases extensions disable <EXTENSION> [flags]
 ```
+## Examples
+
+```
+  fly mpg databases extensions disable pg_trgm --cluster <CLUSTER_ID> --database app
+  # --force also drops every object that depends on the extension (CASCADE):
+  fly mpg databases extensions disable pg_trgm --cluster <CLUSTER_ID> --database app --force
+```
 ## Options
 
 ```

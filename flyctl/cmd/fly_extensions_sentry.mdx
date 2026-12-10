@@ -3,16 +3,17 @@ title: fly extensions sentry
 source_url: https://docs.fly.io/flyctl/cmd/fly_extensions_sentry
 ---
 
-Provision and manage Sentry error-tracking projects for your Fly apps.
-Each app can have one project. Create it with `fly ext sentry create`,
-then open its errors with `fly ext sentry dashboard`.
+Manage existing Sentry error-tracking projects for your Fly apps.
+New Sentry extension integrations are no longer available (sign up at
+https://sentry.io/signup/ instead), but existing projects can still be
+listed with `fly ext sentry list`, opened with `fly ext sentry dashboard`,
+or removed with `fly ext sentry destroy`.
 
 ## Usage
 ```
 fly extensions sentry [command] [flags]
 ```
 ## Available Commands
-* [create](/flyctl/cmd/fly_extensions_sentry_create)	 - Provision a Sentry project for a Fly.io app
 * [dashboard](/flyctl/cmd/fly_extensions_sentry_dashboard)	 - View application errors in the Sentry dashboard
 * [destroy](/flyctl/cmd/fly_extensions_sentry_destroy)	 - Remove a Sentry project from Fly.io
 * [list](/flyctl/cmd/fly_extensions_sentry_list)	 - List your Sentry projects

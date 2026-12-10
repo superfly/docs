@@ -1,0 +1,52 @@
+---
+title: fly sprites grants create
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_grants_create
+---
+
+Create a service grant with the given ID, letting the source sprites use a
+service on the target sprites. Name the service with --service, or with
+--target SPRITE/SERVICE, which also names the one target sprite. Name one
+source sprite with --source, or match sprites by label with --source-label;
+likewise --target-label for targets. -f reads the grant as JSON, as the
+Sprites API takes it: service_name, description, and source and target as
+{"labels_all": [...]}.
+
+
+## Usage
+```
+fly sprites grants create [flags] <id>
+```
+## Examples
+
+```
+  fly sprites grants create web-to-db --source web --target db/postgres
+  fly sprites grants create workers-to-api --service api --source-label worker --target-label backend \
+    --description 'Workers may call the backend API service'
+  fly sprites grants create public-dashboards --service dashboard \
+    --source-label sprite_public_internet --target-label public-dashboard
+```
+## Options
+
+```
+      --description string         What the grant is for
+  -f, --file string                JSON file with the grant, or - for standard input, instead of the flags above
+  -h, --help                       help for create
+  -j, --json                       JSON output
+  -o, --org string                 The target Fly.io organization
+      --service string             The service the grant covers
+      --source string              The one sprite allowed to use the service
+      --source-label stringArray   Allow sprites with this label; repeat to require several
+      --target string              The one target sprite and its service, as SPRITE/SERVICE
+      --target-label stringArray   Open the service on sprites with this label; repeat to require several
+  -y, --yes                        Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites grants](/flyctl/cmd/fly_sprites_grants)	 - Manage service grants: which sprites may use which services

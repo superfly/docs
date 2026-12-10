@@ -1,0 +1,38 @@
+---
+title: fly sprites network-policy show
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_network-policy_show
+---
+
+Show the rules in a sprite's network policy as a table. --json prints the
+policy as 'fly sprites network-policy set --file' reads it, so it can be
+edited and set again.
+
+
+## Usage
+```
+fly sprites network-policy show [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites network-policy show my-sprite
+  fly sprites network-policy show --json > policy.json
+```
+## Options
+
+```
+  -h, --help            help for show
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites network-policy](/flyctl/cmd/fly_sprites_network-policy)	 - Show or change a sprite's network policy

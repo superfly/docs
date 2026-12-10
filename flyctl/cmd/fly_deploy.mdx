@@ -61,7 +61,7 @@ fly deploy [WORKING_DIRECTORY] [flags]
       --compression-level int            Compression level to use for the image. Defaults to 7. (default 7)
   -c, --config string                    Path to application configuration file
       --deploy-retries string            Number of times to retry a deployment if it fails (default "auto")
-      --depot string[="true"]            Deploy using depot to build the image (default "auto")
+      --depot string[="true"]            Deploy using Depot to build the image ('auto', 'true', or 'false') (default "auto")
       --depot-scope string               The scope of the Depot builder's cache to use (org or app) (default "org")
       --detach                           Return immediately instead of monitoring deployment progress
       --dns-checks                       Perform DNS checks during deployment (default true)
@@ -71,7 +71,7 @@ fly deploy [WORKING_DIRECTORY] [flags]
       --exclude-regions strings          Deploy to all machines except machines in these regions. Multiple regions can be specified with comma separated values or by providing the flag multiple times.
       --file-literal stringArray         Set of literals in the form of /path/inside/machine=VALUE pairs where VALUE is the content. Can be specified multiple times.
       --file-local stringArray           Set of files in the form of /path/inside/machine=<local/path> pairs. Can be specified multiple times.
-      --file-secret stringArray          Set of secrets in the form of /path/inside/machine=SECRET pairs where SECRET is the name of the secret. Can be specified multiple times.
+      --file-secret stringArray          Set of secrets in the form of /path/inside/machine=SECRET pairs where SECRET is the name of an app secret containing base64-encoded file contents. Can be specified multiple times.
       --flycast                          Allocate a private IPv6 addresses
       --ha                               Create spare machines that increases app availability (default true)
   -h, --help                             help for deploy
@@ -82,13 +82,12 @@ fly deploy [WORKING_DIRECTORY] [flags]
       --image-label string               Image label to use when tagging and pushing to the fly registry. Defaults to "deployment-{timestamp}".
       --label stringArray                Add custom metadata to an image via docker labels
       --lease-timeout string             Time duration to lease individual machines while running deployment. All machines are leased at the beginning and released at the end.The lease is refreshed periodically for this same time, which is why it is short.flyctl releases leases in most cases. (default "13s")
-      --local-only                       Perform builds locally using the local docker daemon. The default is --remote-only.
+      --local-only                       Perform builds locally using the local docker daemon. Use --remote-only to build remotely.
       --max-concurrent int               Maximum number of machines to operate on concurrently. (default 8)
       --max-unavailable float            Max number of unavailable machines during rolling updates. A number between 0 and 1 means percent of total machines (default 0.33)
       --nixpacks                         Deploy using nixpacks to build the image
       --no-cache                         Do not use the build cache when building the image
       --no-public-ips                    Do not allocate any new public IP addresses
-      --now                              Deploy now without confirmation
       --only-machines strings            Deploy to machines only with these IDs. Multiple IDs can be specified with comma separated values or by providing the flag multiple times.
       --primary-region string            Override primary region in fly.toml configuration.
       --process-groups strings           Deploy to machines only in these process groups
@@ -96,9 +95,9 @@ fly deploy [WORKING_DIRECTORY] [flags]
       --recreate-builder                 Recreate the builder app, if it exists
       --regions strings                  Deploy to machines only in these regions. Multiple regions can be specified with comma separated values or by providing the flag multiple times.
       --release-command-timeout string   Time duration to wait for a release command finish running, or 'none' to disable. (default "5m0s")
-      --remote-only                      Perform builds on a remote builder instance instead of using the local docker daemon. This is the default. Use --local-only to build locally.
+      --remote-only                      Perform builds on a remote builder instance instead of using the local docker daemon. Use --local-only to build locally.
       --rollback                         Record a redeploy of a previous release image as a rollback (requires --image).
-  -s, --signal string                    Signal to stop the machine with for bluegreen strategy (default: SIGINT)
+  -s, --signal string                    Override each Machine's configured stop signal for the bluegreen strategy (SIGINT if none is configured)
       --skip-release-command             Do not run the release command during deployment.
       --smoke-checks                     Perform smoke checks during deployment (default true)
       --strategy string                  The strategy for replacing running instances. Options are canary, rolling, bluegreen, or immediate. The default strategy is rolling.

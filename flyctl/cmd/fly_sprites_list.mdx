@@ -9,6 +9,10 @@ In a terminal this prints a table. When the output is piped, or with --quiet,
 it prints one sprite name per line, for use in scripts. Use --json for full
 details.
 
+--watch redraws the table as sprites change, until you interrupt it (Ctrl-C).
+It follows the organization's change feed, or lists the sprites again every
+2 seconds where the feed is not available. It runs only in a terminal.
+
 
 ## Usage
 ```
@@ -30,7 +34,7 @@ fly sprites list [flags]
   -o, --org string      The target Fly.io organization
       --prefix string   Only list sprites whose names start with this prefix
   -q, --quiet           Only list sprite names, one per line, even in a terminal
-  -w, --watch           Refresh the list until interrupted
+  -w, --watch           Keep the list up to date as sprites change, until interrupted. Needs a terminal
 ```
 ## Global Options
 

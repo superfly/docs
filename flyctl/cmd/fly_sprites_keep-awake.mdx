@@ -1,0 +1,42 @@
+---
+title: fly sprites keep-awake
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_keep-awake
+---
+
+Hold a sprite awake through work that no exec, console or connection
+covers, such as a long build started in the background. --for starts the
+sprite if needed and holds it for up to an hour, replacing any earlier hold;
+renew it before it ends. --release ends the hold, and the sprite then idles
+as usual. Stopping the sprite also ends it.
+
+
+## Usage
+```
+fly sprites keep-awake [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites keep-awake my-sprite --for 30m
+  fly sprites keep-awake --release
+```
+## Options
+
+```
+      --for duration    Keep the sprite awake for this long, up to 1h
+  -h, --help            help for keep-awake
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+      --release         End the hold so the sprite idles as usual
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

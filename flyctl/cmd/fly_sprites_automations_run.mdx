@@ -1,0 +1,39 @@
+---
+title: fly sprites automations run
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_automations_run
+---
+
+Run an automation's action now, outside its schedule, even while it is
+paused. The command returns once the run is accepted, not finished; check its
+exit code and error with 'fly sprites automations get'.
+
+
+## Usage
+```
+fly sprites automations run [flags] [sprite-name] <automation>
+```
+## Examples
+
+```
+  fly sprites automations run nightly
+  fly sprites automations run my-sprite nightly --json
+```
+## Options
+
+```
+  -h, --help            help for run
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites automations](/flyctl/cmd/fly_sprites_automations)	 - Manage a sprite's scheduled automations

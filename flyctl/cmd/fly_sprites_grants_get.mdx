@@ -1,0 +1,37 @@
+---
+title: fly sprites grants get
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_grants_get
+---
+
+Show one service grant. A grant is identified by its service and ID; --service
+is needed only when grants for several services share the ID.
+
+
+## Usage
+```
+fly sprites grants get [flags] <id>
+```
+## Examples
+
+```
+  fly sprites grants get workers-to-api
+  fly sprites grants get workers-to-api --service api --json
+```
+## Options
+
+```
+  -h, --help             help for get
+  -j, --json             JSON output
+  -o, --org string       The target Fly.io organization
+      --service string   The grant's service; needed only when grants for several services share the ID
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites grants](/flyctl/cmd/fly_sprites_grants)	 - Manage service grants: which sprites may use which services

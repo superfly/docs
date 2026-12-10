@@ -1,0 +1,37 @@
+---
+title: fly sprites labels add
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_labels_add
+---
+
+Add a label to sprites. Each sprite changes on its own; the command reports each
+and exits non-zero when any failed.
+
+
+## Usage
+```
+fly sprites labels add [flags] <label> <sprite-name>...
+```
+## Examples
+
+```
+  fly sprites labels add env:dev my-sprite
+  fly sprites labels add team-a web-1 web-2 web-3 --json
+```
+## Options
+
+```
+  -h, --help         help for add
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+  -y, --yes          Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites labels](/flyctl/cmd/fly_sprites_labels)	 - Add or remove a label on sprites

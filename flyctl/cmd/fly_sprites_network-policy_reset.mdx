@@ -1,0 +1,39 @@
+---
+title: fly sprites network-policy reset
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_network-policy_reset
+---
+
+Remove every rule from a sprite's network policy, so it can reach the
+internet again. Removing the rules restarts the sprite from its files, ending
+its sessions. It asks for confirmation unless --yes is set.
+
+
+## Usage
+```
+fly sprites network-policy reset [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites network-policy reset my-sprite
+  fly sprites network-policy reset --yes
+```
+## Options
+
+```
+  -h, --help            help for reset
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites network-policy](/flyctl/cmd/fly_sprites_network-policy)	 - Show or change a sprite's network policy

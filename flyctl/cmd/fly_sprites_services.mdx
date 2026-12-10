@@ -1,0 +1,39 @@
+---
+title: fly sprites services
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services
+---
+
+List, inspect, register, unregister, start, stop and restart the services a
+sprite runs, and read their output. A service is a named process the sprite keeps running, an
+endpoint it listens on, or both.
+
+
+## Usage
+```
+fly sprites services [command] [flags]
+```
+## Available Commands
+* [list](/flyctl/cmd/fly_sprites_services_list)	 - List a sprite's services
+* [logs](/flyctl/cmd/fly_sprites_services_logs)	 - View a service's logs
+* [register](/flyctl/cmd/fly_sprites_services_register)	 - Register a service, replacing one of the same name
+* [restart](/flyctl/cmd/fly_sprites_services_restart)	 - Restart a service
+* [start](/flyctl/cmd/fly_sprites_services_start)	 - Start a service
+* [status](/flyctl/cmd/fly_sprites_services_status)	 - Show a service's definition and whether it is running
+* [stop](/flyctl/cmd/fly_sprites_services_stop)	 - Stop a service
+* [unregister](/flyctl/cmd/fly_sprites_services_unregister)	 - Remove a service from a sprite
+
+## Options
+
+```
+  -h, --help   help for services
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

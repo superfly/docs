@@ -1,0 +1,39 @@
+---
+title: fly sprites services start
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services_start
+---
+
+Start a service in a sprite, starting the sprite first if it is not running.
+The command waits until the service has been told to start and reports the
+result.
+
+
+## Usage
+```
+fly sprites services start [flags] [sprite-name] <service>
+```
+## Examples
+
+```
+  fly sprites services start web
+  fly sprites services start my-sprite web --json
+```
+## Options
+
+```
+  -h, --help            help for start
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites services](/flyctl/cmd/fly_sprites_services)	 - Manage a sprite's services

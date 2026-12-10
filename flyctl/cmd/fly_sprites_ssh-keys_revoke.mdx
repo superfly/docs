@@ -1,0 +1,36 @@
+---
+title: fly sprites ssh-keys revoke
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_ssh-keys_revoke
+---
+
+Revoke an SSH key by its fingerprint, as 'fly sprites ssh-keys list' shows it.
+Sessions open with the key end, and it can no longer sign in.
+
+
+## Usage
+```
+fly sprites ssh-keys revoke [flags] <fingerprint>
+```
+## Examples
+
+```
+  fly sprites ssh-keys revoke SHA256:3l0Wq...
+```
+## Options
+
+```
+  -h, --help         help for revoke
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+  -y, --yes          Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites ssh-keys](/flyctl/cmd/fly_sprites_ssh-keys)	 - Manage the SSH keys authorized for the organization

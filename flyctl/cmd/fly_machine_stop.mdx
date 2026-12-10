@@ -25,7 +25,7 @@ fly machine stop [<id>...] [flags]
   -a, --app string              Application name
   -c, --config string           Path to application configuration file
   -h, --help                    help for stop
-  -s, --signal string           Signal to stop the machine with (default: SIGINT)
+  -s, --signal string           Override the Machine's configured stop signal (SIGINT if none is configured)
       --timeout int             Seconds to wait before sending SIGKILL to the machine
   -w, --wait-timeout duration   Time duration to wait for individual machines to transition states and become stopped.
 ```

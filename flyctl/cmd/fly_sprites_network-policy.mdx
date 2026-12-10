@@ -1,0 +1,41 @@
+---
+title: fly sprites network-policy
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_network-policy
+---
+
+Show, set and reset the rules that limit what a sprite can reach on the
+network. With no rules, a sprite can reach the internet. With rules, only what
+they allow resolves and connects.
+
+A policy is a JSON object, {"rules": [...]}. Each rule is a domain rule
+({"domain": "api.example.com", "action": "allow"}, optionally with "methods"
+and "paths"), a preset ({"include": "package-registries"}), or an address
+rule ({"address": "db.example.com", "protocol": "tcp", "port": 5432,
+"action": "allow"}; public IPv4/CIDR ranges are also accepted, while private
+and reserved IPv4 ranges are rejected).
+
+
+## Usage
+```
+fly sprites network-policy [command] [flags]
+```
+## Available Commands
+* [reset](/flyctl/cmd/fly_sprites_network-policy_reset)	 - Remove a sprite's network policy
+* [set](/flyctl/cmd/fly_sprites_network-policy_set)	 - Replace a sprite's network policy
+* [show](/flyctl/cmd/fly_sprites_network-policy_show)	 - Show a sprite's network policy
+
+## Options
+
+```
+  -h, --help   help for network-policy
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents
