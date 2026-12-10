@@ -1,6 +1,6 @@
 ---
 title: Fly.io Billing
-description: "Understand how Fly.io bills each organization monthly: Machine, volume and snapshot charges, invoices, unified billing, payment options, and account deletion."
+description: "Understand how Fly.io bills each organization monthly: Machine, volume and snapshot charges, invoices, usage threshold charges, unified billing, payment options, and account deletion."
 source_url: https://fly.io/docs/about/billing/
 ---
 
@@ -9,6 +9,8 @@ source_url: https://fly.io/docs/about/billing/
 Billing for Fly.io is monthly per organization. Organizations are administrative entities that enable you to add members, share app development environments, and manage billing.
 
 New customers and all new organizations (including those created by previously existing customers) are billed monthly for resource usage. Refer to our resource [Pricing page](/about/pricing) for details.
+
+A new organization is also charged during the month if its usage reaches its usage threshold. Refer to [Usage threshold charges](#usage-threshold-charges).
 
 ---
 
@@ -52,6 +54,28 @@ You need to be an admin of the organization.
 1. In the **Spend Alert** card, enter a whole dollar amount and click **Save**.
 
 To change the amount, enter a new one and click **Save**. To turn the alert off, click **Remove**.
+
+---
+
+## Usage threshold charges
+
+New organizations have a usage threshold, which starts at \$1,000. When the organization's invoice for the month, after credits, reaches the threshold, Fly.io charges your payment method for the threshold amount straight away, instead of waiting for the end of the month. Each charge is its own invoice, with a line called **Usage threshold charge**.
+
+A threshold charge pays for usage you've already had that month, so it doesn't add to your bill. Your invoice at the end of the month covers only the usage that threshold charges haven't. For example, with a \$1,000 threshold, a month with \$2,500 of usage has two threshold charges of \$1,000 and an end-of-month invoice for \$500.
+
+Usage takes some time to reach billing, so a charge can come a little after your usage passes the threshold. If your usage has passed the threshold more than once by then, you get a separate charge for each time it did.
+
+Organizations created before December 9, 2026 don't have a usage threshold, and neither do organizations on an Enterprise plan or that pay by invoice. With [Unified Billing](#unified-billing), Linked Organizations don't have their own threshold. A Billing Organization's threshold counts the usage of all its Linked Organizations.
+
+A usage threshold is separate from a [spend alert](#spend-alerts), which only emails you. Neither one caps your bill.
+
+### How the threshold goes up
+
+After three invoices in a row at or above your threshold are paid, the threshold doubles, from \$1,000 to \$2,000, and then to \$4,000. Both threshold charges and end-of-month invoices count. An invoice below the threshold, or one that isn't paid, starts the count again. After three in a row at \$4,000, threshold charges stop, and the organization is billed at the end of each month only.
+
+### If a threshold charge is declined
+
+A declined threshold charge is overdue, like any other unpaid invoice. It's listed under **Overdue invoices** in the **Billing** section of your [dashboard](https://fly.io/dashboard/personal/billing). Update your payment method, then click **Pay** next to the invoice. You need to be an admin of the organization to pay it.
 
 ---
 
