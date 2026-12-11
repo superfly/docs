@@ -417,18 +417,6 @@ If a particular process or user on the Machine should not have access to the sec
 
 In the case of secrets, the data itself is not stored in the Machine config; instead, the name of the secret is stored in the `files.secret_name` config property and when the Machine is created, that secret is retrieved from the vault and its decoded value is written to the file.
 
-## Create a standby Machine
-
-For the sake of resilience, you can create a stopped [standby](/apps/app-availability#standby-machines-for-process-groups-without-services) for Machines that don't have Fly Proxy services and therefore can't be supplemented by Fly Proxy "autostart" in case of a host failure.
-
-```bash
-fly machine run . --standby-for 287444ec026748,148ed726c54768
-```
-
-Standby Machines normally remain stopped unless the watched Machines are affected by a host failure. To allow a standby Machine to be started, you can clear its standby configuration [with `fly machine update`](/machines/flyctl/fly-machine-update#make-a-standby-machine-a-normal-machine).
-
-The `--standby-for` flag sets the [`config.standbys`](/machines/api/machines-resource#machine-config-object-properties) Machine property.
-
 ## Start a Machine on a schedule
 
 Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on a fuzzy `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per (approximate) hour, day, week, or month. For machines created with `fly machine create --schedule`, the first run will need to be manually started, since the cycle begins on the first machine start. Scheduled machines cannot be started via flyctl or Machines API commands, they will only run according to the schedule. 
