@@ -1,7 +1,7 @@
 <Warning>
 **Don't use autostop/autostart on Machines that run a replicated database.**
 
-Fly Proxy stops and starts Machines based on traffic, without knowing which Machine is the primary or has the latest data. If your app's Machines run a database that replicates between them, such as [LiteFS](/litefs) or a Postgres cluster with replicas that you manage yourself, a Machine with stale data can take over and newer writes can be lost. Set `auto_stop_machines = "off"` for those Machines, or keep the database in a separate app that doesn't use autostop.
+Fly Proxy stops and starts Machines based on traffic, without knowing which Machine is the primary or has the latest data. If your app's Machines run a database that replicates between them, such as [LiteFS](/litefs) or a Postgres cluster with replicas that you manage yourself, a Machine with stale data can take over and newer writes can be lost. Set `auto_stop_machines = "off"` for those Machines, or run the database in an app that doesn't use autostop.
 
 [Managed Postgres](/postgres) runs outside your app's Machines, so your app's autostop settings don't affect it.
 </Warning>
