@@ -36,11 +36,11 @@ We’re happy to discuss a refund if you do create compute resources by mistake,
 
 A spend alert emails you when an organization's bill for the month gets close to an amount you choose. Each organization can have one spend alert.
 
-When the month's upcoming invoice, after credits, reaches 90% of the amount, Fly.io emails the organization's admins and its billing email. A second email goes out when the invoice reaches the full amount. This happens every month until you remove the alert. Usage takes some time to reach billing, so an email can arrive after the invoice has passed the threshold.
+When the month's usage, before credits, reaches 90% of the amount, Fly.io emails the organization's admins and its billing email. A second email goes out when usage reaches the full amount. This happens every month until you remove the alert. Usage takes some time to reach billing, so an email can arrive after usage has passed the threshold.
 
 A spend alert only warns you. It doesn't stop your Machines or other resources, and it doesn't cap your bill.
 
-Spend alerts work on every plan, including the [Free plan](/about/free-plan), and they include [Sprites](https://docs.sprites.dev) usage. Because the alert is based on the invoice after credits, free credits are used up before usage counts toward the alert.
+Spend alerts work on every plan, including the [Free plan](/about/free-plan), and they include [Sprites](https://docs.sprites.dev) usage. Because the alert counts usage before credits, it can email you even when credits cover all of your usage.
 
 With [Unified Billing](#unified-billing), Linked Organizations don't have their own spend alert, because their usage goes on the Billing Organization's invoice. Set the alert on the Billing Organization. It counts the usage of all its Linked Organizations.
 
