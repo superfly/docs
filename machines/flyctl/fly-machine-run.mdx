@@ -431,9 +431,16 @@ The `--standby-for` flag sets the [`config.standbys`](/machines/api/machines-res
 
 ## Start a Machine on a schedule
 
-Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on a fuzzy `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per (approximate) hour, day, week, or month. A Machine created with `fly machine create --schedule` doesn't run until you start it once with `fly machine start`. An `hourly` Machine runs at the minute it was created, not the minute it was first started: one created at 07:28 and started at 07:48 next runs at 08:28.
+Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on a fuzzy `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per (approximate) hour, day, week, or month.
 
-Running `fly machine update --skip-start` on a scheduled Machine stops its schedule until you start the Machine again. Starting it doesn't move an `hourly` Machine's minute.
+A Machine's creation time sets its schedule in UTC. Starting it later leaves that schedule in place.
+
+* Hourly runs use the same minute each hour.
+* Daily runs use the same hour and minute each day.
+* Weekly runs use the same weekday.
+* Monthly runs use the same day of the month.
+
+An hourly Machine created at 07:28 UTC and first started at 07:48 UTC next runs at 08:28 UTC.
 
 <Note>
 **Important:** If the host on which a stopped Machine resides doesn't have the resources to start it when its scheduled time comes, you'll get an error back. It's up to you to build the appropriate level of redundancy into your apps.
