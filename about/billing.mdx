@@ -59,11 +59,11 @@ To change the amount, enter a new one and click **Save**. To turn the alert off,
 
 ## Usage threshold charges
 
-Organizations created since December 9, 2026 have a usage threshold, which starts at \$1,000. When the organization's upcoming invoice, after credits, reaches the threshold, Fly.io charges your payment method for the threshold amount straight away, instead of waiting for the end of the month. Each charge is its own invoice, with a line called **Usage threshold charge**.
+Organizations created since December 9, 2026 have a usage threshold. When the organization's upcoming invoice, after credits, reaches the threshold, Fly.io charges your payment method for the threshold amount straight away, instead of waiting for the end of the month. Each charge is its own invoice, with a line called **Usage threshold charge**.
 
-A threshold charge pays for usage you've already had that month, so it doesn't add to your bill. Each charge lowers the upcoming invoice on the Billing page, and your invoice at the end of the month covers only the usage that threshold charges haven't. For example, with a \$1,000 threshold, a month with \$2,500 of usage after credits has two threshold charges of \$1,000 and an end-of-month invoice for \$500.
+A threshold charge pays for usage you've already had that month, so it doesn't add to your bill. Each charge lowers the upcoming invoice on the Billing page, and your invoice at the end of the month covers only the usage that threshold charges haven't. For example, a month whose usage after credits comes to two and a half times the threshold has two threshold charges, and its end-of-month invoice covers the remaining half of a threshold.
 
-Usage takes some time to reach billing, so a charge can come a little after your invoice reaches the threshold. By then, the invoice can hold the threshold more than once, and you get a separate charge for each whole threshold amount. For example, with a \$1,000 threshold, an invoice at \$2,300 gets two charges of \$1,000, and the \$300 left counts toward the next charge.
+Usage takes some time to reach billing, so a charge can come a little after your invoice reaches the threshold. By then, the invoice can hold the threshold more than once. You get a separate charge for each whole threshold amount, and what's left counts toward the next charge.
 
 Organizations on an Enterprise plan or that pay by invoice don't have a usage threshold. With [Unified Billing](#unified-billing), Linked Organizations don't have their own threshold. A Billing Organization's threshold counts the usage of all its Linked Organizations.
 
@@ -71,11 +71,11 @@ Neither a usage threshold nor a [spend alert](#spend-alerts) caps your bill. A s
 
 ### How the threshold goes up
 
-After three threshold charges or end-of-month invoices in a row at or above your threshold are paid, the threshold doubles, from \$1,000 to \$2,000, and then to \$4,000. One that's below the threshold, or that isn't paid, starts the count again. Other invoices, such as a plan's monthly fee, don't count either way.
+After three threshold charges or end-of-month invoices in a row at or above your threshold are paid, the threshold doubles, up to a limit. One that's below the threshold, or that isn't paid, starts the count again. Other invoices, such as a plan's monthly fee, don't count either way.
 
-Threshold charges keep your end-of-month invoice below the threshold, so the count usually reaches three only in a month whose usage, after credits, is at least three times the threshold. For example, with a \$1,000 threshold, a month with \$3,500 of usage raises the threshold once its three charges are paid. A month with \$2,500 of usage doesn't, because its \$500 end-of-month invoice starts the count again.
+Threshold charges keep your end-of-month invoice below the threshold, so that invoice starts the count again. The count usually reaches three only in a month whose usage, after credits, is at least three times the threshold.
 
-When the threshold would double from \$4,000, threshold charges stop instead, and the organization is billed at the end of each month only.
+When a threshold at its limit would double again, threshold charges stop instead, and the organization is billed at the end of each month only.
 
 ### If a threshold charge is declined
 
