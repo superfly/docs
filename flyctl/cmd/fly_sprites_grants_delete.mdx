@@ -1,0 +1,39 @@
+---
+title: fly sprites grants delete
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_grants_delete
+---
+
+Delete a service grant. Sprites it let in lose access to the service at
+once. It asks for confirmation unless --yes is set; --service is needed only
+when grants for several services share the ID.
+
+
+## Usage
+```
+fly sprites grants delete [flags] <id>
+```
+## Examples
+
+```
+  fly sprites grants delete workers-to-api
+  fly sprites grants delete workers-to-api --service api --yes
+```
+## Options
+
+```
+  -h, --help             help for delete
+  -j, --json             JSON output
+  -o, --org string       The target Fly.io organization
+      --service string   The grant's service; needed only when grants for several services share the ID
+  -y, --yes              Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites grants](/flyctl/cmd/fly_sprites_grants)	 - Manage service grants: which sprites may use which services

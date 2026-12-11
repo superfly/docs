@@ -1,0 +1,44 @@
+---
+title: fly sprites logs
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_logs
+---
+
+Show the output of a sprite and its services, starting with recent lines.
+The command keeps streaming new lines until you interrupt it (Ctrl-C); with
+--no-tail it prints the recent lines and exits.
+
+--service shows one service's output. --json prints each line as a JSON
+object.
+
+
+## Usage
+```
+fly sprites logs [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites logs my-sprite
+  fly sprites logs --service web
+  fly sprites logs --no-tail --json
+```
+## Options
+
+```
+  -h, --help             help for logs
+  -j, --json             JSON output
+  -n, --no-tail          Print the recent lines and exit instead of streaming new ones
+  -o, --org string       The target Fly.io organization
+      --service string   Only show this service's output
+  -s, --sprite string    The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

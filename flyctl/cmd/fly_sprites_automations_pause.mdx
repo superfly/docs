@@ -1,0 +1,38 @@
+---
+title: fly sprites automations pause
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_automations_pause
+---
+
+Pause an automation: it stops running on schedule until resumed, but keeps
+its definition and history and can still be run by hand. A run already
+started is not cancelled.
+
+
+## Usage
+```
+fly sprites automations pause [flags] [sprite-name] <automation>
+```
+## Examples
+
+```
+  fly sprites automations pause nightly
+  fly sprites automations pause my-sprite nightly --json
+```
+## Options
+
+```
+  -h, --help            help for pause
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites automations](/flyctl/cmd/fly_sprites_automations)	 - Manage a sprite's scheduled automations

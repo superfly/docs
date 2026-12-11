@@ -7,6 +7,7 @@ Change the weekly maintenance window of a Managed Postgres cluster.
 Pass at least one of --day, --start-hour and --duration; the rest of the
 window keeps its current value. The start hour is in the cluster's regional
 timezone, shown by `fly mpg maintenance-window show`.
+Plans with a fixed maintenance window, such as Developer, do not allow changes.
 
 With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
 cluster from lists in a terminal; without a terminal, the cluster ID is
@@ -15,6 +16,12 @@ required. Not available for v1 clusters.
 ## Usage
 ```
 fly mpg maintenance-window set [CLUSTER_ID] [flags]
+```
+## Examples
+
+```
+  fly mpg maintenance-window set <CLUSTER_ID> --day sunday --start-hour 3 --duration 4
+  fly mpg maintenance-window set <CLUSTER_ID> --start-hour 22 --json
 ```
 ## Options
 

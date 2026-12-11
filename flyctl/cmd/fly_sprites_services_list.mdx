@@ -1,0 +1,38 @@
+---
+title: fly sprites services list
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services_list
+---
+
+List the services defined for a sprite, with the port and protocol each
+listens on, the command it runs, whether it should be running, and its restart
+policy. Use 'fly sprites services status' for whether one is running now.
+
+
+## Usage
+```
+fly sprites services list [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites services list my-sprite
+  fly sprites services list --json
+```
+## Options
+
+```
+  -h, --help            help for list
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites services](/flyctl/cmd/fly_sprites_services)	 - Manage a sprite's services

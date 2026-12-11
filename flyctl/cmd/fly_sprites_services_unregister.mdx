@@ -1,0 +1,41 @@
+---
+title: fly sprites services unregister
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services_unregister
+---
+
+Remove a service's definition from a sprite, stopping its command. The
+sprite's other services are kept. Asks for confirmation unless --yes is set.
+
+The "http" service routes the sprite's URL and cannot be removed; change it
+with 'fly sprites services register \<sprite> http ...' instead.
+
+
+## Usage
+```
+fly sprites services unregister [flags] [sprite-name] <service>
+```
+## Examples
+
+```
+  fly sprites services unregister worker
+  fly sprites services unregister my-sprite worker --yes
+```
+## Options
+
+```
+  -h, --help            help for unregister
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites services](/flyctl/cmd/fly_sprites_services)	 - Manage a sprite's services

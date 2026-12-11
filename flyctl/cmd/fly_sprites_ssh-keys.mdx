@@ -1,0 +1,33 @@
+---
+title: fly sprites ssh-keys
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_ssh-keys
+---
+
+List and revoke the SSH keys authorized to reach the organization's Sprites
+control plane and its sprites over SSH. A key is authorized the first time
+someone signs in with it.
+
+
+## Usage
+```
+fly sprites ssh-keys [command] [flags]
+```
+## Available Commands
+* [list](/flyctl/cmd/fly_sprites_ssh-keys_list)	 - List the organization's SSH keys
+* [revoke](/flyctl/cmd/fly_sprites_ssh-keys_revoke)	 - Revoke an SSH key
+
+## Options
+
+```
+  -h, --help   help for ssh-keys
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

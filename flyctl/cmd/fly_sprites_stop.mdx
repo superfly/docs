@@ -1,0 +1,55 @@
+---
+title: fly sprites stop
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_stop
+---
+
+Stop a running sprite. By default the sprite stops warm: its processes
+stop and it stays loaded, so the next start wakes it in about a second.
+
+--cold keeps only the sprite's files and discards anything kept in memory.
+--suspend saves the sprite's memory so its next start carries on where it left
+off; see 'fly sprites suspend'. --wake-after starts the sprite again after a
+delay.
+
+--shutdown-timeout sets how long the sprite's processes get to exit before
+they are killed, up to 5m. --force skips the graceful shutdown and asks for
+confirmation unless --yes is set.
+
+
+## Usage
+```
+fly sprites stop [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites stop my-sprite
+  fly sprites stop --cold
+  fly sprites stop --suspend --wake-after 8h
+  fly sprites stop --shutdown-timeout 2m
+  fly sprites stop my-sprite --force --yes
+```
+## Options
+
+```
+      --cold                        Keep only the sprite's files, discarding anything kept in memory
+      --force                       Skip the graceful shutdown
+  -h, --help                        help for stop
+  -j, --json                        JSON output
+  -o, --org string                  The target Fly.io organization
+      --shutdown-timeout duration   How long the sprite's processes get to exit before they are killed, such as 30s, up to 5m
+  -s, --sprite string               The target sprite. Defaults to the one set with 'fly sprites use'
+      --suspend                     Save the sprite's memory so its next start carries on where it left off
+      --wake-after duration         Start the sprite again after this long, such as 30m or 8h
+  -y, --yes                         Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

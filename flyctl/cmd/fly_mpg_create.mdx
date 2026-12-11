@@ -15,6 +15,8 @@ FLY_ORG is set or you only have a personal organization, and the plan
 defaults to Basic if the organization can use it, otherwise to the cheapest
 plan the organization can use (for example, Developer for Free organizations).
 If flyctl can't fetch the organization's plans, it defaults to Basic.
+`fly mpg plans` lists the plans; `fly platform regions` marks the regions
+where Managed Postgres is available (mpg_available in --json).
 
 The connection string reaches the cluster only over your organization's
 private network, from its apps. To connect from this machine, run
@@ -34,6 +36,13 @@ You can stop waiting with Ctrl+C; the cluster keeps provisioning. Then use
 ```
 fly mpg create [flags]
 ```
+## Examples
+
+```
+  fly mpg create --name my-db --org my-org --region iad
+  fly mpg create --name my-db --org my-org --region iad --plan Launch --volume-size 50
+  fly mpg create --name my-db --org my-org --region iad --json
+```
 ## Options
 
 ```
@@ -43,9 +52,10 @@ fly mpg create [flags]
   -n, --name string              The name of your Postgres cluster
   -o, --org string               The target Fly.io organization
       --pg-major-version int     The major version of Postgres to use for the Postgres cluster. Supported versions are 16, 17 and 18. (default 17)
-      --plan string              The plan to use for the Postgres cluster: Dev-256, Basic, Starter, Launch, Scale, Performance
+      --plan string              The plan to use for the Postgres cluster: Dev-256, Basic, Starter, Launch, Scale, Performance (fly mpg plans lists them)
   -r, --region string            The target region (see 'flyctl platform regions')
       --volume-size int          Initial volume size in GB. Defaults to the plan's size.
+  -y, --yes                      Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 

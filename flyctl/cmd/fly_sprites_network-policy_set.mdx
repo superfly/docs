@@ -1,0 +1,45 @@
+---
+title: fly sprites network-policy set
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_network-policy_set
+---
+
+Replace a sprite's network policy with the one in a JSON file, {"rules": [...]}.
+Use --file - to read it from standard input.
+
+Adding the first rules to a sprite restarts it from its files, ending its
+sessions, and so does setting {"rules": []}, which removes them all; changing
+one set of rules for another applies in place. When it would restart the
+sprite, it asks for confirmation unless --yes is set. 'fly sprites
+network-policy reset' also removes every rule, and asks first.
+
+
+## Usage
+```
+fly sprites network-policy set [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites network-policy set my-sprite --file policy.json
+  echo '{"rules":[{"include":"package-registries"}]}' | fly sprites network-policy set --file -
+```
+## Options
+
+```
+  -f, --file string     JSON file with the policy, {"rules": [...]}, or - for standard input
+  -h, --help            help for set
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites network-policy](/flyctl/cmd/fly_sprites_network-policy)	 - Show or change a sprite's network policy

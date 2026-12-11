@@ -1,0 +1,43 @@
+---
+title: fly sprites automations
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_automations
+---
+
+List, create, change, pause, resume, run and delete a sprite's automations.
+An automation runs one action on a five-field cron schedule, even while the
+sprite is asleep: --wake wakes the sprite, --exec runs a command in it.
+
+Cron fields match UTC unless the automation is created with --timezone, such
+as America/New_York; reported times are UTC. A zone cannot be changed in
+place: delete and recreate the automation to move it to another zone.
+
+
+## Usage
+```
+fly sprites automations [command] [flags]
+```
+## Available Commands
+* [create](/flyctl/cmd/fly_sprites_automations_create)	 - Create an automation
+* [delete](/flyctl/cmd/fly_sprites_automations_delete)	 - Delete an automation
+* [get](/flyctl/cmd/fly_sprites_automations_get)	 - Show an automation
+* [list](/flyctl/cmd/fly_sprites_automations_list)	 - List a sprite's automations
+* [pause](/flyctl/cmd/fly_sprites_automations_pause)	 - Pause an automation's schedule
+* [resume](/flyctl/cmd/fly_sprites_automations_resume)	 - Resume a paused automation's schedule
+* [run](/flyctl/cmd/fly_sprites_automations_run)	 - Run an automation now
+* [update](/flyctl/cmd/fly_sprites_automations_update)	 - Change an automation
+
+## Options
+
+```
+  -h, --help   help for automations
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

@@ -6,6 +6,7 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_databases_extensions_list
 List the Postgres extensions available in a Managed Postgres database,
 showing which are installed and, for those, their version and schema.
 
+Pass the cluster ID as an argument or with --cluster.
 With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
 cluster from lists in a terminal; without a terminal, the cluster ID is
 required. With no --database, the cluster's only database is used; if there
@@ -14,11 +15,18 @@ is required.
 
 ## Usage
 ```
-fly mpg databases extensions list <CLUSTER_ID> [flags]
+fly mpg databases extensions list [CLUSTER_ID] [flags]
+```
+## Examples
+
+```
+  fly mpg databases extensions list <CLUSTER_ID>
+  fly mpg databases extensions list --cluster <CLUSTER_ID> --database app --json
 ```
 ## Options
 
 ```
+  -c, --cluster string    Target cluster ID
   -d, --database string   Target database within the cluster
   -h, --help              help for list
   -j, --json              JSON output

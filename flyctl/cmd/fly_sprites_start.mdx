@@ -1,0 +1,45 @@
+---
+title: fly sprites start
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_start
+---
+
+Start a sprite the fastest way it can. A warm sprite wakes in about a
+second, a suspended one carries on where it left off, and a stopped one boots
+from its files. A sprite also starts on its own when a request, exec or
+console reaches it.
+
+--cold boots from the sprite's files even when it is warm or suspended,
+discarding what was kept in memory. It fails on a sprite that is already
+running.
+
+
+## Usage
+```
+fly sprites start [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites start my-sprite
+  fly sprites start --cold
+```
+## Options
+
+```
+      --cold            Boot from the sprite's files, discarding what was kept in memory
+  -h, --help            help for start
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

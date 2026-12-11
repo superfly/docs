@@ -1,0 +1,60 @@
+---
+title: fly sprites services register
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_services_register
+---
+
+Define a service in a sprite: a process the sprite keeps running, an
+endpoint it listens on, or both. A service of the same name is replaced; the
+sprite's other services are kept.
+
+Give the command after --, as arguments, or as one shell string with --cmd.
+--port with --protocol (http, the default, or tcp) makes it an endpoint. The
+service named "http" is the one the sprite's URL routes to.
+
+-f reads the whole service as JSON, in the API's SERVICE shape, from a file or
+from stdin with "-". It cannot be combined with the other service flags.
+
+
+## Usage
+```
+fly sprites services register [flags] [sprite-name] <service> [-- <command> [args...]]
+```
+## Examples
+
+```
+  fly sprites services register http --port 8080 -- python3 -m http.server 8080
+  fly sprites services register my-sprite worker --cmd "bin/worker --queue jobs" --restart on-failure
+  fly sprites services register db --port 5432 --protocol tcp --env PGDATA=/data -- postgres
+  fly sprites services register web -f service.json
+  cat service.json | fly sprites services register web -f -
+```
+## Options
+
+```
+      --cmd string            The command as one shell string, instead of arguments after --
+      --cwd string            The command's working directory
+      --description string    What the service is for
+  -e, --env stringArray       An environment variable for the command as KEY=value (can be repeated)
+  -f, --file string           Read the service as JSON from this file, or from stdin with "-"
+  -h, --help                  help for register
+  -j, --json                  JSON output
+      --needs strings         A service that must be running before this one starts (can be repeated or comma-separated)
+  -o, --org string            The target Fly.io organization
+      --port int              The port the service listens on, which makes it an endpoint
+      --protocol string       The endpoint's protocol: http (the default) or tcp
+      --restart string        When the command is restarted: always (the default), on-failure or never
+  -s, --sprite string         The target sprite. Defaults to the one set with 'fly sprites use'
+      --state string          Whether the service should be running (the default) or stopped
+      --stop-grace duration   How long the command gets to exit after the stop signal before it is killed, up to 20s
+      --stop-signal string    The signal that stops the command, such as TERM (the default) or INT
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites services](/flyctl/cmd/fly_sprites_services)	 - Manage a sprite's services

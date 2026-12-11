@@ -1,0 +1,47 @@
+---
+title: fly sprites grants
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_grants
+---
+
+List, create, change and delete service grants. Sprites get no access to
+one another by default. A grant lets matching source sprites use one named
+service on matching target sprites, at http://SERVICE--SPRITE.sprite.internal/
+for HTTP services and SERVICE--SPRITE.sprite.internal:PORT for TCP ones.
+
+Name exact sprites with --source SPRITE and --target SPRITE/SERVICE, or match
+changing pools of sprites by label with --source-label and --target-label; a
+sprite matches when it has every label given. A grant from the reserved
+source label sprite_public_internet makes the service public on every
+matching sprite.
+
+A grant is identified by its service and its ID. Grants whose IDs start with
+url-public- are managed: they are a sprite's public URL switches, listed here
+but changed only with 'fly sprites config update --url-auth'.
+
+
+## Usage
+```
+fly sprites grants [command] [flags]
+```
+## Available Commands
+* [create](/flyctl/cmd/fly_sprites_grants_create)	 - Create a service grant
+* [delete](/flyctl/cmd/fly_sprites_grants_delete)	 - Delete a service grant
+* [get](/flyctl/cmd/fly_sprites_grants_get)	 - Show a service grant
+* [list](/flyctl/cmd/fly_sprites_grants_list)	 - List the organization's service grants
+* [update](/flyctl/cmd/fly_sprites_grants_update)	 - Change a service grant
+
+## Options
+
+```
+  -h, --help   help for grants
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

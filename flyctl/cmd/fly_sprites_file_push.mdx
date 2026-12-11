@@ -8,6 +8,11 @@ Copy one or more local files or directories into a sprite.
 The last argument is the remote destination. With several sources it is a
 directory that each source is copied into.
 
+Symlinks to files are followed: the sprite gets a copy of the file they point
+to. Dangling symlinks, symlinks to directories inside a copied directory, and
+special files such as sockets and devices are skipped with a warning; they
+are listed under "skipped" with --json and do not fail the copy.
+
 
 ## Usage
 ```

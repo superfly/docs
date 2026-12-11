@@ -1,0 +1,36 @@
+---
+title: fly sprites ssh-keys list
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_ssh-keys_list
+---
+
+List the SSH keys authorized for the organization, revoked ones included, with
+when each was added and last used.
+
+
+## Usage
+```
+fly sprites ssh-keys list [flags]
+```
+## Examples
+
+```
+  fly sprites ssh-keys list
+  fly sprites ssh-keys list --json
+```
+## Options
+
+```
+  -h, --help         help for list
+  -j, --json         JSON output
+  -o, --org string   The target Fly.io organization
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites ssh-keys](/flyctl/cmd/fly_sprites_ssh-keys)	 - Manage the SSH keys authorized for the organization

@@ -3,10 +3,20 @@ title: fly sprites config update
 source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_config_update
 ---
 
-Update a sprite's URL authentication, private access setting or labels.
+Update a sprite's URL authentication, private access setting, labels,
+access policy, resources or idle policy.
 
---url-auth is "public" (no authentication) or "sprite" (organization members
-only). --private-access applies to private URLs and is "admins" or "org_users".
+--url-auth is "public" (no authentication) or "sprite" (private; organization
+admins by default, or all organization members with --private-access org_users).
+--private-access applies to private URLs and is "admins" (default) or "org_users".
+--public-service and --private-service set the same for a named HTTP service's
+URL; the "http" service's URL is the sprite's, set with --url-auth.
+
+--required-label replaces the labels a token must allow to reach the sprite.
+
+--idle-timeout and --auto-idle/--no-auto-idle apply at once, to a running
+sprite too. CPU, memory and a larger disk take effect at the sprite's next
+cold start. The disk cannot shrink.
 
 
 ## Usage
@@ -19,18 +29,32 @@ fly sprites config update [flags] [sprite-name]
   fly sprites config update --url-auth public
   fly sprites config update my-sprite --label env:prod --label team:web
   fly sprites config update --clear-labels
+  fly sprites config update my-sprite --max-ram-gb 16 --idle-timeout 30m
+  fly sprites config update my-sprite --public-service docs --private-service admin
+  fly sprites config update my-sprite --required-label team:web
 ```
 ## Options
 
 ```
-      --clear-labels            Clear all existing labels before applying --label
-  -h, --help                    help for update
-  -j, --json                    JSON output
-      --label stringArray       Label to apply to the sprite (can be repeated)
-  -o, --org string              The target Fly.io organization
-      --private-access string   Who can reach a private sprite URL: "admins" or "org_users"
-  -s, --sprite string           The target sprite. Defaults to the one set with 'fly sprites use'
-      --url-auth string         URL authentication: "public" or "sprite"
+      --auto-idle                     Stop the sprite when it has been idle for --idle-timeout (the default)
+      --clear-labels                  Remove the sprite's labels, keeping only those --label adds
+      --clear-required-labels         Remove the labels a token must allow to reach the sprite
+      --external-group-id string      Your own identifier for grouping sprites
+  -h, --help                          help for update
+      --idle-timeout duration         How long the sprite stays running once idle, from 10s to 24h
+  -j, --json                          JSON output
+      --label stringArray             Label to add to the sprite (can be repeated)
+      --max-cpus int                  Number of vCPUs the sprite can use
+      --max-disk-gb float             Size of the sprite's root filesystem, in GiB. It can grow but not shrink
+      --max-ram-gb float              Memory the sprite can use, in GiB
+      --no-auto-idle                  Keep the sprite running when idle, until it is stopped
+  -o, --org string                    The target Fly.io organization
+      --private-access string         Who can reach a private sprite URL: "admins" or "org_users"
+      --private-service stringArray   Make a named HTTP service's URL private (controlled by --private-access; can be repeated)
+      --public-service stringArray    Make a named HTTP service's URL public (can be repeated)
+      --required-label stringArray    Label a token must allow to reach the sprite, replacing the current ones (can be repeated)
+  -s, --sprite string                 The target sprite. Defaults to the one set with 'fly sprites use'
+      --url-auth string               URL authentication: "public" or "sprite"
 ```
 ## Global Options
 

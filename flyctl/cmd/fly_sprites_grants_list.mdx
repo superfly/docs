@@ -1,0 +1,41 @@
+---
+title: fly sprites grants list
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_grants_list
+---
+
+List the organization's service grants: the service each covers, the
+sprites it lets in and the sprites it opens. Filter by service, by labels the
+selectors require, or by text in the ID or description.
+
+
+## Usage
+```
+fly sprites grants list [flags]
+```
+## Examples
+
+```
+  fly sprites grants list
+  fly sprites grants list --service api --source-label worker --json
+```
+## Options
+
+```
+  -h, --help                       help for list
+  -j, --json                       JSON output
+  -o, --org string                 The target Fly.io organization
+      --query string               Only grants whose ID or description contains this text
+      --service string             Only grants for this service
+      --source-label stringArray   Only grants whose source requires this label (can be repeated)
+      --target-label stringArray   Only grants whose target requires this label (can be repeated)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites grants](/flyctl/cmd/fly_sprites_grants)	 - Manage service grants: which sprites may use which services

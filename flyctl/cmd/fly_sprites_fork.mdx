@@ -1,0 +1,50 @@
+---
+title: fly sprites fork
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_fork
+---
+
+Create a new sprite with its own copy of a checkpoint's filesystem and
+services, and the source sprite's current config, labels and network policy.
+
+Without --checkpoint, this command checkpoints the sprite first and forks from
+that checkpoint. Without --name, the API names the new sprite
+\<sprite>-fork-\<random>.
+
+With --ephemeral-disk the new sprite rebuilds its disk from the checkpoint at
+every cold start. A sprite that itself has an ephemeral disk cannot be forked.
+
+
+## Usage
+```
+fly sprites fork [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites fork my-sprite
+  fly sprites fork my-sprite --checkpoint v3 --name my-sprite-test
+  fly sprites fork --name scratch --ephemeral-disk --use
+```
+## Options
+
+```
+      --checkpoint string   Checkpoint to fork from, such as v3. Without it, a new checkpoint is created first
+      --ephemeral-disk      Rebuild the new sprite's disk from the checkpoint at every cold start
+  -h, --help                help for fork
+  -j, --json                JSON output
+      --name string         Name of the new sprite. Default: <sprite>-fork-<random>
+  -o, --org string          The target Fly.io organization
+  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
+      --use                 Use the new sprite in the current directory, as 'fly sprites use' does
+  -y, --yes                 Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

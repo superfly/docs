@@ -1,0 +1,74 @@
+---
+title: fly tokens create sprites
+source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_create_sprites
+---
+
+Create a Sprites API token for one organization, optionally narrowed to
+some Sprites or actions, and print it. Use it as `SPRITE_TOKEN` for
+`fly sprites` commands, the sprite CLI or the Sprites API.
+
+The token is minted from your Fly.io login and listed in the organization's
+Sprites tokens under `--name`. The printed token is that token narrowed by
+the flags below; revoking the named token in the Sprites dashboard revokes it.
+Without `--expiry`, it is valid until revoked.
+
+The organization comes from `--org` or `FLY_ORG`. With neither, you pick one
+from a list in a terminal; without a terminal, it's required.
+
+Narrowing flags, each of which only takes access away:
+
+  --sprite NAME            only this Sprite, with every action on it; repeat
+                           for more. NAME=ACTION[,ACTION...] allows only those
+                           actions (read, exec, fs, console, checkpoint,
+                           restore, fork, start, stop, destroy, services,
+                           mailbox, create, update, automations, proxy)
+  --label LABEL            only Sprites with this label; repeatable
+  --name-prefix PREFIX     only Sprites whose names start with PREFIX
+  --max-sprites N          create at most N Sprites
+  --read-only              read Sprites and the organization, change nothing
+  --privilege NAME         only these privileges (service.proxy, usage.read,
+                           sprite.full_access); repeatable
+  --expiry DURATION        expire after DURATION, at most a year (8760h)
+
+The narrowed token cannot mint further tokens.
+
+The token is printed bare, as "fm2_...", with nothing else on stdout; what it
+allows is written to stderr. With `--json`, stdout has the token and its
+caveats as the API describes them.
+
+## Usage
+```
+fly tokens create sprites [flags]
+```
+## Examples
+
+```
+  fly tokens create sprites --org my-org
+  fly tokens create sprites --org my-org --name ci --expiry 720h --label env:ci
+  fly tokens create sprites --org my-org --sprite web=read,exec --json
+```
+## Options
+
+```
+  -x, --expiry duration         The duration that the token will be valid, at most a year. Defaults to until revoked
+  -h, --help                    help for sprites
+  -j, --json                    JSON output
+      --label stringArray       Allow only Sprites with this label. Can be repeated
+      --max-sprites int         The most Sprites the token may create
+  -n, --name string             Token name (default "flyctl Sprites token")
+      --name-prefix string      Allow only Sprites whose names start with this prefix
+  -o, --org string              The target Fly.io organization
+      --privilege stringArray   Allow only this privilege (service.proxy, usage.read, sprite.full_access). Can be repeated
+      --read-only               Allow only reading Sprites and the organization
+      --sprite stringArray      Allow only this Sprite, as NAME or NAME=ACTION[,ACTION...]. Can be repeated
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly tokens create](/flyctl/cmd/fly_tokens_create)	 - Create Fly.io API tokens

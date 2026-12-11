@@ -17,6 +17,23 @@ allocated; press Ctrl+\ to detach and leave the command running, then use
 Ports the command opens are forwarded to the same port on localhost while it
 runs, unless --no-port-forward is passed.
 
+--timeout stops the command once it has run that long: it is sent TERM, then
+KILL if it is still running a few seconds later, and 'fly sprites exec' exits
+with status 124.
+
+If the connection drops after the command starts, it is reattached for up to
+a minute and its output resumes where it left off. That is not done while
+stdin is forwarded from a pipe or file, since input sent around the drop may
+have been lost; 'fly sprites sessions attach' reconnects to watch its output.
+
+In a TTY session, a program in the sprite can open an http or https URL in
+your local browser, as the sprite's xdg-open does.
+
+--http-post runs the command with a single HTTP POST request instead of a
+WebSocket, for networks that block WebSockets. It works only with Sprites 2
+sprites, and cannot be combined with --tty or --timeout. The command is not reattached if the connection drops,
+and the ports it opens are not forwarded.
+
 
 ## Usage
 ```
@@ -26,23 +43,26 @@ fly sprites exec [flags] -- <command> [args...]
 
 ```
   fly sprites exec -- ls -la
-  fly sprites exec --dir /app --env KEY=value,FOO=bar -- env
+  fly sprites exec --dir /app -e KEY=value -e FOO=bar -- env
   printf 'hello' | fly sprites exec --stdin -- cat
   fly sprites exec --tty -- /bin/bash
+  fly sprites exec --timeout 5m -- make test
   fly sprites exec -o my-org -s my-sprite -- npm start
 ```
 ## Options
 
 ```
       --dir string         Working directory for the command
-  -e, --env stringArray    Environment variables as KEY=value. Repeat the flag, or give it once with comma-separated pairs
+  -e, --env stringArray    Environment variable as KEY=value (can be repeated)
       --file stringArray   Upload a local file before running, as source:dest (can be repeated)
   -h, --help               help for exec
+      --http-post          Use an HTTP POST request instead of a WebSocket (without --tty)
       --no-port-forward    Do not forward ports opened by the command to localhost
       --no-stdin           Do not read or forward stdin (without --tty)
   -o, --org string         The target Fly.io organization
   -s, --sprite string      The target sprite. Defaults to the one set with 'fly sprites use'
       --stdin              Read and forward stdin (without --tty)
+      --timeout duration   Stop the command after it has run this long, such as 30s or 10m
       --tty                Allocate a pseudo-terminal
 ```
 ## Global Options

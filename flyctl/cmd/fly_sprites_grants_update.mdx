@@ -1,0 +1,47 @@
+---
+title: fly sprites grants update
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_grants_update
+---
+
+Change a service grant's description, source or target. A new source or
+target replaces the old one; settings left out keep their values. A grant's
+service cannot change: delete it and create another. --service is needed only
+when grants for several services share the ID. -f reads the changes as JSON,
+as the Sprites API takes them.
+
+
+## Usage
+```
+fly sprites grants update [flags] <id>
+```
+## Examples
+
+```
+  fly sprites grants update workers-to-api --description 'Workers call the API'
+  fly sprites grants update web-to-db --source api
+```
+## Options
+
+```
+      --description string         What the grant is for
+  -f, --file string                JSON file with the grant, or - for standard input, instead of the flags above
+  -h, --help                       help for update
+  -j, --json                       JSON output
+  -o, --org string                 The target Fly.io organization
+      --service string             The grant's service; needed only when grants for several services share the ID
+      --source string              The one sprite allowed to use the service
+      --source-label stringArray   Allow sprites with this label; repeat to require several
+      --target string              The one target sprite and its service, as SPRITE/SERVICE
+      --target-label stringArray   Open the service on sprites with this label; repeat to require several
+  -y, --yes                        Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites grants](/flyctl/cmd/fly_sprites_grants)	 - Manage service grants: which sprites may use which services

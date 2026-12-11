@@ -5,12 +5,17 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_create
 
 Create a Fly.io API token limited to one app or one organization. Each
 subcommand creates a token with a different scope and prints it to stdout.
-Tokens are valid for 20 years unless you pass a shorter `--expiry`.
+Fly.io tokens are valid for 20 years unless you pass a shorter `--expiry`.
 
 Use `deploy` for an app's CI token, `org` for an organization-wide
-token, and `readonly` for read-only access to an organization.
+token, `readonly` for read-only access to an organization, and `sprites`
+for a Sprites API token (valid until revoked unless `--expiry` (at most
+1 year) is set, and printed bare without the "FlyV1 " prefix).
 
-The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
+Except for Sprites tokens, the token is printed with its authorization scheme,
+as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of
+the token: copy the whole string, and quote it when you set it in a shell or
+a secret.
 
 ## Usage
 ```
@@ -21,6 +26,7 @@ fly tokens create [command] [flags]
 * [machine-exec](/flyctl/cmd/fly_tokens_create_machine-exec)	 - Create a token for running commands on an app's Machines
 * [org](/flyctl/cmd/fly_tokens_create_org)	 - Create org deploy tokens
 * [readonly](/flyctl/cmd/fly_tokens_create_readonly)	 - Create read-only org tokens
+* [sprites](/flyctl/cmd/fly_tokens_create_sprites)	 - Create Sprites API tokens
 * [ssh](/flyctl/cmd/fly_tokens_create_ssh)	 - Create a token for SSH access to one app
 * [wireguard](/flyctl/cmd/fly_tokens_create_wireguard)	 - Create a WireGuard token
 

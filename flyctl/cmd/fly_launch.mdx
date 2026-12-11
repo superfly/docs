@@ -52,7 +52,7 @@ fly launch [flags]
 
 ```
       --attach                           Attach this new application to the current application
-      --auto-stop string                 Automatically suspend the app after a period of inactivity. Valid values are 'off', 'stop', and 'suspend' (default "stop")
+      --auto-stop string                 What to do with the app's Machines after a period of inactivity: 'off', 'stop', or 'suspend' (default "stop")
       --build-arg stringArray            Set of build time variables in the form of NAME=VALUE pairs. Can be specified multiple times.
       --build-context-warn-size string   Warn when the Docker build context is larger than this. Accepts a plain number (in MB) or a human-readable size (e.g. 512mb, 1gb). Set to 0 to disable. Also set with FLY_BUILD_CONTEXT_WARN_SIZE.
       --build-only                       Build but do not deploy
@@ -80,7 +80,7 @@ fly launch [flags]
       --copy-config                      Use the configuration file if present without prompting
       --db string[="true"]               Provision a Postgres database. Options: mpg (managed postgres), upg/legacy (unmanaged postgres), or true (default type)
       --deploy-retries string            Number of times to retry a deployment if it fails (default "auto")
-      --depot string[="true"]            Deploy using depot to build the image (default "auto")
+      --depot string[="true"]            Deploy using Depot to build the image ('auto', 'true', or 'false') (default "auto")
       --depot-scope string               The scope of the Depot builder's cache to use (org or app) (default "org")
       --detach                           Return immediately instead of monitoring deployment progress
       --dns-checks                       Perform DNS checks during deployment (default true)
@@ -91,7 +91,7 @@ fly launch [flags]
       --exclude-regions strings          Deploy to all machines except machines in these regions. Multiple regions can be specified with comma separated values or by providing the flag multiple times.
       --file-literal stringArray         Set of literals in the form of /path/inside/machine=VALUE pairs where VALUE is the content. Can be specified multiple times.
       --file-local stringArray           Set of files in the form of /path/inside/machine=<local/path> pairs. Can be specified multiple times.
-      --file-secret stringArray          Set of secrets in the form of /path/inside/machine=SECRET pairs where SECRET is the name of the secret. Can be specified multiple times.
+      --file-secret stringArray          Set of secrets in the form of /path/inside/machine=SECRET pairs where SECRET is the name of an app secret containing base64-encoded file contents. Can be specified multiple times.
       --flycast                          Allocate a private IPv6 addresses
       --from string                      A github repo URL to use as a template for the new app
       --generate-name                    Always generate a name for the app, without prompting
@@ -107,7 +107,7 @@ fly launch [flags]
       --json                             Generate configuration in JSON format
       --label stringArray                Add custom metadata to an image via docker labels
       --lease-timeout string             Time duration to lease individual machines while running deployment. All machines are leased at the beginning and released at the end.The lease is refreshed periodically for this same time, which is why it is short.flyctl releases leases in most cases. (default "13s")
-      --local-only                       Perform builds locally using the local docker daemon. The default is --remote-only.
+      --local-only                       Perform builds locally using the local docker daemon. Use --remote-only to build remotely.
       --max-concurrent int               Maximum number of machines to operate on concurrently. (default 8)
       --max-unavailable float            Max number of unavailable machines during rolling updates. A number between 0 and 1 means percent of total machines (default 0.33)
       --name string                      Name of the new app
@@ -130,9 +130,9 @@ fly launch [flags]
   -r, --region string                    The target region (see 'flyctl platform regions')
       --regions strings                  Deploy to machines only in these regions. Multiple regions can be specified with comma separated values or by providing the flag multiple times.
       --release-command-timeout string   Time duration to wait for a release command finish running, or 'none' to disable. (default "5m0s")
-      --remote-only                      Perform builds on a remote builder instance instead of using the local docker daemon. This is the default. Use --local-only to build locally.
+      --remote-only                      Perform builds on a remote builder instance instead of using the local docker daemon. Use --local-only to build locally.
       --secret stringArray               Set of secrets in the form of NAME=VALUE pairs. Can be specified multiple times.
-  -s, --signal string                    Signal to stop the machine with for bluegreen strategy (default: SIGINT)
+  -s, --signal string                    Override each Machine's configured stop signal for the bluegreen strategy (SIGINT if none is configured)
       --smoke-checks                     Perform smoke checks during deployment (default true)
       --strategy string                  The strategy for replacing running instances. Options are canary, rolling, bluegreen, or immediate. The default strategy is rolling.
       --vm-cpu-kind string               The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
