@@ -78,7 +78,7 @@ fly scale count worker=2
 
 ### Existing standby Machines
 
-Before flyctl v0.5.15, `fly launch` and `fly deploy` also created a stopped standby Machine for each process group without services. A standby Machine is paired to a running Machine and starts only if that Machine's host fails. flyctl no longer creates standby Machines, and the `--standby-for` flag is deprecated. Standby Machines you already have keep working.
+Before flyctl v0.5.15, `fly launch` and `fly deploy` also created a stopped standby Machine for each process group without services. A standby Machine is paired to a running Machine and starts only if that Machine's host fails. flyctl no longer creates standby Machines, and the `--standby-for` flag is deprecated and ignored, except to clear a standby. Standby Machines you already have keep working.
 
 #### Remove a standby Machine
 
