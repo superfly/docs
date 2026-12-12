@@ -1,6 +1,6 @@
 ---
 title: Migrate to the hosted Fly MCP server
-description: "Use fly mcp migrate to add hosted Fly MCP, verify access, and remove your old fly mcp server entry."
+description: "Connect to hosted Fly MCP, verify access, and remove your old fly mcp server entry."
 source_url: https://fly.io/docs/mcp/flyctl-server/
 ---
 
@@ -8,13 +8,25 @@ If your client runs `fly mcp server` or `flyctl mcp server`, you can connect to 
 
 For a new connection, use [`fly setup agent`](/model-context-protocol/setup-agent).
 
+## Check your flyctl version
+
+Run `fly mcp --help`. If it lists `migrate`, [preview the changes](#preview-the-changes).
+
+If `migrate` is missing, as in flyctl v0.5.32, use [agent setup](/model-context-protocol/setup-agent) to add the hosted server. For example, to connect Cursor without installing skills or signing in to the CLI, run this command.
+
+```sh
+fly setup agent --agent cursor --skip-skills --skip-login
+```
+
+Then [verify access](#verify-access) and [disable the local entry manually](#disable-the-local-entry-manually). If your client doesn't support agent setup, [connect manually](#connect-manually).
+
 ## Preview the changes
 
 ```sh
 fly mcp migrate --dry-run
 ```
 
-Check which files and entries flyctl found. The preview doesn't change them. If your version of flyctl doesn't recognize `migrate`, [update flyctl](/flyctl/install) or [connect manually](#connect-manually).
+Check which files and entries flyctl found. The preview doesn't change them.
 
 ## Add the hosted server
 
@@ -38,7 +50,9 @@ Ask your client to run `get_fly_context` on the hosted server. Check the organiz
 
 ## Remove the local entry
 
-After verifying access, run the cleanup command with the same client name you used earlier. This example removes the local Cursor entries.
+If you used agent setup or connected manually, [disable the local entry manually](#disable-the-local-entry-manually).
+
+If you used `fly mcp migrate`, run the cleanup command after verifying access. Specify the client you verified. This example removes the local Cursor entries.
 
 ```sh
 fly mcp migrate --agent cursor --remove-local
@@ -52,6 +66,8 @@ If flyctl didn't find your config or flagged an entry for manual review, add `ht
 
 **Claude Desktop** uses a different config from Claude Code. If you used `fly mcp server --claude`, add a [custom web connector](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) in Claude Desktop with the hosted URL.
 
-[Verify access](#verify-access) before disabling the old entry in your client settings or the file you passed to `--config`. Remove any saved token that belonged only to that entry.
+## Disable the local entry manually
+
+[Verify access](#verify-access) first. In your client settings or the file you passed to `--config`, disable the entry that runs `fly mcp server` or `flyctl mcp server`. Keep the entry for `https://mcp.fly.io`. Remove any saved token that belonged only to the local entry and restart your client.
 
 If you ran `fly mcp server --stream` or `--sse`, check which `fly mcp proxy` entry points to that local address and port. Disable only that entry, then stop the old server and any startup job that launches it. Keep proxies for other MCP servers.
