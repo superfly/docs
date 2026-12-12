@@ -1,33 +1,57 @@
 ---
 title: Migrate to the hosted Fly MCP server
-description: "Replace fly mcp server with a connection to https://mcp.fly.io and authorize your client in the browser."
+description: "Use fly mcp migrate to add hosted Fly MCP, verify access, and remove your old fly mcp server entry."
 source_url: https://fly.io/docs/mcp/flyctl-server/
 ---
 
-If your client runs `fly mcp server` or `flyctl mcp server`, switch to the hosted Fly MCP server. You can do this while the local server still works. Upgrading flyctl doesn't migrate your client settings.
+If your client runs `fly mcp server` or `flyctl mcp server`, you can connect to `https://mcp.fly.io` while you still have local access. Upgrading flyctl leaves your client settings unchanged.
 
-## Connect your client
+For a new connection, use [`fly setup agent`](/model-context-protocol/setup-agent).
 
-For Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Factory Droid, or Antigravity, run the following command.
+## Preview the changes
 
 ```sh
-fly setup agent --skip-skills
+fly mcp migrate --dry-run
 ```
 
-[Agent setup](/model-context-protocol/setup-agent) adds a remote server named `fly` to all detected supported agents by default. Add `--skip-login` to skip the separate flyctl sign-in prompt. To target just one, use a command like `fly setup agent --skip-skills --agent cursor`. Check the result for your client. If a local entry already uses the name `fly`, rename it and retry. You can also add the hosted server manually under a different name.
+Check which files and entries flyctl found. The preview doesn't change them. If your version of flyctl doesn't recognize `migrate`, [update flyctl](/flyctl/install) or [connect manually](#connect-manually).
 
-**Claude Desktop** uses a different configuration from Claude Code. If you used `fly mcp server --claude`, add a [custom web connector](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) in Claude Desktop with the URL `https://mcp.fly.io`.
+## Add the hosted server
 
-**Other clients** can add `https://mcp.fly.io` as a remote MCP server using Streamable HTTP and OAuth. If your client only runs local commands over stdio, use a [client that supports remote MCP](https://mcp.fly.io/guide.md) or run flyctl directly.
+For example, to migrate Cursor, run this command and confirm the proposed changes.
+
+```sh
+fly mcp migrate --agent cursor
+```
+
+Replace `cursor` with `claude-code`, `codex`, `opencode`, `copilot`, `factory-droid`, or `antigravity` for another supported client. If you omit `--agent`, flyctl checks all supported clients.
+
+Flyctl adds a hosted entry named `fly` and keeps your local entry. If a local entry already uses the name `fly`, rename it in your client settings and run the preview again. For Cursor, flyctl can find a local entry in the older `Cursor/config.json` and add the hosted entry to `~/.cursor/mcp.json`.
+
+Before editing an existing file, flyctl saves a backup in its config directory and prints the path. Keep backups private because they can contain tokens.
 
 ## Verify access
 
-Restart your client and connect to the hosted server. Choose your organization and review the permissions in the browser. The old `--read-only` and `--allow-write` flags don't carry over. Grant only the access you need. Don't copy a Fly API token into the new entry.
+Restart your client and connect to the new `fly` server. Sign in through your browser, choose your organization, and review the permissions. The local `--read-only` and `--allow-write` flags don't carry over. You don't need to copy a Fly API token into your client settings.
 
-Ask the hosted server to run `get_fly_context` and check the access it reports. Review the [hosted tools](https://mcp.fly.io/guide.md) for your workflow. For example, use flyctl directly to create or deploy an app.
+Ask your client to run `get_fly_context` on the hosted server. Check the organization and permissions it reports and confirm that the [hosted tools](https://mcp.fly.io/guide.md) cover your workflow. If the connection fails, keep the local entry while you troubleshoot.
 
-## Retire the local entry
+## Remove the local entry
 
-Once you've verified the hosted connection, remove or disable just the entry that runs `fly mcp server`. It's usually called `flyctl`. Check the original client settings or the file you passed to `--config`, which can differ from the file agent setup updated. For example, `--cursor` wrote to `Cursor/config.json` in your system's configuration directory. Agent setup writes to `~/.cursor/mcp.json`.
+After verifying access, run the cleanup command with the same client name you used earlier. This example removes the local Cursor entries.
 
-If you ran the local server with `--stream` or `--sse`, stop that process and disable any startup job for it. Its client entry may run `fly mcp proxy` with a URL ending in `/mcp` or `/sse`. Check that the address and port match your old server before removing it. Keep proxies for other MCP servers.
+```sh
+fly mcp migrate --agent cursor --remove-local
+```
+
+Review the listed files before confirming. Flyctl removes the listed local server entries and keeps the hosted connection. It leaves proxies and entries marked for manual review alone. Restart your client to pick up the changes.
+
+## Connect manually
+
+If flyctl didn't find your config or flagged an entry for manual review, add `https://mcp.fly.io` as a remote MCP server using Streamable HTTP and OAuth. Follow the [setup instructions for your client](https://mcp.fly.io/guide.md). If your client only supports local commands over stdio, use a client with remote MCP support or run flyctl directly.
+
+**Claude Desktop** uses a different config from Claude Code. If you used `fly mcp server --claude`, add a [custom web connector](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) in Claude Desktop with the hosted URL.
+
+[Verify access](#verify-access) before disabling the old entry in your client settings or the file you passed to `--config`. Remove any saved token that belonged only to that entry.
+
+If you ran `fly mcp server --stream` or `--sse`, check which `fly mcp proxy` entry points to that local address and port. Disable only that entry, then stop the old server and any startup job that launches it. Keep proxies for other MCP servers.
