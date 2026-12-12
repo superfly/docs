@@ -1,0 +1,50 @@
+---
+title: fly mcp migrate
+source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_migrate
+---
+
+Find local fly mcp server entries and add https://mcp.fly.io as "fly".
+Review the files before confirming. Existing files are backed up in the
+flyctl config directory. Keep backups private as they can contain secrets.
+
+Restart the client, authorize Fly in your browser and verify the hosted
+tools. The old access flags do not carry over. Only then run with
+--agent \<client> --remove-local to remove the listed local entries. This confirms that
+you tested the hosted connection. Proxies are never removed.
+
+Use --agent to limit discovery to one client. For an agent with no local
+entry, use fly setup agent --skip-skills. For other config files, add
+https://mcp.fly.io manually using Streamable HTTP and OAuth.
+--dry-run and --json without --yes preview changes only.
+
+## Usage
+```
+fly mcp migrate [flags]
+```
+## Examples
+
+```
+  fly mcp migrate --dry-run
+  fly mcp migrate --agent cursor
+  fly mcp migrate --agent cursor --remove-local
+```
+## Options
+
+```
+      --agent string   Only check this client (claude-code, cursor, codex, copilot, factory-droid, antigravity, opencode, claude, vscode, zed, windsurf, neovim)
+      --dry-run        Preview changes without editing client files
+  -h, --help           help for migrate
+  -j, --json           JSON output
+      --remove-local   Confirm hosted MCP works and remove only the listed local entries
+  -y, --yes            Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run and connect Model Context Protocol (MCP) servers
