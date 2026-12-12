@@ -116,6 +116,15 @@ These inputs can be added to the `deploy` step in your workflow using the `with`
           config: fly.review.toml
 ```
 
+### Make custom setup and cleanup safe to rerun
+
+If you create or destroy review apps in your own steps, use the same app name for every run on a pull request. Include a project-specific prefix and the PR number, as in the `name` example above. Use that name for creation, deploy, and cleanup.
+
+- **Setup:** List apps in the target Fly.io organization with `fly apps list --org "$FLY_ORG" --quiet`. Reuse an exact name match in that list. If creation reports that the name is taken, list the apps again before deciding whether to reuse it. If the app still isn't listed, stop and check the name, organization, and token.
+- **Cleanup:** Check the same organization and exact app name before deleting. If the lookup succeeds and the review app is already absent, cleanup is complete. If deletion reports a missing app, confirm it with another successful lookup. Surface authentication, authorization, and lookup errors in the job log.
+
+Test a custom workflow on a throwaway pull request. Run setup twice and confirm both runs use the same app. Then run cleanup twice and confirm both runs end with that app absent.
+
 ### Defining resource specs
 
 You probably won't need the same specifications for the Fly Machines used by review apps as you do for your production app. There are two ways to override the resources used in review apps.
