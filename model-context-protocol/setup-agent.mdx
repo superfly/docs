@@ -78,7 +78,7 @@ Anything else is reported as a conflict and left unchanged, for example an entry
 fly setup agent --force
 ```
 
-A configuration file that cannot be parsed is left untouched. That agent's MCP step is reported as failed with the parse error, and the other agents are still set up. A `fly` entry that runs a local command instead of pointing at a URL is never overwritten, even with `--force`. Remove it yourself first.
+A configuration file that cannot be parsed is left untouched. That agent's MCP step is reported as failed with the parse error, and the other agents are still set up. A `fly` entry that runs a local command instead of pointing at a URL is never overwritten, even with `--force`. If it runs `fly mcp server`, [rename it and verify the hosted connection](/model-context-protocol/flyctl-server) before removing it.
 
 If a configuration file is a symbolic link, the command updates the file it points to, as long as that file stays inside the agent's configuration directory or your home directory. A link that points anywhere else is left untouched.
 
