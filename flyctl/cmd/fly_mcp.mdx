@@ -7,7 +7,7 @@ Experimental commands for Model Context Protocol (MCP) servers, which AI
 clients such as Claude, Cursor and VS Code use to call tools.
 
 Use `fly setup agent` to connect coding agents to the hosted Fly MCP server.
-`fly mcp server` runs flyctl itself as a local compatibility server, and
+Run `fly mcp migrate` to move an existing local flyctl server to hosted MCP.
 `fly mcp add`, `fly mcp remove` and `fly mcp list` manage entries in
 local MCP client config files.
 
@@ -22,6 +22,7 @@ fly mcp [command] [flags]
 * [inspect](/flyctl/cmd/fly_mcp_inspect)	 - [experimental] Inspect an MCP server with the MCP Inspector
 * [list](/flyctl/cmd/fly_mcp_list)	 - [experimental] List MCP servers
 * [logs](/flyctl/cmd/fly_mcp_logs)	 - [experimental] Show logs for an MCP server
+* [migrate](/flyctl/cmd/fly_mcp_migrate)	 - Move local flyctl MCP connections to hosted Fly MCP
 * [proxy](/flyctl/cmd/fly_mcp_proxy)	 - [experimental] Start an MCP proxy client
 * [remove](/flyctl/cmd/fly_mcp_remove)	 - [experimental] Remove an MCP server from an MCP client config
 

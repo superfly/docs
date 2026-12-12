@@ -1020,6 +1020,7 @@
                               "flyctl/cmd/fly_mcp_inspect",
                               "flyctl/cmd/fly_mcp_list",
                               "flyctl/cmd/fly_mcp_logs",
+                              "flyctl/cmd/fly_mcp_migrate",
                               "flyctl/cmd/fly_mcp_proxy",
                               "flyctl/cmd/fly_mcp_remove"
                             ]
