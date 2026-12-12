@@ -11,10 +11,9 @@ The app is taken from `--app`, `FLY_APP` or fly.toml. Otherwise it is
 worked out from the server's URL in an MCP client config: pass `--server`
 and one client flag (such as `--claude`) to say which entry.
 
-If you pass a client flag or `--config`, or the app was worked out from a
-client config, `fly mcp remove` then removes an entry. It doesn't look the
-entry up by app, so pass one client flag and `--server` to be sure the
-right one is removed.
+When the app is worked out from a client config, only the selected entry is
+removed after the app is destroyed. With an explicit app, pass a client flag or
+`--config` to also remove an entry.
 
 
 ## Usage
@@ -45,4 +44,4 @@ fly mcp destroy [flags]
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run, deploy and connect Model Context Protocol (MCP) servers
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run and connect Model Context Protocol (MCP) servers
