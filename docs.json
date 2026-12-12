@@ -1018,13 +1018,10 @@
                               "flyctl/cmd/fly_mcp_add",
                               "flyctl/cmd/fly_mcp_destroy",
                               "flyctl/cmd/fly_mcp_inspect",
-                              "flyctl/cmd/fly_mcp_launch",
                               "flyctl/cmd/fly_mcp_list",
                               "flyctl/cmd/fly_mcp_logs",
                               "flyctl/cmd/fly_mcp_proxy",
-                              "flyctl/cmd/fly_mcp_remove",
-                              "flyctl/cmd/fly_mcp_server",
-                              "flyctl/cmd/fly_mcp_wrap"
+                              "flyctl/cmd/fly_mcp_remove"
                             ]
                           },
                           {
@@ -2660,7 +2657,11 @@
     },
     {
       "source": "/flyctl/mcp-launch/",
-      "destination": "/flyctl/cmd/fly_mcp_launch"
+      "destination": "/model-context-protocol/launch"
+    },
+    {
+      "source": "/flyctl/cmd/fly_mcp_launch",
+      "destination": "/model-context-protocol/launch"
     },
     {
       "source": "/flyctl/mcp-list/",
@@ -2680,11 +2681,19 @@
     },
     {
       "source": "/flyctl/mcp-server/",
-      "destination": "/flyctl/cmd/fly_mcp_server"
+      "destination": "/model-context-protocol/flyctl-server"
+    },
+    {
+      "source": "/flyctl/cmd/fly_mcp_server",
+      "destination": "/model-context-protocol/flyctl-server"
     },
     {
       "source": "/flyctl/mcp-wrap/",
-      "destination": "/flyctl/cmd/fly_mcp_wrap"
+      "destination": "/model-context-protocol/access-control/http-authorization"
+    },
+    {
+      "source": "/flyctl/cmd/fly_mcp_wrap",
+      "destination": "/model-context-protocol/access-control/http-authorization"
     },
     {
       "source": "/flyctl/mcp/",

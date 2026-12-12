@@ -8,13 +8,13 @@ If your client runs `fly mcp server` or `flyctl mcp server`, switch to the hoste
 
 ## Connect your client
 
-For Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Factory Droid, or Antigravity, run:
+For Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Factory Droid, or Antigravity, run the following command.
 
 ```sh
 fly setup agent --skip-skills
 ```
 
-[Agent setup](/model-context-protocol/setup-agent) adds a remote server named `fly` to the agents you select. To target just one, use a command like `fly setup agent --skip-skills --agent cursor`. Check the result for your client. If a local entry already uses the name `fly`, rename it and retry. You can also add the hosted server manually under a different name.
+[Agent setup](/model-context-protocol/setup-agent) adds a remote server named `fly` to all detected supported agents by default. Add `--skip-login` to skip the separate flyctl sign-in prompt. To target just one, use a command like `fly setup agent --skip-skills --agent cursor`. Check the result for your client. If a local entry already uses the name `fly`, rename it and retry. You can also add the hosted server manually under a different name.
 
 **Claude Desktop** uses a different configuration from Claude Code. If you used `fly mcp server --claude`, add a [custom web connector](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) in Claude Desktop with the URL `https://mcp.fly.io`.
 
@@ -22,12 +22,12 @@ fly setup agent --skip-skills
 
 ## Verify access
 
-Restart your client and connect to the hosted server. Choose your organization and review the permissions in the browser. The old `--read-only` and `--allow-write` flags don't carry over. Leave write access off if you only need to read data. Don't copy a Fly API token into the new entry.
+Restart your client and connect to the hosted server. Choose your organization and review the permissions in the browser. The old `--read-only` and `--allow-write` flags don't carry over. Grant only the access you need. Don't copy a Fly API token into the new entry.
 
 Ask the hosted server to run `get_fly_context` and check the access it reports. Review the [hosted tools](https://mcp.fly.io/guide.md) for your workflow. For example, use flyctl directly to create or deploy an app.
 
 ## Retire the local entry
 
-Once you've verified the hosted connection, remove or disable just the entry that runs `fly mcp server`. It's usually called `flyctl`. Check the original client settings or the file you passed to `--config`, which can differ from the file agent setup updated.
+Once you've verified the hosted connection, remove or disable just the entry that runs `fly mcp server`. It's usually called `flyctl`. Check the original client settings or the file you passed to `--config`, which can differ from the file agent setup updated. For example, `--cursor` wrote to `Cursor/config.json` in your system's configuration directory. Agent setup writes to `~/.cursor/mcp.json`.
 
 If you ran the local server with `--stream` or `--sse`, stop that process and disable any startup job for it. Its client entry may run `fly mcp proxy` with a URL ending in `/mcp` or `/sse`. Check that the address and port match your old server before removing it. Keep proxies for other MCP servers.

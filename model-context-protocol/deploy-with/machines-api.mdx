@@ -182,7 +182,7 @@ Note: at this time the machine is created but not yet started. It will start onc
 
 Normally you would access the MCP using [`fly mcp proxy`](/flyctl/cmd/fly_mcp_proxy) to create a STDIO MCP server for your MCP client, even if you are using the Machines API to deploy an existing MCP server on a Fly Machine.
 
-But for those interested in lower level details, [`fly mcp wrap`](/flyctl/cmd/fly_mcp_wrap) supports the asynchronous nature of MCP servers by requiring all requests be done via HTTP POST and all replies are returned in response to a HTTP GET request.
+But for those interested in lower level details, `fly mcp wrap` supports the asynchronous nature of MCP servers by requiring all requests be done via HTTP POST and all replies are returned in response to a HTTP GET request.
 The following shell script will demonstrate that your MCP server is working:
 
 ```sh
