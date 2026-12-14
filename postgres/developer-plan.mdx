@@ -48,7 +48,7 @@ Developer plan clusters don't have a maintenance window. We can run maintenance 
 
 ## Auto-pause
 
-A Developer plan cluster stays awake while any client holds a connection open. It pauses only after 15 minutes with zero client connections and wakes automatically on the next connection. While it's paused, the dashboard shows that it wakes on the next connection.
+A Developer plan cluster stays awake while any client holds a connection open. It pauses only once it has had no client connections for a while, and wakes automatically on the next connection. While it's paused, the dashboard shows that it wakes on the next connection.
 
 When a client connects, the cluster wakes in about 15 to 25 seconds. The connection waits for the cluster to wake, so set your client's connection timeout to at least 30 seconds.
 

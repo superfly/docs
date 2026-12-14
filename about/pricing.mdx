@@ -59,7 +59,7 @@ If your Machines [auto-stop](/launch/autostop-autostart) when they're idle, your
 
 The app and database run in the same region, so data transfer between them is free. The app also uses a shared IPv4 address, which is free.
 
-The [Developer plan](/postgres/developer-plan) runs a two-node cluster with up to 5GB of storage and 20 connections, and pauses only after 15 minutes with no client connections, so it stays awake while the app keeps a connection open. Pick the Basic plan when the app needs more storage or connections, connection pooling, a database that never pauses, or backups kept for 10 days. Basic costs \$38 a month plus \$0.28 per GB of storage, which brings this example to about \$44 a month. See [Managed Postgres pricing](/postgres#pricing).
+The [Developer plan](/postgres/developer-plan) runs a two-node cluster with up to 5GB of storage and 20 connections, and pauses only when it has no client connections, so it stays awake while the app keeps a connection open. Pick the Basic plan when the app needs more storage or connections, connection pooling, a database that never pauses, or backups kept for 10 days. Basic costs \$38 a month plus \$0.28 per GB of storage, which brings this example to about \$44 a month. See [Managed Postgres pricing](/postgres#pricing).
 
 ### A Discord bot or background worker running 24/7
 
