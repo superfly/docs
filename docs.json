@@ -4113,6 +4113,14 @@
       "destination": "/sprites"
     },
     {
+      "source": "/sprites/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/sprites/llms-full.txt",
+      "destination": "/llms-full.txt"
+    },
+    {
       "source": "/reference/terraform/",
       "destination": "/blueprints/infra-automation-without-terraform"
     },
