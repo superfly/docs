@@ -469,6 +469,77 @@
             "content": {}
           }
         }
+      },
+      "patch": {
+        "tags": [
+          "TLS Certificates"
+        ],
+        "summary": "Update certificate settings",
+        "operationId": "App_Certificates_update",
+        "parameters": [
+          {
+            "name": "app_name",
+            "in": "path",
+            "description": "Fly App Name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostname",
+            "in": "path",
+            "description": "Certificate Hostname",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Certificate settings",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/updateCertificateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CertificateDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-codegen-request-body-name": "request"
       }
     },
     "/v1/apps/{app_name}/certificates/{hostname}/acme": {
@@ -3577,6 +3648,79 @@
             }
           }
         }
+      }
+    },
+    "/v1/apps/{app_name}/secrets/{secret_name}/create": {
+      "post": {
+        "tags": [
+          "Secrets"
+        ],
+        "summary": "Create a secret without replacing an existing value",
+        "operationId": "Secret_create_only",
+        "parameters": [
+          {
+            "name": "app_name",
+            "in": "path",
+            "description": "Fly App Name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "secret_name",
+            "in": "path",
+            "description": "App secret name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "New app secret with a non-empty value",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAppSecretRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetAppSecretResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-codegen-request-body-name": "request"
       }
     },
     "/v1/apps/{app_name}/volumes": {
@@ -6949,6 +7093,13 @@
             "type": "string",
             "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
           },
+          "key_types": {
+            "type": "array",
+            "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were.",
+            "items": {
+              "type": "string"
+            }
+          },
           "rate_limited_until": {
             "type": "string",
             "description": "If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends."
@@ -7009,6 +7160,13 @@
           "hostname": {
             "type": "string",
             "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
+          },
+          "key_types": {
+            "type": "array",
+            "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were.",
+            "items": {
+              "type": "string"
+            }
           },
           "rate_limited_until": {
             "type": "string",
@@ -7119,6 +7277,13 @@
           "hostname": {
             "type": "string",
             "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
+          },
+          "key_types": {
+            "type": "array",
+            "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were.",
+            "items": {
+              "type": "string"
+            }
           },
           "ownership_txt_configured": {
             "type": "boolean",
@@ -7770,6 +7935,16 @@
           "expires_at": {
             "type": "string",
             "description": "When the certificate expires."
+          },
+          "key_type": {
+            "type": "string",
+            "description": "Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.",
+            "enum": [
+              "ecdsa-p256",
+              "ecdsa-p384",
+              "rsa-2048",
+              "rsa-3072"
+            ]
           },
           "type": {
             "type": "string",
@@ -9573,6 +9748,19 @@
           "hostname": {
             "type": "string",
             "description": "Hostname to request certificates for, such as `example.com` or `*.example.com`.\nRequired. Hostnames under `fly.dev` are not allowed."
+          },
+          "key_types": {
+            "type": "array",
+            "description": "Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,\n`rsa`). Only the listed types get a certificate; without an RSA certificate, clients that\ndon't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ecdsa-p256",
+                "ecdsa-p384",
+                "rsa-2048",
+                "rsa-3072"
+              ]
+            }
           }
         }
       },
@@ -9776,6 +9964,13 @@
           "hostname": {
             "type": "string",
             "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
+          },
+          "key_types": {
+            "type": "array",
+            "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were.",
+            "items": {
+              "type": "string"
+            }
           },
           "rate_limited_until": {
             "type": "string",
@@ -11870,6 +12065,24 @@
               }
             },
             "description": "The cluster's maintenance window, or null when it has none and its maintenance can run at any time."
+          }
+        }
+      },
+      "updateCertificateRequest": {
+        "type": "object",
+        "properties": {
+          "key_types": {
+            "type": "array",
+            "description": "Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,\n`rsa`). Only the listed types get a certificate; without an RSA certificate, clients that\ndon't support ECDSA can't connect. Null or an empty list goes back to the defaults,\n`ecdsa-p256` and `rsa-2048`. Required. Certificates with the new key types are requested\nright away and the current ones keep serving until those are issued; a type left out\nisn't renewed, and its current certificate is served until it expires.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ecdsa-p256",
+                "ecdsa-p384",
+                "rsa-2048",
+                "rsa-3072"
+              ]
+            }
           }
         }
       },
