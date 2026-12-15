@@ -5,6 +5,12 @@ sidebarTitle: fly mcp launch
 source_url: https://fly.io/docs/mcp/launch/
 ---
 
+<Warning>
+**The `fly mcp` command is going away.** To manage Fly apps, Machines, and Sprites from your MCP client, use the [hosted Fly MCP server](https://mcp.fly.io) instead.
+
+Add `https://mcp.fly.io` as a remote server using Streamable HTTP, then follow your client's prompts to sign in through your browser.
+</Warning>
+
 Launching an `npx`, `uvx`, `go run` or docker image stdio MCP server into a Fly machine and configuring a MCP client to connect to it is a one-step process. The `fly mcp launch` command will create a new Fly machine, install the MCP server, and configure the MCP client to connect to it.
 
 ```sh
