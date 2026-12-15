@@ -770,6 +770,14 @@
                               "flyctl/cmd/fly_apps_destroy",
                               "flyctl/cmd/fly_apps_errors",
                               "flyctl/cmd/fly_apps_list",
+                              {
+                                "group": "fly apps metrics",
+                                "root": "flyctl/cmd/fly_apps_metrics",
+                                "pages": [
+                                  "flyctl/cmd/fly_apps_metrics_query",
+                                  "flyctl/cmd/fly_apps_metrics_show"
+                                ]
+                              },
                               "flyctl/cmd/fly_apps_move",
                               "flyctl/cmd/fly_apps_open",
                               "flyctl/cmd/fly_apps_releases",
@@ -819,7 +827,8 @@
                               "flyctl/cmd/fly_certs_import",
                               "flyctl/cmd/fly_certs_list",
                               "flyctl/cmd/fly_certs_remove",
-                              "flyctl/cmd/fly_certs_setup"
+                              "flyctl/cmd/fly_certs_setup",
+                              "flyctl/cmd/fly_certs_update"
                             ]
                           },
                           {
@@ -856,6 +865,27 @@
                             ]
                           },
                           "flyctl/cmd/fly_deploy",
+                          {
+                            "group": "fly deployments",
+                            "root": "flyctl/cmd/fly_deployments",
+                            "pages": [
+                              "flyctl/cmd/fly_deployments_cancel",
+                              "flyctl/cmd/fly_deployments_create",
+                              "flyctl/cmd/fly_deployments_diagnose",
+                              "flyctl/cmd/fly_deployments_list",
+                              "flyctl/cmd/fly_deployments_logs",
+                              "flyctl/cmd/fly_deployments_retry",
+                              "flyctl/cmd/fly_deployments_show",
+                              {
+                                "group": "fly deployments source",
+                                "root": "flyctl/cmd/fly_deployments_source",
+                                "pages": [
+                                  "flyctl/cmd/fly_deployments_source_show",
+                                  "flyctl/cmd/fly_deployments_source_update"
+                                ]
+                              }
+                            ]
+                          },
                           "flyctl/cmd/fly_dig",
                           "flyctl/cmd/fly_docs",
                           {
@@ -999,7 +1029,17 @@
                                 ]
                               },
                               "flyctl/cmd/fly_machine_list",
+                              {
+                                "group": "fly machine metadata",
+                                "root": "flyctl/cmd/fly_machine_metadata",
+                                "pages": [
+                                  "flyctl/cmd/fly_machine_metadata_list",
+                                  "flyctl/cmd/fly_machine_metadata_set",
+                                  "flyctl/cmd/fly_machine_metadata_unset"
+                                ]
+                              },
                               "flyctl/cmd/fly_machine_place",
+                              "flyctl/cmd/fly_machine_ps",
                               "flyctl/cmd/fly_machine_restart",
                               "flyctl/cmd/fly_machine_run",
                               "flyctl/cmd/fly_machine_start",
@@ -1008,6 +1048,15 @@
                               "flyctl/cmd/fly_machine_suspend",
                               "flyctl/cmd/fly_machine_uncordon",
                               "flyctl/cmd/fly_machine_update",
+                              {
+                                "group": "fly machine versions",
+                                "root": "flyctl/cmd/fly_machine_versions",
+                                "pages": [
+                                  "flyctl/cmd/fly_machine_versions_diff",
+                                  "flyctl/cmd/fly_machine_versions_list",
+                                  "flyctl/cmd/fly_machine_versions_show"
+                                ]
+                              },
                               "flyctl/cmd/fly_machine_wait"
                             ]
                           },
@@ -1045,6 +1094,7 @@
                                 "root": "flyctl/cmd/fly_mpg_databases",
                                 "pages": [
                                   "flyctl/cmd/fly_mpg_databases_create",
+                                  "flyctl/cmd/fly_mpg_databases_delete",
                                   {
                                     "group": "fly mpg databases extensions",
                                     "root": "flyctl/cmd/fly_mpg_databases_extensions",
@@ -1071,6 +1121,14 @@
                               },
                               "flyctl/cmd/fly_mpg_plans",
                               "flyctl/cmd/fly_mpg_proxy",
+                              {
+                                "group": "fly mpg queries",
+                                "root": "flyctl/cmd/fly_mpg_queries",
+                                "pages": [
+                                  "flyctl/cmd/fly_mpg_queries_active",
+                                  "flyctl/cmd/fly_mpg_queries_slow"
+                                ]
+                              },
                               "flyctl/cmd/fly_mpg_restore",
                               "flyctl/cmd/fly_mpg_status",
                               {
@@ -1422,6 +1480,14 @@
                                   "flyctl/cmd/fly_sprites_sessions_attach",
                                   "flyctl/cmd/fly_sprites_sessions_kill",
                                   "flyctl/cmd/fly_sprites_sessions_list"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites spend-limit",
+                                "root": "flyctl/cmd/fly_sprites_spend-limit",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_spend-limit_remove",
+                                  "flyctl/cmd/fly_sprites_spend-limit_set"
                                 ]
                               },
                               {
