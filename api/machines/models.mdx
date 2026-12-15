@@ -125,6 +125,7 @@ These are the data models used across the Machines API requests and responses, g
 | `dns_records` | `DNSRecords` | No |  |
 | `dns_requirements` | `DNSRequirements` | No | DNS records to create to point the hostname at the app and validate it. |
 | `hostname` | `string` | No | The hostname the certificate is for. May start with `*.` for a wildcard certificate. |
+| `key_types` | `string[]` | No | Key types of the hostname's Fly.io-issued certificates: those set with key_types, or `ecdsa-p256` and `rsa-2048` when none were. |
 | `rate_limited_until` | `string` | No | If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends. |
 | `status` | `string` | No | Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a hint about what is misconfigured. |
 | `validation` | `CertificateValidation` | No | Which validation methods are currently possible. |
@@ -140,6 +141,7 @@ These are the data models used across the Machines API requests and responses, g
 | `dns_provider` | `string` | No | DNS provider detected for the hostname, if known. |
 | `dns_requirements` | `DNSRequirements` | No | DNS records to create to point the hostname at the app and validate it. |
 | `hostname` | `string` | No | The hostname the certificate is for. May start with `*.` for a wildcard certificate. |
+| `key_types` | `string[]` | No | Key types of the hostname's Fly.io-issued certificates: those set with key_types, or `ecdsa-p256` and `rsa-2048` when none were. |
 | `rate_limited_until` | `string` | No | If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends. |
 | `status` | `string` | No | Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a hint about what is misconfigured. |
 | `validation` | `CertificateValidation` | No | Which validation methods are currently possible. |
@@ -170,6 +172,7 @@ These are the data models used across the Machines API requests and responses, g
 | `has_custom_certificate` | `boolean` | No | Whether a custom certificate was uploaded for the hostname. |
 | `has_fly_certificate` | `boolean` | No | Whether Fly.io has issued certificates for the hostname. |
 | `hostname` | `string` | No | The hostname the certificate is for. May start with `*.` for a wildcard certificate. |
+| `key_types` | `string[]` | No | Key types of the hostname's Fly.io-issued certificates: those set with key_types, or `ecdsa-p256` and `rsa-2048` when none were. |
 | `ownership_txt_configured` | `boolean` | No | Whether the `_fly-ownership` TXT record is set up. |
 | `status` | `string` | No | Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a hint about what is misconfigured. |
 | `updated_at` | `string` | No | When the hostname's certificate configuration last changed. |
@@ -206,6 +209,7 @@ These are the data models used across the Machines API requests and responses, g
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `hostname` | `string` | No | Hostname to request certificates for, such as `example.com` or `*.example.com`. Required. Hostnames under `fly.dev` are not allowed. |
+| `key_types` | `string[]` | No | Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`, `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`. Enum: ecdsa-p256, ecdsa-p384, rsa-2048, rsa-3072 |
 
 ## CreateAppDeployTokenRequest
 
@@ -385,6 +389,7 @@ Optional parameters
 | `dns_provider` | `string` | No | DNS provider detected for the hostname, if known. |
 | `dns_requirements` | `DNSRequirements` | No | DNS records to create to point the hostname at the app and validate it. |
 | `hostname` | `string` | No | The hostname the certificate is for. May start with `*.` for a wildcard certificate. |
+| `key_types` | `string[]` | No | Key types of the hostname's Fly.io-issued certificates: those set with key_types, or `ecdsa-p256` and `rsa-2048` when none were. |
 | `rate_limited_until` | `string` | No | If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends. |
 | `status` | `string` | No | Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a hint about what is misconfigured. |
 | `validation` | `CertificateValidation` | No | Which validation methods are currently possible. |
@@ -953,6 +958,7 @@ Enum: v4, v6, shared_v4, private_v6, egress_v4, egress_v6, egress_pair
 | --- | --- | --- | --- |
 | `certificate_authority` | `string` | No | The certificate authority that issued the certificate. |
 | `expires_at` | `string` | No | When the certificate expires. |
+| `key_type` | `string` | No | Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised. Enum: ecdsa-p256, ecdsa-p384, rsa-2048, rsa-3072 |
 | `type` | `string` | No | Key type of the certificate. Enum: rsa, ecdsa |
 
 ## Lease
@@ -1694,6 +1700,12 @@ Enum: 1, 2, 4, 8, 16, 31, 0
 | `description` | `string` | No | Description given when the lease was acquired. |
 | `expires_at` | `integer` | No | When the lease expires, in Unix seconds. |
 | `owner` | `string` | No | Email address of the user who acquired the lease. |
+
+## updateCertificateRequest
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `key_types` | `string[]` | No | Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`, `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that don't support ECDSA can't connect. Null or an empty list goes back to the defaults, `ecdsa-p256` and `rsa-2048`. Required. Certificates with the new key types are requested right away and the current ones keep serving until those are issued; a type left out isn't renewed, and its current certificate is served until it expires. Enum: ecdsa-p256, ecdsa-p384, rsa-2048, rsa-3072 |
 
 ## UpdateMachineRequest
 
