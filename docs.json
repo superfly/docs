@@ -1781,6 +1781,7 @@
                   "POST /v1/apps/{app_name}/secrets",
                   "GET /v1/apps/{app_name}/secrets/{secret_name}",
                   "POST /v1/apps/{app_name}/secrets/{secret_name}",
+                  "POST /v1/apps/{app_name}/secrets/{secret_name}/create",
                   "DELETE /v1/apps/{app_name}/secrets/{secret_name}"
                 ]
               },
@@ -1792,6 +1793,7 @@
                   "POST /v1/apps/{app_name}/certificates/acme",
                   "POST /v1/apps/{app_name}/certificates/custom",
                   "GET /v1/apps/{app_name}/certificates/{hostname}",
+                  "PATCH /v1/apps/{app_name}/certificates/{hostname}",
                   "DELETE /v1/apps/{app_name}/certificates/{hostname}",
                   "DELETE /v1/apps/{app_name}/certificates/{hostname}/acme",
                   "POST /v1/apps/{app_name}/certificates/{hostname}/check",
