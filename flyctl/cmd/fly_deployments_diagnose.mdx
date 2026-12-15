@@ -1,0 +1,43 @@
+---
+title: fly deployments diagnose
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_diagnose
+---
+
+Print a Markdown brief on a GitHub deployment, written for whoever has to fix the
+repository, a person or a coding agent: the failed step, its errors and the end of
+its log, the files Fly.io generated, the repository settings, the last deployment
+that worked and what to do next. Without an ID, it's the app's latest deployment.
+For one that didn't fail, the brief is a short summary.
+
+## Usage
+```
+fly deployments diagnose [id] [flags]
+```
+## Examples
+
+```
+  # The latest deployment
+  fly deployments diagnose -a my-app
+
+  # One deployment, with more of its log
+  fly deployments diagnose 1234 -a my-app --lines 300
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for diagnose
+  -j, --json            JSON output
+      --lines int       How many of the last log lines to include, from 0 to 500 (default 80)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

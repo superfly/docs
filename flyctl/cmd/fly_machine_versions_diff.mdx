@@ -1,0 +1,46 @@
+---
+title: fly machine versions diff
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_versions_diff
+---
+
+Show the config fields that differ between two versions of a Fly Machine:
+added (+), removed (-) and changed (~), each by its JSON path, such as
+`guest.memory_mb` or `services[0].internal_port`. A key with a dot,
+bracket or quote in it is quoted, as in `metadata["com.example.team"]`.
+Without a second version, compare with the current one. Find version IDs with
+`fly machine versions list`.
+
+With `--json`, print the changes as a JSON object whose `changes` array
+holds each path with its old and new JSON value; a missing side is null.
+
+The app is looked up from the machine ID unless `--app`, `FLY_APP` or
+`fly.toml` sets it.
+
+## Usage
+```
+fly machine versions diff <machine-id> <from-version> [<to-version>] [flags]
+```
+## Examples
+
+```
+  fly machine versions diff 148e272a432968 01JF2Q7X3V9ZK8B5N6M4C2D1E0
+  fly machine versions diff 148e272a432968 01JF2Q7X3V9ZK8B5N6M4C2D1E0 01JF3A0B1C2D3E4F5G6H7J8K9M --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for diff
+  -j, --json            JSON output
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine versions](/flyctl/cmd/fly_machine_versions)	 - List and compare a Fly Machine's config versions

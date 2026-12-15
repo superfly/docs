@@ -1,0 +1,32 @@
+---
+title: fly mpg queries
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_queries
+---
+
+Show what a Managed Postgres cluster is running now, with
+`fly mpg queries active`, and which queries have taken the most time, with
+`fly mpg queries slow`. Not available for v1 clusters.
+
+## Usage
+```
+fly mpg queries [command] [flags]
+```
+## Available Commands
+* [active](/flyctl/cmd/fly_mpg_queries_active)	 - List active queries in a Managed Postgres database
+* [slow](/flyctl/cmd/fly_mpg_queries_slow)	 - List the slowest queries in a Managed Postgres cluster
+
+## Options
+
+```
+  -h, --help   help for queries
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

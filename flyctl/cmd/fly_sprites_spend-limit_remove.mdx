@@ -1,0 +1,36 @@
+---
+title: fly sprites spend-limit remove
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_spend-limit_remove
+---
+
+Remove the spend limit. If the limit stopped the Sprite, it can start again with fly sprites start.
+
+
+## Usage
+```
+fly sprites spend-limit remove [flags] [sprite-name]
+```
+## Examples
+
+```
+  fly sprites spend-limit remove my-sprite
+```
+## Options
+
+```
+  -h, --help            help for remove
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites spend-limit](/flyctl/cmd/fly_sprites_spend-limit)	 - Show a Sprite's monthly spend limit

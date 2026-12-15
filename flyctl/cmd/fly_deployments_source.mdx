@@ -1,0 +1,32 @@
+---
+title: fly deployments source
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_source
+---
+
+Show or change the settings of the GitHub repository linked to the app: which
+branch deploys, whether every push deploys, and where the app's code and fly.toml
+are in the repository. Linking a repository is done from the dashboard.
+
+## Usage
+```
+fly deployments source [command] [flags]
+```
+## Available Commands
+* [show](/flyctl/cmd/fly_deployments_source_show)	 - Show the app's GitHub repository settings
+* [update](/flyctl/cmd/fly_deployments_source_update)	 - Change the app's GitHub repository settings
+
+## Options
+
+```
+  -h, --help   help for source
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

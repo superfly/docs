@@ -1,0 +1,42 @@
+---
+title: fly machine metadata
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_metadata
+---
+
+Read, set and remove the metadata of a Fly Machine: string key-value pairs
+stored with its config, which you can read from inside the Machine and filter
+Machines by. Unlike `fly machine update --metadata`, these commands change
+single keys without updating the rest of the Machine.
+
+Keys that start with `fly_` or `fly-` are managed by Fly.io: flyctl and the
+platform set them on create, deploy and scale, and read them back to decide
+which process group a Machine belongs to, which release it runs and whether
+`fly deploy` manages it (for example `fly_process_group`, `fly_release_version`
+and `fly_platform_version`). Changing them by hand can make deploys skip,
+replace or destroy the Machine, so the command asks first; without a
+terminal, pass `--yes` to change them.
+
+## Usage
+```
+fly machine metadata [command] [flags]
+```
+## Available Commands
+* [list](/flyctl/cmd/fly_machine_metadata_list)	 - List a Fly Machine's metadata
+* [set](/flyctl/cmd/fly_machine_metadata_set)	 - Set metadata keys on a Fly Machine
+* [unset](/flyctl/cmd/fly_machine_metadata_unset)	 - Remove metadata keys from a Fly Machine
+
+## Options
+
+```
+  -h, --help   help for metadata
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

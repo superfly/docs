@@ -1,0 +1,49 @@
+---
+title: fly deployments source update
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_source_update
+---
+
+Change which branch deploys, whether every push to it deploys, or where the app's
+code and fly.toml are in the repository. Settings you leave out stay as they are,
+and an empty value goes back to the default. A new path must exist in the
+repository. The change applies from the next deployment, and doesn't start one.
+
+## Usage
+```
+fly deployments source update [flags]
+```
+## Examples
+
+```
+  # Deploy pushes to the production branch
+  fly deployments source update -a my-app --branch production --auto-deploy
+
+  # Stop deploying on push
+  fly deployments source update -a my-app --auto-deploy=false
+
+  # An app in a monorepo
+  fly deployments source update -a my-app --working-directory apps/web --config-path fly.staging.toml
+```
+## Options
+
+```
+  -a, --app string                 Application name
+      --auto-deploy                Deploy on every push to the branch. --auto-deploy=false turns it off
+      --branch string              The branch to deploy (default: the repository's default branch)
+  -c, --config string              Path to application configuration file
+      --config-path string         The path of fly.toml in the repository, from the working directory (default: fly.toml)
+  -h, --help                       help for update
+  -j, --json                       JSON output
+      --working-directory string   The app's directory in the repository (default: the top one)
+  -y, --yes                        Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments source](/flyctl/cmd/fly_deployments_source)	 - Manage the GitHub repository settings an app deploys from

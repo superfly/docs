@@ -1,0 +1,40 @@
+---
+title: fly machine metadata list
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_metadata_list
+---
+
+List the metadata keys and values of a Fly Machine, sorted by key, in any
+state. With `--json`, print them as one JSON object.
+
+Pass a machine ID; the app is looked up from it unless `--app`, `FLY_APP` or
+`fly.toml` sets it. With no ID, you pick a machine of the app from a list in
+a terminal; without a terminal, the ID is required.
+
+## Usage
+```
+fly machine metadata list [machine-id] [flags]
+```
+## Examples
+
+```
+  fly machine metadata list 148e272a432968
+  fly machine metadata list 148e272a432968 --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for list
+  -j, --json            JSON output
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine metadata](/flyctl/cmd/fly_machine_metadata)	 - Manage a Fly Machine's metadata

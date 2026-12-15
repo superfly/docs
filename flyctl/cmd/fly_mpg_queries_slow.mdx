@@ -1,0 +1,45 @@
+---
+title: fly mpg queries slow
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_queries_slow
+---
+
+List the 20 queries with the highest total execution time in a Managed
+Postgres cluster, across its databases except postgres. Each has its call
+count and its total, mean and maximum execution time. The table shortens
+long queries; --json has the full text.
+
+The numbers add up since Postgres last reset its statistics, not only over
+--range: the range sets how far back to look for the latest numbers, so a
+longer one also finds queries that are no longer reported.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required. Not available for v1 clusters.
+
+## Usage
+```
+fly mpg queries slow [CLUSTER_ID] [flags]
+```
+## Examples
+
+```
+  fly mpg queries slow <CLUSTER_ID>
+  fly mpg queries slow <CLUSTER_ID> --range 7d --json
+```
+## Options
+
+```
+  -h, --help           help for slow
+  -j, --json           JSON output
+      --range string   How far back to look for query statistics, such as 30m, 24h or 7d, up to 7d (default "1h")
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly mpg queries](/flyctl/cmd/fly_mpg_queries)	 - Show active and slow queries in a Managed Postgres cluster

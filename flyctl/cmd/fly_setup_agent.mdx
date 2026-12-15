@@ -8,10 +8,21 @@ into each of them, and add the hosted Fly MCP server at https://mcp.fly.io.
 
 Skills are installed the same way as 'fly skills install': into ~/.agents/skills
 and into the global skills directory of every detected coding agent (Claude
-Code, Codex, Cursor, OpenCode, GitHub Copilot, Factory Droid, Pi and
-Antigravity). Use --agent to pick agents explicitly. Files you have edited
+Code, Codex, Cursor, OpenCode, GitHub Copilot, Factory Droid, Pi, Antigravity,
+Amp, Delta and Gemini CLI). The last three share ~/.agents/skills.
+Use --agent to pick agents explicitly. Files you have edited
 are left alone. This command's --force does not overwrite those files; use
 'fly skills install --force' for that.
+
+Interactive installs separately offer to add Fly.io guidance to supported
+agents' global instruction files. Use --with-instructions to opt in with
+--yes, --json, embedded mode or non-interactive setup. Updates and removals
+manage only the unchanged Fly block. Cursor and universal are skipped.
+
+Amp (~/.config/amp/settings.json) and Gemini CLI (~/.gemini/settings.json)
+require separate consent for MCP. Pass --with-mcp to opt in without prompting.
+Neither --yes nor --force grants consent. Delta shows manual setup steps.
+Use --skip-mcp to skip MCP for all agents.
 
 Each agent gets its own skills result. A failed directory does not stop the
 other agents, and completed writes are recorded in the skills manifest.
@@ -45,8 +56,7 @@ OpenCode (~/.config/opencode/opencode.json, or $XDG_CONFIG_HOME/opencode
 when that variable is set), GitHub Copilot (~/.copilot/mcp-config.json),
 Factory Droid (~/.factory/mcp.json) and Antigravity
 (~/.gemini/config/mcp_config.json). Pi and the universal ~/.agents target
-receive skills only. Pi has no stable global MCP config that this command
-writes.
+do not receive MCP configuration. Pi uses PI_CODING_AGENT_DIR when set.
 
 CODEX_HOME, CLAUDE_CONFIG_DIR and COPILOT_HOME are honored when set. A
 relative value is made absolute and ".." is cleaned; a leading ~ is not
@@ -54,7 +64,7 @@ expanded. OpenCode uses $XDG_CONFIG_HOME/opencode when XDG_CONFIG_HOME is
 set, and ~/.config/opencode otherwise, for both the MCP config and the
 skills directory. An existing opencode.jsonc is edited instead of creating
 opencode.json. The resolved path is printed for each agent. Cursor, Factory
-Droid, Antigravity and Pi have no confirmed override for the file this
+Droid and Antigravity have no confirmed override for the file this
 command writes.
 
 OpenCode configs that already use the v2 mcp.servers object get
@@ -87,14 +97,16 @@ fly setup agent [flags]
 ## Options
 
 ```
-      --agent strings   Act on exactly the named agent(s) instead of detecting them; include universal to write ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity. Can be repeated or comma-separated.
-      --force           Repair a fly MCP entry whose type, URL, tools, or enabled state does not match. Extra keys such as headers are kept
-  -h, --help            help for agent
-  -j, --json            JSON output
-      --skip-login      Do not prompt to log in or sign up
-      --skip-mcp        Do not write MCP configuration
-      --skip-skills     Do not install Fly agent skills
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+      --agent strings       Act on exactly the named agent(s) instead of detecting them; universal, amp, delta and gemini share ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity, amp, delta, gemini. Can be repeated or comma-separated.
+      --force               Repair a fly MCP entry whose type, URL, tools, or enabled state does not match. Extra keys such as headers are kept
+  -h, --help                help for agent
+  -j, --json                JSON output
+      --skip-login          Do not prompt to log in or sign up
+      --skip-mcp            Do not write MCP configuration
+      --skip-skills         Do not install Fly agent skills
+      --with-instructions   Add Fly.io guidance to supported agents' global instruction files without a separate prompt (not implied by --yes)
+      --with-mcp            Configure Fly MCP for Amp and Gemini CLI without a separate prompt (not implied by --yes)
+  -y, --yes                 Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 

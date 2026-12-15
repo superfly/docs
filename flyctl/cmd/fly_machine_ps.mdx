@@ -1,0 +1,54 @@
+---
+title: fly machine ps
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_ps
+---
+
+List the processes running in a started Fly Machine, without an SSH
+session: process ID, average CPU, memory in use (RSS), how long each has been
+running, the TCP addresses it listens on, and its command line. Processes
+without a command line, such as kernel threads and zombies, are left out
+unless you pass `--all`, and long command lines are shortened. With `--json`, print every
+process with every field the Machines API returns, including its working
+directory and start time, as a JSON array.
+
+CPU is the average over the process's lifetime, in percent of one CPU, so it
+can exceed 100 on a Machine with more than one CPU. Sort with `--sort`
+(pid, cpu, rss, rtime or stime) and `--order` (asc or desc).
+
+Pass a machine ID; the app is looked up from it unless `--app`, `FLY_APP` or
+`fly.toml` sets it. With no ID, you pick a machine of the app from a list in
+a terminal; without a terminal, the ID is required. The Machine must be
+started.
+
+## Usage
+```
+fly machine ps [machine-id] [flags]
+```
+## Examples
+
+```
+  fly machine ps 148e272a432968
+  fly machine ps -a my-app --sort rss --order desc
+  fly machine ps 148e272a432968 --json
+```
+## Options
+
+```
+      --all             Include processes without a command line, such as kernel threads
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for ps
+  -j, --json            JSON output
+      --order string    Sort order: asc or desc (default "asc")
+      --sort string     Sort processes by pid, cpu, rss, rtime or stime (default "pid")
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

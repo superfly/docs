@@ -1,0 +1,43 @@
+---
+title: fly deployments
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments
+---
+
+Manage the deployments Fly.io runs from an app's GitHub repository, the ones on
+the app's Deployments page in the dashboard: see their status, steps and logs,
+start, retry or cancel one, and change the repository settings. Deployments made
+with fly deploy aren't here; fly releases lists the releases of both.
+
+Reading needs a token that can read the app, such as one from fly tokens create
+readonly. Changing anything needs one that can deploy it, such as one from fly
+tokens create deploy.
+
+## Usage
+```
+fly deployments [command] [flags]
+```
+## Available Commands
+* [cancel](/flyctl/cmd/fly_deployments_cancel)	 - Stop a running GitHub deployment
+* [create](/flyctl/cmd/fly_deployments_create)	 - Deploy the app's GitHub repository now
+* [diagnose](/flyctl/cmd/fly_deployments_diagnose)	 - Explain why a GitHub deployment failed
+* [list](/flyctl/cmd/fly_deployments_list)	 - List the app's GitHub deployments
+* [logs](/flyctl/cmd/fly_deployments_logs)	 - Print a GitHub deployment's build and deploy logs
+* [retry](/flyctl/cmd/fly_deployments_retry)	 - Run a finished GitHub deployment again
+* [show](/flyctl/cmd/fly_deployments_show)	 - Show a GitHub deployment's status, steps and errors
+* [source](/flyctl/cmd/fly_deployments_source)	 - Manage the GitHub repository settings an app deploys from
+
+## Options
+
+```
+  -h, --help   help for deployments
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly](/flyctl/cmd/fly_help)	 - The Fly.io command line interface

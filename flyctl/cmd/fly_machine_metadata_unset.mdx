@@ -1,0 +1,56 @@
+---
+title: fly machine metadata unset
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_metadata_unset
+---
+
+Remove one or more metadata keys from a Fly Machine. Keys that aren't set
+are skipped. Each key is removed with its own request, so if one fails, the
+keys before it stay removed.
+
+The change applies at once, in any Machine state, without restarting the
+Machine or adding a config version: it edits the current version. The
+Machines API doesn't take a lease for it, so it goes through even while a
+deploy holds one.
+
+Keys that start with `fly_` or `fly-` are managed by Fly.io: flyctl and the
+platform set them on create, deploy and scale, and read them back to decide
+which process group a Machine belongs to, which release it runs and whether
+`fly deploy` manages it (for example `fly_process_group`, `fly_release_version`
+and `fly_platform_version`). Changing them by hand can make deploys skip,
+replace or destroy the Machine, so the command asks first; without a
+terminal, pass `--yes` to change them.
+
+The machine ID comes first and is required, since it can't be told apart
+from a key; the app is looked up from it unless `--app`, `FLY_APP` or
+`fly.toml` sets it. With `--json`, print the keys removed and skipped and
+the resulting metadata.
+
+## Usage
+```
+fly machine metadata unset <machine-id> KEY... [flags]
+```
+## Examples
+
+```
+  fly machine metadata unset 148e272a432968 team tier
+  fly machine metadata unset 148e272a432968 fly_bluegreen_deployment_tag --yes --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for unset
+  -j, --json            JSON output
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine metadata](/flyctl/cmd/fly_machine_metadata)	 - Manage a Fly Machine's metadata
