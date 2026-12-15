@@ -1,0 +1,48 @@
+---
+title: fly apps metrics
+source_url: https://docs.fly.io/flyctl/cmd/fly_apps_metrics
+---
+
+Show an app's metrics from Fly.io's managed Prometheus: the numbers behind
+the charts on the app's Metrics page in the dashboard. Without a subcommand,
+this runs `fly apps metrics show`. Run `fly apps metrics query` for
+your own PromQL.
+
+Metrics need a Fly.io macaroon token for the app's organization, which
+`fly auth login` or `fly tokens create org` give you.
+
+## Usage
+```
+fly apps metrics [flags]
+```
+## Available Commands
+* [query](/flyctl/cmd/fly_apps_metrics_query)	 - Run a PromQL query against an organization's metrics
+* [show](/flyctl/cmd/fly_apps_metrics_show)	 - Summarize an app's metrics over a time range
+
+## Examples
+
+```
+  fly apps metrics -a my-app
+  fly apps metrics -a my-app --range 24h --json
+```
+## Options
+
+```
+  -a, --app string       Application name
+  -c, --config string    Path to application configuration file
+  -h, --help             help for metrics
+  -j, --json             JSON output
+      --machine string   Only show this Machine (ID)
+      --range string     How far back to summarize, as a Go duration (1m to 360h) (default "1h")
+  -r, --region string    Only show Machines in this region
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly apps](/flyctl/cmd/fly_apps)	 - Manage Fly apps

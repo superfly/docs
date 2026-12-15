@@ -6,11 +6,17 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_skills_install
 Download the Fly agent skills from github.com/superfly/skills and install
 them into ~/.agents/skills and the global skills directory of every detected
 coding agent (Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Factory
-Droid, Pi and Antigravity). With --agent, exactly the agents you name are
-written, so include universal to write ~/.agents/skills.
+Droid, Pi, Antigravity, Amp, Delta and Gemini CLI). Amp, Delta and Gemini CLI
+use ~/.agents/skills even when selected explicitly. For optional MCP setup,
+use 'fly setup agent --with-mcp'.
 
 Files you have edited since the last install are left alone; pass --force to
 overwrite them.
+
+Interactive installs separately offer to add a marked Fly.io rule to global
+agent instructions. Pass --with-instructions to opt in without prompting.
+Neither --yes nor --force authorizes edits to instruction files. Updates and
+removals manage only the unchanged Fly block. Cursor and universal are skipped.
 
 Skills are fetched from github.com/superfly/skills over TLS: main is resolved
 to a commit SHA through the GitHub API, the archive for that exact SHA is
@@ -28,11 +34,12 @@ fly skills install [flags]
 ## Options
 
 ```
-      --agent strings   Act on exactly the named agent(s) instead of detecting them; include universal to write ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity. Can be repeated or comma-separated.
-      --force           Overwrite files you have modified locally instead of skipping them
-  -h, --help            help for install
-      --ref string      Install from a branch, tag or commit SHA of superfly/skills. The pin is remembered by later update and status runs; pass --ref main to track main again.
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+      --agent strings       Act on exactly the named agent(s) instead of detecting them; universal, amp, delta and gemini share ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity, amp, delta, gemini. Can be repeated or comma-separated.
+      --force               Overwrite files you have modified locally instead of skipping them
+  -h, --help                help for install
+      --ref string          Install from a branch, tag or commit SHA of superfly/skills. The pin is remembered by later update and status runs; pass --ref main to track main again.
+      --with-instructions   Add Fly.io guidance to supported agents' global instruction files without a separate prompt (not implied by --yes)
+  -y, --yes                 Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 

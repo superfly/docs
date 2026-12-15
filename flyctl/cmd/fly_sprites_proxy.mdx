@@ -18,6 +18,9 @@ ProxyCommand:
   Host my-sprite
     ProxyCommand fly sprites proxy --ssh -s my-sprite
 
+Sprites 2 has no proxy endpoint, so there each connection runs a small
+bash relay in the sprite instead, and the sprite's image needs bash.
+
 
 ## Usage
 ```

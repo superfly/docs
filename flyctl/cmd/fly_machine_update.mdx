@@ -16,6 +16,9 @@ the update, fly waits for the machine to settle and, if it started, for its
 health checks to pass (skip this with `--skip-health-checks`).
 `--skip-start` applies the update without starting the machine.
 
+To read, set or remove metadata keys without a full update, use
+`fly machine metadata`.
+
 ## Usage
 ```
 fly machine update [machine_id] [flags]

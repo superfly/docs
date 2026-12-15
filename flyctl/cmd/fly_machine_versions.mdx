@@ -1,0 +1,38 @@
+---
+title: fly machine versions
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_versions
+---
+
+List and compare the config versions of a Fly Machine. Each create or
+update of a Machine stores its config as a new version, so you can see what
+an earlier deploy or `fly machine update` set and what changed since.
+Metadata changes made with `fly machine metadata` edit the current version
+instead of adding one.
+
+List versions with `fly machine versions list`, print one with
+`fly machine versions show` and compare two with `fly machine versions diff`.
+
+## Usage
+```
+fly machine versions [command] [flags]
+```
+## Available Commands
+* [diff](/flyctl/cmd/fly_machine_versions_diff)	 - Compare two config versions of a Fly Machine
+* [list](/flyctl/cmd/fly_machine_versions_list)	 - List a Fly Machine's config versions
+* [show](/flyctl/cmd/fly_machine_versions_show)	 - Show one config version of a Fly Machine
+
+## Options
+
+```
+  -h, --help   help for versions
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

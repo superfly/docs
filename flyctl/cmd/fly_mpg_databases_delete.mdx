@@ -1,0 +1,44 @@
+---
+title: fly mpg databases delete
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_databases_delete
+---
+
+Delete a database and all its data from a Managed Postgres cluster. This
+can't be undone. Open connections to the database are closed, and apps
+whose connection string names it stop working.
+
+Pass the name with --name, or pick the database from a list in a terminal.
+You're asked to confirm unless you pass --yes. Without a terminal, or with
+--json, the cluster ID, --name and --yes are all required.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal. Not available for v1 clusters.
+
+## Usage
+```
+fly mpg databases delete [CLUSTER_ID] [flags]
+```
+## Examples
+
+```
+  fly mpg databases delete <CLUSTER_ID> --name app
+  fly mpg databases delete <CLUSTER_ID> --name app --yes --json
+```
+## Options
+
+```
+  -h, --help          help for delete
+  -j, --json          JSON output
+  -n, --name string   The name of the database to delete
+  -y, --yes           Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly mpg databases](/flyctl/cmd/fly_mpg_databases)	 - Manage databases in a Managed Postgres cluster

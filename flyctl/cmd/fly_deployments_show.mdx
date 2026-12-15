@@ -1,0 +1,44 @@
+---
+title: fly deployments show
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_show
+---
+
+Show a GitHub deployment: its status, commit, release, steps and errors. Without an
+ID, it shows the app's latest one. --wait waits until a running deployment
+finishes, or needs someone to confirm its plan in the dashboard. It then exits
+with status 1 unless the deployment is complete, so a script can tell. Without
+--wait, the command succeeds whatever the deployment's status is. --json also has
+the content of the files Fly.io generated for the build.
+
+## Usage
+```
+fly deployments show [id] [flags]
+```
+## Examples
+
+```
+  # The latest deployment
+  fly deployments show -a my-app
+
+  # Wait for a deployment to finish, then print it as JSON
+  fly deployments show 1234 -a my-app --wait --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for show
+  -j, --json            JSON output
+      --wait            Wait for a running deployment to finish, and exit with status 1 unless it completes
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

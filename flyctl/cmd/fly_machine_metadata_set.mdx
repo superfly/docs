@@ -1,0 +1,58 @@
+---
+title: fly machine metadata set
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_metadata_set
+---
+
+Set one or more metadata keys on a Fly Machine, given as KEY=VALUE pairs.
+Other keys are left alone. Values can't be empty; remove a key with
+`fly machine metadata unset`. Keys that already have the value are skipped.
+Each key is set with its own request, so if one fails, the keys before it
+stay set.
+
+The change applies at once, in any Machine state, without restarting the
+Machine or adding a config version: it edits the current version. The
+Machines API doesn't take a lease for it, so it goes through even while a
+deploy holds one.
+
+Keys that start with `fly_` or `fly-` are managed by Fly.io: flyctl and the
+platform set them on create, deploy and scale, and read them back to decide
+which process group a Machine belongs to, which release it runs and whether
+`fly deploy` manages it (for example `fly_process_group`, `fly_release_version`
+and `fly_platform_version`). Changing them by hand can make deploys skip,
+replace or destroy the Machine, so the command asks first; without a
+terminal, pass `--yes` to change them.
+
+Pass the machine ID before the pairs; the app is looked up from it unless
+`--app`, `FLY_APP` or `fly.toml` sets it. With no ID, you pick a machine
+of the app from a list in a terminal; without a terminal, the ID is required.
+With `--json`, print the keys set and skipped and the resulting metadata.
+
+## Usage
+```
+fly machine metadata set [machine-id] KEY=VALUE... [flags]
+```
+## Examples
+
+```
+  fly machine metadata set 148e272a432968 team=payments tier=gold
+  fly machine metadata set -a my-app 148e272a432968 fly_process_group=worker --yes --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for set
+  -j, --json            JSON output
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine metadata](/flyctl/cmd/fly_machine_metadata)	 - Manage a Fly Machine's metadata

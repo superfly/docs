@@ -1,0 +1,58 @@
+---
+title: fly apps metrics query
+source_url: https://docs.fly.io/flyctl/cmd/fly_apps_metrics_query
+---
+
+Run a PromQL (or MetricsQL) query against Fly.io's managed Prometheus for an
+organization, and print the result. The organization is --org, or the one
+that owns --app. Without either flag, it is the organization of the app in
+FLY_APP or fly.toml, then FLY_ORG; with none of those, the command fails
+rather than guess. --org and --app can't be used together.
+
+Without --range this is an instant query, evaluated now or at --time. With
+--range it is a range query over the range that ends now or at --time,
+sampled every --step. Without --step, the step is the range divided by 120,
+rounded down to 15s, 30s, 1m, 5m, 15m, 30m or 1h, and never under 15s, as on
+the dashboard's Metrics page. --range takes a Go duration up to 360h, the 15
+days Prometheus keeps.
+
+The query sees every series in the organization: add a label matcher such as
+{app="my-app"} to narrow it. See https://docs.fly.io/monitoring/metrics/ for
+the built-in metrics and their labels.
+
+--json prints Prometheus' response unchanged. Without it, an instant query
+prints one line per series, and a range query prints each series' latest,
+lowest, average and highest value.
+
+## Usage
+```
+fly apps metrics query <promql> [flags]
+```
+## Examples
+
+```
+  fly apps metrics query -a my-app 'sum(fly_app_concurrency{app="my-app"}) by (region)'
+  fly apps metrics query -o my-org 'max_over_time(fly_instance_load_average{minutes="1"}[5m])' --range 6h --step 5m --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for query
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+      --range string    Run a range query over this Go duration (up to 360h) instead of an instant query
+      --step string     Step between points of a range query, as a Go duration (default: from --range)
+      --time string     Evaluation time (instant query) or end (range query), as RFC 3339 or Unix seconds (default: now)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly apps metrics](/flyctl/cmd/fly_apps_metrics)	 - Show an app's metrics

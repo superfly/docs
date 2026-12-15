@@ -1,0 +1,48 @@
+---
+title: fly deployments create
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_create
+---
+
+Start a deployment of the app's GitHub repository, like Deploy now in the
+dashboard. It deploys the branch in the repository settings (see fly deployments
+source show), or the branch or commit in --ref. The command returns once the
+deployment starts; fly deployments show --wait waits for it to finish.
+
+The repository must already be linked and launched from the dashboard. While
+another deployment is running, this fails unless you pass --replace, which stops
+the running one. To deploy local code or an image, use fly deploy.
+
+## Usage
+```
+fly deployments create [flags]
+```
+## Examples
+
+```
+  # Deploy the branch in the repository settings
+  fly deployments create -a my-app
+
+  # Deploy another branch without asking, in place of a running deployment
+  fly deployments create -a my-app --ref my-branch --replace --yes
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for create
+  -j, --json            JSON output
+      --ref string      The branch or full commit SHA to deploy (default: the branch in the repository settings)
+      --replace         Stop the running deployment, if there is one
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

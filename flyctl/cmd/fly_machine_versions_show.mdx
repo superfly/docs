@@ -1,0 +1,41 @@
+---
+title: fly machine versions show
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_versions_show
+---
+
+Print the config a Fly Machine had at one version, as indented JSON. Find
+version IDs with `fly machine versions list`. With `--json`, print the
+version's ID, creation time, whether it is current and its config as one
+JSON object, in the shape of a `fly machine versions list --json` entry.
+
+The app is looked up from the machine ID unless `--app`, `FLY_APP` or
+`fly.toml` sets it.
+
+## Usage
+```
+fly machine versions show <machine-id> <version> [flags]
+```
+## Examples
+
+```
+  fly machine versions show 148e272a432968 01JF2Q7X3V9ZK8B5N6M4C2D1E0
+  fly machine versions show 148e272a432968 01JF2Q7X3V9ZK8B5N6M4C2D1E0 --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for show
+  -j, --json            JSON output
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly machine versions](/flyctl/cmd/fly_machine_versions)	 - List and compare a Fly Machine's config versions

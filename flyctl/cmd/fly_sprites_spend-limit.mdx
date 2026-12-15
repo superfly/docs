@@ -1,0 +1,45 @@
+---
+title: fly sprites spend-limit
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_spend-limit
+---
+
+Show a Sprite's monthly spend limit and this month's estimated usage before
+credits. When the usage reaches the limit, the Sprite stops, and requests to
+its URL, exec, console, start and fork are refused until the limit is raised
+above the usage or removed, or the UTC month ends. Amounts are at the public
+list price. Sprites 2 only.
+
+
+## Usage
+```
+fly sprites spend-limit [flags] [sprite-name]
+```
+## Available Commands
+* [remove](/flyctl/cmd/fly_sprites_spend-limit_remove)	 - Remove a Sprite's spend limit
+* [set](/flyctl/cmd/fly_sprites_spend-limit_set)	 - Set a Sprite's monthly spend limit
+
+## Examples
+
+```
+  fly sprites spend-limit my-sprite
+  fly sprites spend-limit set my-sprite 50
+  fly sprites spend-limit remove my-sprite
+```
+## Options
+
+```
+  -h, --help            help for spend-limit
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents

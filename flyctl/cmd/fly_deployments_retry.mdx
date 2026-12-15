@@ -1,0 +1,41 @@
+---
+title: fly deployments retry
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_retry
+---
+
+Start a new deployment of what a finished one deployed: the same commit, or the
+same image and fly.toml. Pass the deployment's ID, or latest. It fails while
+another deployment of the app is running. The command returns once the new
+deployment starts. To deploy newer commits, use fly deployments create.
+
+## Usage
+```
+fly deployments retry <id> [flags]
+```
+## Examples
+
+```
+  fly deployments retry 1234 -a my-app
+
+  # The latest deployment, without asking
+  fly deployments retry latest -a my-app --yes
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for retry
+  -j, --json            JSON output
+  -y, --yes             Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

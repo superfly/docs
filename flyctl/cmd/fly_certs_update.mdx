@@ -1,0 +1,52 @@
+---
+title: fly certs update
+source_url: https://docs.fly.io/flyctl/cmd/fly_certs_update
+---
+
+Change the key types of a hostname's Fly-managed certificates with
+`--key-type`, such as `--key-type ecdsa-p384,rsa-2048`, or go back to the
+defaults (ecdsa-p256 and rsa-2048) with `--default-key-types`.
+
+Only the listed types get a certificate: `--key-type ecdsa-p384` alone means no RSA
+certificate, so clients that don't support ECDSA can't connect once the current
+RSA certificate expires. A type left out isn't renewed; its current certificate
+is served until it expires.
+
+Certificates of other key types are replaced as soon as the platform can issue
+new ones; follow progress with `fly certs check`.
+
+fly asks you to confirm. Pass `--yes` to skip the prompt; it's required
+without a terminal.
+
+## Usage
+```
+fly certs update <hostname> [flags]
+```
+## Examples
+
+```
+  fly certs update example.com --key-type ecdsa-p384,rsa-2048
+  fly certs update example.com --key-type ecdsa-p384
+  fly certs update example.com --default-key-types
+```
+## Options
+
+```
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+      --default-key-types   Go back to the default key types, ecdsa-p256 and rsa-2048
+  -h, --help                help for update
+  -j, --json                JSON output
+      --key-type strings    Key types of the Fly-managed certificates, at most one ECDSA and one RSA: ecdsa-p256, ecdsa-p384, rsa-2048, rsa-3072. Repeat or separate with commas. Only the listed types get a certificate; the default is ecdsa-p256 and rsa-2048. Without an RSA certificate, clients that don't support ECDSA can't connect.
+  -y, --yes                 Accept all confirmations (also --auto-confirm)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly certs](/flyctl/cmd/fly_certs)	 - Manage certificates

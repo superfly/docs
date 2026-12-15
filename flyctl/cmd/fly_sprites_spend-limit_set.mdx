@@ -1,0 +1,38 @@
+---
+title: fly sprites spend-limit set
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_spend-limit_set
+---
+
+Set the spend limit in dollars, from 0.01 to 1000000, with up to 2 decimals for
+cents. The Sprite stops when this month's usage before credits reaches it.
+
+
+## Usage
+```
+fly sprites spend-limit set [flags] [sprite-name] <usd>
+```
+## Examples
+
+```
+  fly sprites spend-limit set my-sprite 50
+  fly sprites spend-limit set my-sprite 0.50
+```
+## Options
+
+```
+  -h, --help            help for set
+  -j, --json            JSON output
+  -o, --org string      The target Fly.io organization
+  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes             Accepted for consistency; this command has no confirmation to skip
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly sprites spend-limit](/flyctl/cmd/fly_sprites_spend-limit)	 - Show a Sprite's monthly spend limit

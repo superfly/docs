@@ -1,0 +1,44 @@
+---
+title: fly deployments logs
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_logs
+---
+
+Print what a GitHub deployment's steps logged, oldest line first, each with the
+step it's from. Without an ID, it's the app's latest deployment. To follow a
+running one, wait for it with fly deployments show --wait, then read its logs:
+the API limits how often an app's logs can be read. For the logs of the app
+itself, use fly logs.
+
+## Usage
+```
+fly deployments logs [id] [flags]
+```
+## Examples
+
+```
+  # All the logs of the latest deployment
+  fly deployments logs -a my-app
+
+  # The end of one deployment's build
+  fly deployments logs 1234 -a my-app --step build --limit 50
+```
+## Options
+
+```
+  -a, --app string      Application name
+  -c, --config string   Path to application configuration file
+  -h, --help            help for logs
+  -j, --json            JSON output
+      --limit int       Print only this many of the last lines, from 1 to 5000 (default: all)
+      --step string     Only this step, by the name fly deployments show gives it, such as build
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

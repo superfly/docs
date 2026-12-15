@@ -1,0 +1,45 @@
+---
+title: fly mpg queries active
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_queries_active
+---
+
+List the sessions in a database of a Managed Postgres cluster, with the
+query, state, wait event and duration of each. The table shortens long
+queries; --json has the full text, the client address and the time spent
+in the current state.
+
+With no --database, the cluster's only database is used; if there are
+several, you pick one in a terminal, and without a terminal --database is
+required.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required. Not available for v1 clusters.
+
+## Usage
+```
+fly mpg queries active [CLUSTER_ID] [flags]
+```
+## Examples
+
+```
+  fly mpg queries active <CLUSTER_ID> --database app
+  fly mpg queries active <CLUSTER_ID> --database app --json
+```
+## Options
+
+```
+  -d, --database string   The database to show active queries for
+  -h, --help              help for active
+  -j, --json              JSON output
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly mpg queries](/flyctl/cmd/fly_mpg_queries)	 - Show active and slow queries in a Managed Postgres cluster

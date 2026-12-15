@@ -1,0 +1,45 @@
+---
+title: fly deployments list
+source_url: https://docs.fly.io/flyctl/cmd/fly_deployments_list
+---
+
+List the app's GitHub deployments, newest first. Each row shows the deployment's
+ID, status, what started it, the commit and when it started. A failed deployment
+also shows the step that failed, and a running one the step it's on. For older
+ones, pass the last ID of the list to --before.
+
+## Usage
+```
+fly deployments list [flags]
+```
+## Examples
+
+```
+  fly deployments list -a my-app
+
+  # The next page, when the last ID was 1234
+  fly deployments list -a my-app --before 1234
+
+  # As JSON
+  fly deployments list -a my-app --limit 5 --json
+```
+## Options
+
+```
+  -a, --app string      Application name
+      --before int      Only deployments older than the one with this ID
+  -c, --config string   Path to application configuration file
+  -h, --help            help for list
+  -j, --json            JSON output
+      --limit int       How many deployments to list, from 1 to 100 (default 20)
+```
+## Global Options
+
+```
+  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug                 Print additional logs and traces
+      --verbose               Verbose output
+```
+## See Also
+
+* [fly deployments](/flyctl/cmd/fly_deployments)	 - Manage an app's GitHub deployments

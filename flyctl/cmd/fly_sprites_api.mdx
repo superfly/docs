@@ -9,7 +9,13 @@ Paths starting with /v1/ are used as given. Other paths are resolved against
 the target sprite when there is one, so /checkpoints becomes
 /v1/sprites/\<sprite>/checkpoints, and against /v1 otherwise.
 
-Everything after the path is passed to curl.
+Everything after the path is passed to curl. When the output is piped, curl
+runs with -sS, so it prints errors but no progress meter or warnings; pass
+--no-silent to get them back.
+
+An HTTP error status (400 or more) exits with status 22, as curl's --fail
+does, but the response body is still printed. Passing your own -D
+(--dump-header) turns that off, since the command reads the status from it.
 
 
 ## Usage
