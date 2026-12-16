@@ -33,26 +33,26 @@ Monthly Machine prices assume 30 days of continuous runtime. Machines are billed
 | SSL certificates | \$0.10/month per single hostname; \$1/month per wildcard | First 10 single-hostname certificates are free. Not prorated: you pay the full monthly price for a certificate that exists at any point in the month |
 | Outbound data to the internet | \$0.02/GB in North America and Europe<br/>\$0.04/GB in Asia Pacific, Oceania, and South America<br/>\$0.12/GB in Africa and India | Inbound data is free |
 | Private network data between regions | \$0.006/GB in North America and Europe<br/>\$0.015/GB in Asia Pacific, Oceania, and South America<br/>\$0.050/GB in Africa and India | Data transfer within a region is free. Different rates apply to some older organizations; see [data transfer pricing](#data-transfer-pricing) |
-| Managed Postgres | \$4/month (Developer) to \$1,922/month (Performance) | The Developer plan includes storage. On other plans, storage is \$0.28/GB/month based on usage. See [Managed Postgres pricing](/postgres#pricing) |
+| Managed Postgres | \$4/month (Developer) to \$1,922/month (Performance) | The Developer Postgres plan includes storage. On other plans, storage is \$0.28/GB/month based on usage. See [Managed Postgres pricing](/postgres#pricing) |
 | Support | \$29/month Standard; \$199/month Premium; Enterprise starts at \$2,500/month | Optional. Community support is free |
 | Extensions such as Tigris and Upstash | Provider's list price | Pricing is set by the extension provider and charges appear on your Fly.io invoice |
 | App builders and registry image storage | No charge | Building images with Depot or Fly builders, and storing images in the Fly.io registry, are currently free. See [App builders](#app-builders) |
 
-Your personal organization can use the [Free plan](/about/free-plan), with \$5 of usage every month. Other organizations use Pay As You Go pricing, or move to a Team plan.
+Your personal organization can use the [Free plan](/about/free-plan), with \$5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.
 
 ## Plans
 
-Every organization is on a plan. Free and Pay As You Go have no monthly fee. On Free, your first \$5 of usage each month is covered; on Pay As You Go, you pay for the resources you use at the prices on this page. The Team plan adds a monthly fee that includes usage, higher limits, and paid support.
+Every organization is on a plan. Free and Developer have no monthly fee. On Free, your first \$5 of usage each month is covered; on Developer, you pay for the resources you use at the prices on this page. The Team plan adds a monthly fee that includes usage, higher limits, and paid support.
 
 | Plan | Monthly fee | Included usage | Key limits | Support |
 | --- | --- | --- | --- | --- |
 | [Free](/about/free-plan) | \$0 | \$5 of usage (with a card) | Personal org only: up to 3 Machines (no performance Machines), 3 Sprites, 5GB volumes, 1 member, Managed Postgres Developer plan only | Community |
-| Pay As You Go | \$0 | None | 100 active Sprites | Community; paid [support plans](/about/support) available as add-ons |
+| Developer | \$0 | None | 100 active Sprites | Community; paid [support plans](/about/support) available as add-ons |
 | Team | \$250 | \$150 of usage | 2,500 Machines, 2,500 active Sprites | Standard, included |
 
-- **Free** is for your personal organization. If you use more than the month's \$5, it moves to Pay As You Go automatically. See [Free Plan](/about/free-plan) for the full details.
-- **Pay As You Go** has no monthly fee: you pay for the resources and services you use at the prices on this page. Organizations other than your personal Free organization use Pay As You Go unless they move to Team.
-- **Team** is \$250 a month and includes \$150 of monthly usage credit. The credit covers resource usage such as Machines (including performance), GPUs, Managed Postgres, Sprites, and extensions like Tigris and Upstash. It doesn't cover the plan fee, support, compliance, or Sprites subscriptions. Usage above \$150 is billed at the Pay As You Go rates on this page. Team includes Standard support and compliance, and raises your limits to 2,500 Machines and 2,500 active Sprites. You can move straight from Free to Team.
+- **Free** is for your personal organization. If you use more than the month's \$5, it moves to Developer automatically. See [Free Plan](/about/free-plan) for the full details.
+- **Developer** has no monthly fee: you pay for the resources and services you use at the prices on this page. Organizations other than your personal Free organization use Developer unless they move to Team.
+- **Team** is \$250 a month and includes \$150 of monthly usage credit. The credit covers resource usage such as Machines (including performance), GPUs, Managed Postgres, Sprites, and extensions like Tigris and Upstash. It doesn't cover the plan fee, support, compliance, or Sprites subscriptions. Usage above \$150 is billed at the standard rates on this page. Team includes Standard support and compliance, and raises your limits to 2,500 Machines and 2,500 active Sprites. You can move straight from Free to Team.
 
 You choose or change your plan on the **Billing** page in the [dashboard](https://fly.io/dashboard).
 
@@ -75,7 +75,7 @@ If your Machines [auto-stop](/launch/autostop-autostart) when they're idle, your
 
 The app and database run in the same region, so data transfer between them is free. The app also uses a shared IPv4 address, which is free.
 
-The [Developer plan](/postgres/developer-plan) runs a two-node cluster with up to 5GB of storage and 20 connections, and pauses only when it has no client connections, so it stays awake while the app keeps a connection open. Pick the Basic plan when the app needs more storage or connections, connection pooling, a database that never pauses, or backups kept for 10 days. Basic costs \$38 a month plus \$0.28 per GB of storage, which brings this example to about \$44 a month. See [Managed Postgres pricing](/postgres#pricing).
+The [Developer Postgres plan](/postgres/developer-plan) runs a two-node cluster with up to 5GB of storage and 20 connections, and pauses only when it has no client connections, so it stays awake while the app keeps a connection open. Pick the Basic plan when the app needs more storage or connections, connection pooling, a database that never pauses, or backups kept for 10 days. Basic costs \$38 a month plus \$0.28 per GB of storage, which brings this example to about \$44 a month. See [Managed Postgres pricing](/postgres#pricing).
 
 ### A Discord bot or background worker running 24/7
 
