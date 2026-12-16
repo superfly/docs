@@ -138,3 +138,14 @@ div.frame_purple > div > div > div.relative.rounded-xl.overflow-hidden.flex.just
 #content-area:not(:has(#api-playground-2-operation-page)) #header > .prose {
   display: none;
 }
+
+/* WCAG contrast (4.5:1) in light mode: the theme's footer link (3.66:1) and unselected code tabs (4.41:1). */
+html:not(.dark) #footer a[href*="fly.io/legal/"] {
+  color: oklab(0.155 0.0065 -0.0112 / 0.7);
+}
+html:not(.dark) #footer a[href*="fly.io/legal/"]:hover {
+  color: oklab(0.155 0.0065 -0.0112);
+}
+html:not(.dark) [data-component-part="code-group-tab-bar"] [role="tab"]:not([aria-selected="true"]) {
+  color: #5c5a60;
+}
