@@ -7,9 +7,10 @@ Remove a named MCP server entry from one MCP client config file. Nothing is
 changed on Fly.io; to also destroy the app, use `fly mcp destroy`.
 
 Say which file to change with one client flag (such as `--claude`), and
-name the entry with `--server`. Without a client flag, even if you pass
-`--config`, the config files of all known clients are considered, and you
-choose one if more than one has servers. Without `--server`, the server is
+name the entry with `--server`. Without a client flag, all known clients are
+considered and you choose one if more than one has servers. On Windows,
+passing `--config` without a client flag limits the choice to the files
+you specify. Without `--server`, the server is
 picked for you if there is only one, or you choose from a list; `--app`
 doesn't select it. Without a terminal, pass the client flag and `--server`
 when there is more than one choice.
