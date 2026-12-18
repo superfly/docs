@@ -50,7 +50,7 @@ proxy:
     - "*.png"
 
 exec:
-  - cmd: "deno run -A main.ts"
+  - cmd: "deno run -A --unstable-kv main.ts"
 
 lease:
   type: "consul"
@@ -114,11 +114,11 @@ ENTRYPOINT litefs mount
 Now you're ready to launch your Fly app!
 
 ```bash
-# Create a volume
-$ fly volumes create litefs --size 10
-
 # Create your app without deploying
 $ fly launch --no-deploy
+
+# Create a volume
+$ fly volumes create litefs --size 10
 
 # Attach the Fly.io provided Consul server to your app.
 $ fly consul attach

@@ -87,13 +87,13 @@ fly platform regions
 Then select your desired region:
 
 ```
-$ fly regions add ord
+$ fly scale count 1 --region ord
 ```
 
 And remove undesired regions as well:
 
 ```bash
-$ fly regions remove sin
+$ fly scale count 0 --region sin
 ```
 
 Your application will automatically be deployed to the regions specified and communications between regions happen over a private, encrypted WireGuard network.

@@ -112,7 +112,7 @@ RUN apt-get update; apt-get upgrade; apt-get -y install golang
 
 CMD [ "sleep", "inf" ]
 ```
-Copy `fly.toml` to `fly-base.toml` and make the following modification:
+Copy `fly.toml` to `base.fly.toml` and make the following modification:
 
 * Append -base to the app name.
 * Explicitly include dockerfile in the `[build]` section.

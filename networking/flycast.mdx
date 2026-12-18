@@ -25,6 +25,8 @@ The fastest way to create a new private app with a Flycast address:
 fly launch --flycast
 ```
 
+Then set `force_https = false` under `[http_service]` in `fly.toml` and run `fly deploy`.
+
 Access the services on the Flycast private IPv6 address, or with `my-app-name.flycast`, from other apps in the organization's default private network.
 
 ## Flycast requirements
