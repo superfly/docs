@@ -387,7 +387,6 @@
                           "rails/advanced-guides/anycable",
                           "rails/advanced-guides/multiple-applications",
                           "rails/advanced-guides/litefs",
-                          "rails/advanced-guides/machine",
                           "rails/advanced-guides/multi-region",
                           "rails/advanced-guides/sqlite3",
                           "rails/advanced-guides/phusion-passenger"
@@ -3860,8 +3859,12 @@
       "destination": "/about/pricing"
     },
     {
+      "source": "/rails/advanced-guides/machine/",
+      "destination": "/blueprints/work-queues"
+    },
+    {
       "source": "/rails/advanced-guides/machine-api/",
-      "destination": "/rails/advanced-guides/machine"
+      "destination": "/blueprints/work-queues"
     },
     {
       "source": "/rails/getting-started/fly-rails/",
