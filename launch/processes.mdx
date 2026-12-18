@@ -115,10 +115,10 @@ You can scale the number of Machines (up or down) per process group with the `fl
 fly scale count web=8 cron=2
 ```
 
-You can scale by [region](/reference/regions) with the `--region` option. Specify multiple regions and the Machines will be distributed as evenly as possible between them. The following command would create 2 Machines in `gru` and 2 Machines in `bog`:
+You can scale by [region](/reference/regions) with the `--region` option. The count applies to each region you list. The following command leaves 2 `web` Machines in `gru` and 2 in `bog`:
 
 ```bash
-fly scale count web=4 --region gru,bog
+fly scale count web=2 --region gru,bog
 ```
 
 ### Scale a process group horizontally with `fly machine clone`

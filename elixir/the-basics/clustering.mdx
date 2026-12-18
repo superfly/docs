@@ -35,7 +35,8 @@ export ERL_AFLAGS="-proto_dist inet6_tcp"
 export ECTO_IPV6="true"
 export DNS_CLUSTER_QUERY="${FLY_APP_NAME}.internal"
 export RELEASE_DISTRIBUTION="name"
-export RELEASE_NODE="${FLY_APP_NAME}-${FLY_IMAGE_REF##*-}@${FLY_PRIVATE_IP}"
+FLY_IMAGE_TAG="${FLY_IMAGE_REF%@*}"
+export RELEASE_NODE="${FLY_APP_NAME}-${FLY_IMAGE_TAG##*-}@${FLY_PRIVATE_IP}"
 ```
 
 This names our Elixir node's name (also known as RELEASE_NODE) using the Fly application name, the Docker image reference value, and the internal IPv6 address. Make sure to deploy after making this change!
@@ -258,7 +259,7 @@ With a known and unchanging cookie deployed in our application, we are ready for
 
 ### Important IPv6 settings
 
-The `flyctl` command attempts to modify your project's Dockerfile and append the following lines:
+The `fly launch` command sets these values in your project's `rel/env.sh.eex`. Older versions of `flyctl` appended the following lines to your Dockerfile instead:
 
 ```Dockerfile
 # Appended by flyctl

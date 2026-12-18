@@ -35,7 +35,7 @@ cd warp-on-fly
 Then we have to add some dependencies to the project:
 
 ```bash
-cargo add warp
+cargo add warp -F server
 cargo add tokio -F full
 ```
 
@@ -46,7 +46,7 @@ use warp::Filter;
 
 #[tokio::main]
 async fn main() {
-    let hello = warp::path::end().map(|| "Hello from fly.io");
+    let hello = warp::path::end().map(|| "Hello from fly.io!");
 
     warp::serve(hello)
         .run(([0, 0, 0, 0], 8080))

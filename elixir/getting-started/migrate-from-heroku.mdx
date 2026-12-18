@@ -192,16 +192,16 @@ Set the `HEROKU_DATABASE_URL` variable in your Fly.io environment.
 fly secrets set HEROKU_DATABASE_URL=$(heroku config:get DATABASE_URL)
 ```
 
-Alright, lets start the transfer remotely on the Fly.io instance.
+Alright, lets start the transfer from your Fly Postgres app's Machine, whose image ships a `pg_dump` that matches the server version (your Phoenix app's image doesn't include `pg_dump` or `pg_restore`).
 
 ```bash
-fly ssh console
+fly ssh console -a <your-postgres-app>
 ```
 
-Then from the remote Fly SSH console transfer the database.
+Then from the remote Fly SSH console transfer the database. Use your app's `DATABASE_URL`, with the host set to `localhost:5433`.
 
 ```bash
-pg_dump -Fc --no-acl --no-owner -d $HEROKU_DATABASE_URL | pg_restore --verbose --clean --no-acl --no-owner -d $DATABASE_URL
+pg_dump -Fc --no-acl --no-owner -d "<HEROKU_DATABASE_URL>" | pg_restore --verbose --clean --if-exists --no-acl --no-owner -d "<DATABASE_URL>"
 ```
 
 You may need to upgrade your Heroku database to match the version of the source Fly.io database. Refer to Heroku's [Upgrading the Version of a Heroku Postgres Database](https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases) for instructions on how to upgrade, then try the command above again.

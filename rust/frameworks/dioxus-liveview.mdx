@@ -38,7 +38,7 @@ Then we have to add some dependencies to the project:
 
 ```bash
 cargo add dioxus axum
-cargo add dioxus-liveview
+cargo add dioxus-liveview -F axum
 cargo add tokio -F full
 ```
 
@@ -64,7 +64,9 @@ fn app() -> Element {
 async fn main() {
     let addr: std::net::SocketAddr = ([0, 0, 0 ,0], 8080).into();
 
-    let app = Router::new().with_app("/", app);
+    let app = Router::new()
+        .with_app("/", app)
+        .route("/", axum::routing::get(|| async { axum::response::Redirect::temporary("/app") }));
 
     println!("Listening on http://{addr}");
 

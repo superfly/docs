@@ -46,7 +46,7 @@ use poem::{get, handler, listener::TcpListener, Route, Server};
 
 #[handler]
 fn hello() -> String {
-    format!("hello from fly.io!")
+    format!("Hello from fly.io!")
 }
 
 #[tokio::main]
