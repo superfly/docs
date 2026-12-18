@@ -132,6 +132,7 @@ if config_env() == :prod do
   config :name, Name.Repo,
     database: database_path,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "5")
+end
 ```
 
 Finally, update your Repo to use the SQLite adapter in `lib/name/repo.ex`:

@@ -6,7 +6,6 @@ source_url: https://fly.io/docs/js/frameworks/redwood/
 
 
 import FlyctlSnippet from '/snippets/js/frameworks/flyctl.mdx';
-import LaunchSnippet from '/snippets/js/frameworks/launch.mdx';
 
 In this guide we’ll learn how to deploy a [RedwoodJS](https://redwoodjs.com) application on Fly.io.
 
@@ -26,4 +25,26 @@ cd my-redwood-project
 You can check out the [Redwood Quick Start guide](https://docs.redwoodjs.com/docs/quick-start) to get your development
 environment setup and to generate some data models. Once you're happy with your app, we can deploy it:
 
-<LaunchSnippet />
+<CodeGroup>
+```bash cmd
+fly launch
+```
+```output output
+Creating app in /Users/me/my-redwood-project
+Scanning source code
+Detected a RedwoodJS app
+? App Name (leave blank to use an auto-generated name): my-redwood-project
+? Select organization: flyio (flyio)
+? Select region: mad (Madrid, Spain)
+Created app my-redwood-project in organization soupedup
+? Would you like to deploy now? Yes
+==> Validating app configuration
+--> Validating app configuration done
+Services
+TCP 80/443 ⇢ 8080
+Remote builder fly-builder-little-glitter-8329 ready
+...
+1 desired, 1 placed, 1 healthy, 0 unhealthy [health checks: 2 total, 2 passing]
+--> v0 deployed successfully
+```
+</CodeGroup>

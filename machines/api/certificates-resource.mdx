@@ -73,8 +73,8 @@ Maximum number of certificates to return.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/certificates"
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates"
 ```
 
@@ -120,9 +120,9 @@ The domain to issue a certificate for.
 </ParamField>
 
 ```sh title="POST/v1/apps/{app_name}/certificates/acme"
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/acme" \\
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/acme" \
   -d '{
       "hostname": "example.com"
     }'
@@ -190,9 +190,9 @@ PEM-encoded private key.
 </ParamField>
 
 ```sh title="POST/v1/apps/{app_name}/certificates/custom"
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/custom" \\
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/custom" \
   -d '{
       "hostname": "example.com",
       "fullchain": "-----BEGIN CERTIFICATE-----\\nMIID...\\n-----END CERTIFICATE-----",
@@ -261,8 +261,8 @@ The hostname to get certificate details for.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/certificates/{hostname}"
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/example.com"
 ```
 
@@ -339,8 +339,8 @@ The hostname to check.
 </ParamField>
 
 ```sh title="POST/v1/apps/{app_name}/certificates/{hostname}/check"
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/example.com/check"
 ```
 
@@ -418,8 +418,8 @@ The hostname to remove.
 </ParamField>
 
 ```sh title="DELETE/v1/apps/{app_name}/certificates/{hostname}"
-curl -i -X DELETE \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X DELETE \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/example.com"
 ```
 
@@ -444,8 +444,8 @@ The hostname to stop ACME issuance for.
 </ParamField>
 
 ```sh title="DELETE/v1/apps/{app_name}/certificates/{hostname}/acme"
-curl -i -X DELETE \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X DELETE \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/example.com/acme"
 ```
 
@@ -493,8 +493,8 @@ The hostname to remove the custom certificate from.
 </ParamField>
 
 ```sh title="DELETE/v1/apps/{app_name}/certificates/{hostname}/custom"
-curl -i -X DELETE \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X DELETE \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/certificates/example.com/custom"
 ```
 

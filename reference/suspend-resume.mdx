@@ -48,7 +48,7 @@ Configure in `fly.toml`:
   auto_stop_machines = "suspend"  # or "stop"
   auto_start_machines = true
   
-  [[http_service.concurrency]]
+  [http_service.concurrency]
     type = "requests"
     soft_limit = 25
 ```

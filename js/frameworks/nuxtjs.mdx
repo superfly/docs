@@ -6,7 +6,6 @@ source_url: https://fly.io/docs/js/frameworks/nuxtjs/
 
 import FlyctlSnippet from '/snippets/js/frameworks/flyctl.mdx';
 import LaunchedSnippet from '/snippets/js/frameworks/launched.mdx';
-import LaunchSnippet from '/snippets/js/frameworks/launch.mdx';
 
 In this guide we’ll learn how to deploy a [Nuxt](https://nuxt.com) application on Fly.io.
 
@@ -24,6 +23,29 @@ npx nuxi@latest init hello-nuxt
 
 Now let's launch your Nuxt app.
 
-<LaunchSnippet />
+<CodeGroup>
+```bash cmd
+cd hello-nuxt
+fly launch
+```
+```output output
+Creating app in /Users/me/hello-nuxt
+Scanning source code
+Detected a NuxtJS app
+? App Name (leave blank to use an auto-generated name): hello-nuxt
+? Select organization: flyio (flyio)
+? Select region: mad (Madrid, Spain)
+Created app hello-nuxt in organization soupedup
+? Would you like to deploy now? Yes
+==> Validating app configuration
+--> Validating app configuration done
+Services
+TCP 80/443 ⇢ 8080
+Remote builder fly-builder-little-glitter-8329 ready
+...
+1 desired, 1 placed, 1 healthy, 0 unhealthy [health checks: 2 total, 2 passing]
+--> v0 deployed successfully
+```
+</CodeGroup>
 
 <LaunchedSnippet />

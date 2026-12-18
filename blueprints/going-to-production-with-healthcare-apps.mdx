@@ -135,7 +135,7 @@ You'll walk through the steps of creating a new organization within Fly.io. You'
 Grant access to team members who may have access to the production environment:
 
 ```bash
-$ fly orgs invite somebody@$MYORG.com --org $MYORG-production
+$ fly orgs invite $MYORG-production somebody@$MYORG.com
 ```
 
 ### Launch application
@@ -151,28 +151,28 @@ Run `fly launch` to provision the production environment.
 
 ```bash
 # Replace $MYAPPNAME with the name of your app
-$ fly launch --name $MYAPPNAME-production --path fly.production.yml --org $MYORG-production
+$ fly launch --name $MYAPPNAME-production --config fly.production.yml --org $MYORG-production
 An existing fly.toml file was found for app $MYAPPNAME
 ? Would you like to copy its configuration to the new app? (y/N) y
 ```
 
 You'll be asked to copy the configuration file. Select `y` assuming you want to use the same settings from the `fly.toml` file that was formerly staging. You'll want to commit these `fly.toml` files to your repo.
 
-If you run into problems during or after deploy you can run `fly logs --path fly.production.yml` to see errors your application may be logging.
+If you run into problems during or after deploy you can run `fly logs --config fly.production.yml` to see errors your application may be logging.
 
 ### Create SSL certificate and custom domain
 
 Next, point a domain name to the new production environment via `fly certs`.
 
 ```bash
-$ fly certs add myappname.com --path fly.production.yml
+$ fly certs add myappname.com --config fly.production.yml
 ```
 
 The output of the command includes the information you need to update DNS records to point to the application on Fly.io
 
 ### Deploy application
 
-Finally run `fly deploy --path fly.production.yml` to deploy your application, then open your application in your browser to ensure that it's up and running.
+Finally run `fly deploy --config fly.production.yml` to deploy your application, then open your application in your browser to ensure that it's up and running.
 
 ## Wrap-up
 

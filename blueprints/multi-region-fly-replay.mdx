@@ -65,16 +65,17 @@ You can also set up routes in middleware if your language provides support for s
 
 When your app detects a write request, it should send a response that contains only the `fly-replay` header with the [region code](/reference/regions) of your primary region like so: `fly-replay: region=<region code or env variable>`. Fly Proxy will replay the whole request to the specified region. The code would look something like this:
 
-```yaml
+```python
 # This code should be in the handler for non-GET requests to the endpoint you 
 # want to send to the primary region for write to the primary database.
-if os.environ("PRIMARY_REGION") != os.environ("FLY_REGION"):
+if os.environ["PRIMARY_REGION"] != os.environ["FLY_REGION"]:
   # This machine is not in the primary region
-  response.headers = {"fly-replay": f"region={os.environ("PRIMARY_REGION")}"}
+  response.headers = {"fly-replay": f"region={os.environ['PRIMARY_REGION']}"}
   return response
 else:
   # This machine *is* in the primary region
   # Handle request normally, write to database.
+  pass
 ```
 
 ## Challenges and limitations

@@ -80,8 +80,8 @@ The name of the Fly App to list volumes for.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/volumes"
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" 
 ```
 
@@ -143,9 +143,9 @@ The name of the Fly App to create a volume for.
 </ParamField>
 
 ```sh title="POST/v1/apps/{app_name}/volumes"
-curl -i -X POST \\
-      -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-      "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \\
+curl -i -X POST \
+      -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+      "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \
       -d '{
       "name": "my_app_vol",
       "region": "ord",
@@ -291,8 +291,8 @@ The ID of the volume to get.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/volumes/{volume_id}"
-curl -i -X GET \\
-         -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X GET \
+         -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
          "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r" 
 ```
 
@@ -346,9 +346,9 @@ The number of days to retain snapshots. Defaults to 5 when not set. Min 1, max 6
 </ParamField>
 
 ```sh title="PUT/v1/apps/{app_name}/volumes/{volume_id}"
-curl -i -X PUT \\
-      -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-      "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r" \\
+curl -i -X PUT \
+      -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+      "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r" \
       -d '{
       "snapshot_retention": 10
     }'
@@ -396,8 +396,8 @@ The ID of the volume to permanently delete.
 </ParamField>
 
 ```sh title="DELETE/v1/apps/{app_name}/volumes/{volume_id}"
-curl -i -X DELETE \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X DELETE \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r" 
 ```
 
@@ -447,9 +447,9 @@ The size in GB to make the volume.
 </ParamField>
 
 ```sh title="PUT/v1/apps/{app_name}/volumes/{volume_id}/extend"
-curl -i -X PUT \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r/extend" \\
+curl -i -X PUT \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r/extend" \
     -d '{
     "size_gb": 10,
 }'
@@ -500,9 +500,9 @@ The ID of the volume to list snapshots for.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/volumes/{volume_id}/snapshots"
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r/snapshots" \\
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r/snapshots" \
 ```
 
 ```json title="Status: 200 OK - Example response"
@@ -583,9 +583,9 @@ The ID of the volume snapshot to use to create the new volume.
 </ParamField>
 
 ```sh title="POST/v1/apps/{app_name}/volumes"
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \\
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \
   -d '{
   "name": "my-app-vol",
   "region": "yyz",
@@ -636,8 +636,8 @@ The ID of the volume to create a snapshot of.
 </ParamField>
 
 ```sh title="POST/v1/apps/{app_name}/volumes/{volume_id}/snapshots"
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r/snapshots"
 ```
 

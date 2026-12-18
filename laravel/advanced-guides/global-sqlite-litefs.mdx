@@ -40,7 +40,7 @@ Take note of the following important steps in configuring your [Laravel Fly App]
       dir: "/var/www/html/storage/database"
 
       # Allow none-root access to the directory above--required for web access
-      allow-other:true
+      allow-other: true
 
     # Start the server, this was previously run in .fly/entrypoint.sh
     exec: "supervisord -c /etc/supervisor/supervisord.conf"
