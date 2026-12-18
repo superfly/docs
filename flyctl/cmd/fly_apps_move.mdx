@@ -10,9 +10,10 @@ one of them is required.
 Moving updates and restarts every Machine in the app, so expect downtime,
 and the app may not come back healthy if it relies on services in its
 current organization. You're asked to confirm first; pass --yes to skip
-that, and without a terminal --yes is required. If the app has a Tigris
-bucket for statics, the bucket moves with it. Check that every Machine came
-back with `fly status`.
+that, and without a terminal --yes is required. For managed Tigris statics, flyctl
+copies the files used by Machines. The original bucket stays in the source
+organization. Old and partial uploads may remain public and incur storage
+charges. Check that every Machine came back with `fly status`.
 
 ## Usage
 ```

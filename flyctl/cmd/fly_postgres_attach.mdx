@@ -11,7 +11,9 @@ consuming app unless --database-name or --database-user say otherwise. Names
 are lowercased and hyphens become underscores, including in names you pass.
 The user is a superuser unless you pass --superuser=false. The connection
 string is then set as a secret on the consuming app (DATABASE_URL unless
---variable-name says otherwise). The app isn't redeployed; run
+--variable-name says otherwise). Use uppercase letters, digits and underscores
+for the secret name so detach can find it. Only the name is printed.
+The app isn't redeployed; run
 `fly secrets deploy` or `fly deploy` to give its running Machines the
 secret.
 
@@ -33,7 +35,7 @@ fly postgres attach <POSTGRES APP> [flags]
       --database-user string   The database user to create. By default, we will use the name of the consuming app.
   -h, --help                   help for attach
       --superuser              Grants attached user superuser privileges (default true)
-      --variable-name string   The environment variable name that will be added to the consuming app.  (default "DATABASE_URL")
+      --variable-name string   Secret name on the consuming app (uppercase letters, digits and underscores) (default "DATABASE_URL")
   -y, --yes                    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options

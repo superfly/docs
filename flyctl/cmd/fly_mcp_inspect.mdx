@@ -8,10 +8,11 @@ connected to a remote MCP server through `fly mcp proxy`. The Inspector
 runs through `npx`, which needs Node.js installed.
 
 The URL and bearer token are read from an entry in an MCP client config
-file, chosen with `--server` and one client flag (such as `--claude`).
+file, chosen with `--server` and a client flag such as `--claude` or `--config`.
 Leave either out and it is picked as described in `fly mcp remove --help`.
 Flags such as `--url` and `--bearer-token` override the values in the
-entry. For a server that uses HTTP basic auth, pass `--user` and
+entry. For a server that uses HTTP basic auth, the entry supplies the
+user and password unless you override them with `--user` and
 `--password`.
 
 
@@ -26,7 +27,7 @@ fly mcp inspect [flags]
       --bearer-token string   Bearer token to authenticate with
   -b, --bind-addr string      Local address to bind to (default "127.0.0.1")
       --claude                Use the configuration for Claude client
-      --config string         Path to the MCP client configuration file
+      --config stringArray    Path to the MCP client configuration file
       --cursor                Use the configuration for Cursor client
   -h, --help                  help for inspect
       --instance string       Use fly-force-instance-id to connect to a specific instance

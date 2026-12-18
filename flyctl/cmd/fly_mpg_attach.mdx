@@ -7,7 +7,9 @@ Attach a Managed Postgres cluster to an app by setting a secret on the app
 (DATABASE_URL unless --variable-name says otherwise) that holds the
 cluster's connection string. The app and the cluster must be in the same
 organization, and the command fails if the app already has a secret with
-that name. The connection string, including the password, is printed.
+that name. The connection string, including the password, is printed
+unless you pass --hide-connection-string, which prints only the secret's
+name.
 
 With no cluster ID, you pick one from the app's organization in a
 terminal; without a terminal, the cluster ID is required. In a terminal,
@@ -28,16 +30,18 @@ fly mpg attach <CLUSTER ID> [flags]
   fly mpg attach <CLUSTER_ID> --app my-app
   fly mpg attach <CLUSTER_ID> --app my-app --database app --username reporting
   fly mpg attach <CLUSTER_ID> --app my-app --username reporting --variable-name REPORTING_DATABASE_URL
+  fly mpg attach <CLUSTER_ID> --app my-app --hide-connection-string
 ```
 ## Options
 
 ```
-  -a, --app string             Application name
-  -c, --config string          Path to application configuration file
-  -d, --database string        The database to connect to
-  -h, --help                   help for attach
-  -u, --username string        The username to connect as
-      --variable-name string   The name of the environment variable that will be added to the attached app (default "DATABASE_URL")
+  -a, --app string               Application name
+  -c, --config string            Path to application configuration file
+  -d, --database string          The database to connect to
+  -h, --help                     help for attach
+      --hide-connection-string   Print only the name of the secret, not the connection string and its password
+  -u, --username string          The username to connect as
+      --variable-name string     The name of the environment variable that will be added to the attached app (default "DATABASE_URL")
 ```
 ## Global Options
 
