@@ -90,7 +90,7 @@ flyctl auth login
 You can now create your new app in the fly-openresty directory using the fly `init` command:
 
 ```bash
-flyctl init --port 80
+fly launch --no-deploy --internal-port 80
 ```
 
 The `--port 80` says our application communicates on port 80.
@@ -231,7 +231,7 @@ Finally, you're ready to update your `default.conf` file. Open it and edit it as
 ```conf
 lua_shared_dict my_limit_req_store 100m;
 lua_package_path "/etc/nginx/conf.d/?.lua;;";
--- Ensures that the Redis connection's DNS resolves --
+# Ensures that the Redis connection's DNS resolves
 resolver 8.8.8.8;
 
 server {

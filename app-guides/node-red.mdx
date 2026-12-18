@@ -32,7 +32,7 @@ The simplest way to get up and running with Node-RED on Fly is to use the nodere
 
 <CodeGroup>
 ```bash cmd
-fly init appkata-node-red --image nodered/node-red --port 1880 --org personal
+fly launch --no-deploy --image nodered/node-red --internal-port 1880
 ```
 ```out out
 Selected App Name: appkata-node-red
@@ -182,7 +182,7 @@ And everything is exactly the same! Which isn't surprising because we haven't ch
 
 ### Adding a Password
 
-Open up the `settings.js` file and find the "Securing Node-RED" section. You'll see an example of what we need to add immediatly below that: it's an `adminAuth` object.
+Open up the `settings.js` file and find the "Security" section. You'll see an example of what we need to add immediatly below that: it's an `adminAuth` object.
 
 Add to the file a section that should look like this:
 

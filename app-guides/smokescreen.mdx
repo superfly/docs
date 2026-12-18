@@ -14,7 +14,7 @@ Managing your outgoing web connections from Fly with Smokescreen
 
 ## Rationale
 
-This example runs [Stripe's Smokescreen proxy](https://github.com/stripe/smokescreen) on Fly, with appropriate modifications to add basic password control.
+This example runs [Stripe's Smokescreen proxy](https://github.com/stripe/smokescreen) on Fly, using the [fly-apps/smokescreen](https://github.com/fly-apps/smokescreen) repository, with appropriate modifications to add basic password control.
 
 It is always worthwhile to control the outgoing traffic from your other applications. If your apps call other systems with user-entered URLs, say for triggering webhooks or reading responses from an API, then there is a possibility that that feature could be abused. A bad actor could enter URLs designed to access resources inside your application's private network, giving it the names of known machines or well-known private IP addresses. Depending on how your app responds may give that bad actor a clue on how your application works and from that, possibly stage an attack.
 
@@ -29,7 +29,8 @@ One thing with Smokescreen is that there is no binary executable distributed for
 The quickest way to initialize the app is to import the `fly.source.toml` file supplied:
 
 ```
-fly init smokescreen-example --import fly.source.toml
+cp fly.source.toml fly.toml
+fly launch --no-deploy --copy-config --name smokescreen-example
 ```
 
 Replace `smokescreen-example` with your preferred app name (`yourappname`) or omit it to have Fly generate a name for you. You may be prompted for which organization you want the app to run in. Ensure that it is running in the same organization as the apps you wish to manage their external calls.

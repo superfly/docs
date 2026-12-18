@@ -36,6 +36,7 @@ RUN mkdir /etc/mosquitto
 ADD mosquitto.conf /etc/mosquitto
 ADD passwd /etc/mosquitto
 ADD certs /etc/mosquitto/certs
+RUN chown -R mosquitto:mosquitto /etc/mosquitto && chmod 0700 /etc/mosquitto/passwd
 
 CMD ["/usr/sbin/mosquitto", "-c", "/etc/mosquitto/mosquitto.conf"]
 ```
@@ -46,7 +47,7 @@ Now we need to create a slot for the application on Fly. Run
 
 <CodeGroup>
 ```bash cmd
-fly init appkata-mqtt --dockerfile --port 1883 --org personal
+fly launch --no-deploy --name appkata-mqtt --internal-port 1883 --org personal
 ```
 ```out out
 
@@ -75,6 +76,7 @@ All that's missing now are all those files. Let's go fill in the gaps.
 This file sets up the server:
 
 ```
+listener 1883
 persistence true
 persistence_file mosquitto.db
 persistence_location /mosquitto/data/
@@ -98,16 +100,17 @@ Then we are on to password configuration: we require them and the password file 
 Let's create that password file. This is simply a matter of coming up with a username and password and then running
 
 ```bash
-mosquitto_passwd -c ./passwd username
+docker run --rm eclipse-mosquitto:openssl sh -c 'mosquitto_passwd -c -b /tmp/p username PASSWORD >/dev/null; cat /tmp/p' > passwd
 ```
 
-It'll prompt you for a password (twice) and generate out password file. If you want more users and passwords, check out the mosquitto_passwd docs where it covers batch modes and converting plaintext passwords into hashed passwords. Now we have that in place, that just leaves the certificates.
+This generates the password file with the same Mosquitto version the image uses, so the hash format matches. If you want more users and passwords, check out the mosquitto_passwd docs where it covers batch modes and converting plaintext passwords into hashed passwords. Now we have that in place, that just leaves the certificates.
 
 ## Certificates
 
 This is where we use `mkcert`. In one command, we'll ask it to generate 
 
 ```bash
+mkdir certs
 mkcert -key-file certs/mqtt-server.key -cert-file certs/mqtt-server.crt appkata-mqtt.fly.dev
 ```
 

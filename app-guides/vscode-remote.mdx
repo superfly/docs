@@ -178,7 +178,8 @@ To create the app, the script writes out a file called `import.toml`. It's a tem
 Then it runs:
 
 ```
-fly init $appname --import import.toml --org $orgname --overwrite
+cp import.toml fly.toml
+fly launch --no-deploy --copy-config --name $appname --org $orgname --no-github-workflow -y
 ```
 
 This creates an app with the user's requested app name and organization and then imports the `import.toml` file to configure it. It places the app in the user's `personal` organization. Finally, an `--overwrite` flag means this command will overwrite existing `fly.toml` files without querying the user.
@@ -220,10 +221,10 @@ Once run, the command will build, using the Dockerfile and build-args, an image 
 The only thing left is the tell the user how to connect and what address to use.  
 
 ```
-echo "To use in VS Code, tell the remote-ssh package to connect to $(whoami)@$(fly info --host):10022"
+echo "To use in VS Code, tell the remote-ssh package to connect to $(whoami)@$appname.fly.dev:10022"
 ```
 
-The `fly info --host` is an easy way to get the host name of your deployment for connection strings.
+The host name of your deployment is `$appname.fly.dev`.
 
 ## Discuss
 

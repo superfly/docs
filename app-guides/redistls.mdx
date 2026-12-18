@@ -45,7 +45,7 @@ dir /data/
 
 # appendonly settings
 appendonly yes
-auto-aof-rewritepercentage 100
+auto-aof-rewrite-percentage 100
 auto-aof-rewrite-min-size 64mb
 ```
 
@@ -68,11 +68,11 @@ With these two files in place we're ready to put Redis onto Fly.
 
 ## Configuring
 
-First, we need a configuration file - and a slot on Fly - for our new application. We'll use the `fly init` command. The parameter is the app name we want - names have to be unique so choose a new unique one or omit the name in the command line and let Fly choose a name for you.
+First, we need a configuration file - and a slot on Fly - for our new application. We'll use the `fly launch` command. The parameter is the app name we want - names have to be unique so choose a new unique one or omit the name in the command line and let Fly choose a name for you.
 
 <CodeGroup>
 ```bash cmd
-fly init redis-example
+fly launch --no-deploy --name redis-example --internal-port 6379
 ```
 ```out out
 Selected App Name: redis-example
@@ -190,7 +190,7 @@ When you're done you should see a directory layout like this:
 ├── certs
 │   ├── redis-server.crt
 │   ├── redis-server.key
-│   └── rootCA.crt
+│   └── rootCA.pem
 ├── redis-client.crt
 └── redis-client.key
 ```
@@ -200,7 +200,7 @@ Then, we can pop into our `redis.conf` to configure TLS by adding:
 ```conf
 tls-port 7379
 tls-cert-file /etc/certs/redis-server.crt
-tls-key-file /etc/certs/seredis-server.key
+tls-key-file /etc/certs/redis-server.key
 tls-ca-cert-file /etc/certs/rootCA.pem
 ```
 

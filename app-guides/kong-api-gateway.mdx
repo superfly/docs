@@ -43,7 +43,7 @@ Create a new directory called `fly-kong` and create your new app inside of it:
 
 ```bash
 mkdir fly-kong && cd fly-kong
-flyctl apps create
+fly launch --no-deploy
 ```
 
 Use the auto-generated app name, select your organization, and select `Dockerfile` as your builder. You should see output similar to this in your console:
@@ -235,7 +235,7 @@ If your API is only going to be used by trusted consumers, you should limit acce
 ```bash
 curl -i -X POST \
    --url https://<your-app-name>.fly.dev:10001/services/posts/plugins/ \
-   --data 'name=key-auth'
+   --data 'name=key-auth' \
    --data 'config.hide_credentials=true'
 ```
 

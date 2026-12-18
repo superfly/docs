@@ -32,7 +32,7 @@ Gogs runs a web service on port 3000 and an SSH service on port 22. We'll get Fl
 
 <CodeGroup>
 ```bash cmd
-> fly init appkata-gogs --image gogs/gogs --org personal --port 3000
+> fly launch --no-deploy --image gogs/gogs --internal-port 3000
 ```
 ```out out
 
@@ -100,7 +100,7 @@ This passes traffic on 10022 through to Gogs on port 22. There's no handler need
 
 ## Persistent Disks
 
-With the other port set up, we then move to the persistent data storage. Make a Fly volume in the region where the app will be running. When we "inited" the app, it told us it would initially be deployed to London, LHR region. Let's create a default (10GB) sized volume called `data` there:
+With the other port set up, we then move to the persistent data storage. Make a Fly volume in the region where the app will be running. When we "inited" the app, it told us it would initially be deployed to London, LHR region. Let's create a default (1GB) sized volume called `data` there:
 
 <CodeGroup>
 ```bash cmd

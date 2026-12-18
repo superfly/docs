@@ -189,7 +189,7 @@ RUN apt-get update && \
         curl
 # ...
 
-RUN GO111MODULE=on go get -u github.com/DarthSim/overmind/v2
+RUN go install github.com/DarthSim/overmind/v2@latest
 ADD Procfile /app/
 CMD ["overmind", "start"]
 ```

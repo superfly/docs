@@ -74,10 +74,10 @@ To test our local image, let's process a file. In this case, we're going to crop
 In another terminal session, run:
 
 ```bash
-curl -O "http://localhost:8080/crop?width=500&height=400&url=https://raw.githubusercontent.com/h2non/imaginary/master/testdata/large.webp"
+curl -o cropped.jpg "http://localhost:8080/crop?width=500&height=400&url=https://raw.githubusercontent.com/h2non/imaginary/master/testdata/large.jpg"
 ```
 
-This will ask Imaginary to crop, to 100x100, an image stored in the Imaginary GitHub repository. This should result in a file, `large.webp` being written to disc which you can display using your preferred image viewer. MacOS users can simply `open large.webp` at the command line.
+This will ask Imaginary to crop, to 500x400, an image stored in the Imaginary GitHub repository. This should result in a file, `cropped.jpg` being written to disc which you can display using your preferred image viewer. MacOS users can simply `open cropped.jpg` at the command line.
 
 Open the cropped image. Take a moment to play with the width and height values in the URL we're querying and you will get different sized cropped images. Once you are happy the local build is working, you can return to the session where you started the docker image and ctrl-C to stop it.
 
@@ -128,7 +128,7 @@ Whichever route you take you will be signed-up, signed-in and returned to your c
 The flyctl app helps you handle the entire lifecycle of your Fly Global application. That all starts with creating the `fly.toml` file which will control how your application is configured when deployed. To do so, run:
 
 ```bash
-flyctl apps create
+fly launch --no-deploy --internal-port 8080
 ```
 
 This will kick off a short dialogue with you about your new application. First up, it'll ask for an application name:
@@ -250,13 +250,13 @@ IP Addresses
 This tells you all you need to know about your currently deployed application. If you take the `Hostname` you can use that in a URL request to the Fly deployment:
 
 ```bash
-curl -O "http://flyimaginary.fly.dev/crop?width=500&height=400&url=https://raw.githubusercontent.com/h2non/imaginary/master/testdata/large.webp"
+curl -o cropped.jpg "http://flyimaginary.fly.dev/crop?width=500&height=400&url=https://raw.githubusercontent.com/h2non/imaginary/master/testdata/large.jpg"
 ```
 
 Notice that we didn't need to specify port 8080 as we did with the local docker build. That's because port 80 on the host routes to port 8080. As an added bonus, we also got HTTPS support as port 443 also routes to port 8080, with Fly managing the TLS termination and the Let's Encrypt certificates. We can do the same query, over a secured connection, with:
 
 ```bash
-curl -O "https://flyimaginary.fly.dev/crop?width=500&height=400&url=https://raw.githubusercontent.com/h2non/imaginary/master/testdata/large.webp"
+curl -o cropped.jpg "https://flyimaginary.fly.dev/crop?width=500&height=400&url=https://raw.githubusercontent.com/h2non/imaginary/master/testdata/large.jpg"
 ```
 
 ## _Summary_

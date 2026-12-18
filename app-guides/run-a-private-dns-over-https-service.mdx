@@ -70,7 +70,7 @@ Pick a name for your new DNS over HTTPS service. Then create a Fly app:
 
 <CodeGroup>
 ```bash cmd
-flyctl apps create
+fly launch --no-deploy --image flyio/doh-proxy:0.1.19 --internal-port 8080
 ```
 ```output output
 ? App Name (leave blank to use an auto-generated name)
@@ -94,7 +94,7 @@ We've published a [Docker image](https://hub.docker.com/r/flyio/doh-proxy) you c
 
 <CodeGroup>
 ```bash cmd
-flyctl deploy -i flyio/doh-proxy:0.1.19
+fly deploy
 ```
 ```output output
 ==> Validating app configuration
@@ -172,7 +172,7 @@ We use Docker to build and package applications. For custom builds, you'll need 
 
 FROM rust:latest as cargo-build
 
-ARG VERSION=0.1.19
+ARG VERSION=0.11.1
 
 RUN apt-get update
 
@@ -186,7 +186,7 @@ RUN RUSTFLAGS=-Clinker=musl-gcc cargo install doh-proxy --version $VERSION --roo
 # Final Stage
 # ------------------------------------------------------------------------------
 
-FROM alpine:3.10
+FROM alpine:3.21
 
 RUN apk add --no-cache libgcc runit shadow curl
 
