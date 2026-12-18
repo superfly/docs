@@ -79,7 +79,7 @@ That’s expected. Fly.io Machines reset their root filesystem each time they st
 - **Why is my deploy slow?**<br/>
 Split build and deploy steps: run `fly deploy --build-only --push`, then `fly deploy --image` to skip rebuilding every time.
 - **I’m getting weird build errors.**<br/>
-Use `fly deploy --build-local` to build with your local Docker daemon. It's often easier to debug than remote builds. Or just use plain old Docker: `docker build -t myapp .` to build locally and `docker run` to test the image before deploying.
+Use `fly deploy --local-only` to build with your local Docker daemon. It's often easier to debug than remote builds. Or just use plain old Docker: `docker build -t myapp .` to build locally and `docker run` to test the image before deploying.
 - **My image builds fine but fails at runtime.**<br/>
 Check your `ENTRYPOINT` and `CMD`. Your app runs as PID 1 in a VM, not in a Docker container. Use `fly logs` to investigate. You can also `docker run` the image locally to spot runtime issues before deploying.
 - **My image isn’t deploying correctly to another app.**<br/>
