@@ -4469,6 +4469,26 @@
     {
       "source": "/about/free-trial",
       "destination": "/about/free-plan"
+    },
+    {
+      "source": "/about/sprites",
+      "destination": "/sprites"
+    },
+    {
+      "source": "/flyctl/extensions-tigris-list",
+      "destination": "/flyctl/cmd/fly_storage_list"
+    },
+    {
+      "source": "/upstash/kafka",
+      "destination": "/upstash/redis"
+    },
+    {
+      "source": "/app-guides/speed-up-a-heroku-app",
+      "destination": "/getting-started/migrate-from-heroku"
+    },
+    {
+      "source": "/getting-started/login-to-fly",
+      "destination": "/getting-started/sign-up-sign-in"
     }
   ]
 }
