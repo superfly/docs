@@ -140,6 +140,7 @@ RUN bin/rails db:prepare
 EXPOSE 3000
 ENV RAILS_LOG_TO_STDOUT=true
 ENV RAILS_SERVE_STATIC_FILES=true
+ENV SOLID_QUEUE_IN_PUMA=true
 CMD bin/rails server
 ```
 

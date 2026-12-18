@@ -8,6 +8,8 @@ Deploying Turbo Streams or Action Cable with a Rails app involves provisioning a
 
 ## Provisioning Redis
 
+On Rails 8, Action Cable uses Solid Cable and Redis is optional. Add `SOLID_QUEUE_IN_PUMA = "true"` under `[env]` in `fly.toml` so broadcast jobs run.
+
 Before proceeding, verify that your application is already set up to use Redis. Examine your `Gemfile` and look for the following lines:
 
 ``` ruby

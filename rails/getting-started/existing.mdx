@@ -204,7 +204,7 @@ $ bin/rails generate dockerfile --postgresql
 
 Finally, find the cluster ID with `fly mpg list` and attach the database to
 your application with `fly mpg attach <CLUSTER_ID>`. This sets the
-`DATABASE_URL` secret on your app.
+`DATABASE_URL` secret on your app. Rails 8 apps also need the `_cache`, `_queue` and `_cable` databases, for example `fly mpg databases create <CLUSTER_ID> --name fly-db_cache`.
 
 Multiple Rails applications can use the same PostgresQL server.  Just take
 care to make sure that each Rails application uses a different database name.
