@@ -46,6 +46,8 @@ Before we deploy, let's make a one-line change to our `fly.toml` to keep our mac
   auto_stop_machines = false
 ```
 
+Also remove the `[processes]` section and the `DATABASE_URL` line under `[env]` that `fly launch` added.
+
 Now we can deploy normally:
 
 ```

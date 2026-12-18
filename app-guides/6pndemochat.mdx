@@ -20,7 +20,7 @@ Instead of immediately broadcasting the message to all users, the server sends t
 
 ## Preparation
 
-As this example relies on a NATS server (or cluster) to be available, it should be deployed alongside the [`nats-cluster`](https://github.com/fly-examples/nats-cluster) example, within the same Fly organization.
+As this example relies on a NATS server (or cluster) to be available, it should be deployed alongside the [`nats-cluster`](https://github.com/fly-apps/nats-cluster) example, within the same Fly organization.
 
 Make a note of the app-name used to deploy the NATS cluster.
 
@@ -28,10 +28,11 @@ Select a name for your chat app.
 
 ## Initializing
 
-Create an app on Fly with your chosen chat app name, using `fly init`:
+Create an app on Fly with your chosen chat app name, using `fly launch`:
 
 ```bash
-fly init YOURAPPNAME --import example-fly.toml
+cp example-fly.toml fly.toml
+fly launch --no-deploy --copy-config --name YOURAPPNAME
 ```
 
 ## Deploying

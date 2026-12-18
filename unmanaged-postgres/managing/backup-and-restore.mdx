@@ -124,7 +124,7 @@ fly postgres detach my-app-db
 Then attach it to the new cluster:
 
 ```bash
-fly postgres attach my-app-db-restored
+fly postgres attach my-app-db-restored --database-user <new-user-name>
 ```
 
 Now your application is pointing at the restored database.

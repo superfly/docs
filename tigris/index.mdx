@@ -159,12 +159,12 @@ tigris login
 
 When prompted, choose **As a user (OAuth2 flow)**, then select **Fly.io** on the login page that opens in your browser. The CLI then manages every Tigris bucket on your Fly account — `tigris buckets list` should show the same buckets as `flyctl storage list`.
 
-Snapshots can't be enabled on existing buckets, so create a new bucket with the `--enable-snapshots` flag, then migrate or write data into it:
+Enable snapshots on an existing bucket with `tigris buckets enable-snapshots <bucket>`, or create a new bucket with the `--enable-snapshots` flag, then migrate or write data into it:
 
 ```bash
 tigris buckets create my-bucket --enable-snapshots
 tigris snapshots take my-bucket
-tigris forks create my-bucket my-fork
+tigris buckets create my-fork --fork-of my-bucket
 ```
 
 You can also create snapshot-enabled buckets from a [Tigris SDK](https://www.tigrisdata.com/docs/sdks/s3/) or the [Tigris web console](https://console.storage.dev).

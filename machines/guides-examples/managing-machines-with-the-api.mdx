@@ -47,7 +47,7 @@ The workflow:
     fly machine status MACHINE_ID --display-config
     ```
 
-1. **Modify the JSON** for your needs — change the region, adjust resources, update environment variables.
+1. **Modify the JSON** for your needs — change the region, adjust resources, update environment variables. Remove the `id` and `name` fields, or POSTing the response as-is fails with a "unique machine name violation" error. For example, `jq '{config: .config, region: "<region>"}' machine.json > config.json` keeps only the config and region.
 1. **Create the new Machine** by POSTing the modified config:
 
     ```bash

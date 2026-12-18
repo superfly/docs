@@ -34,10 +34,10 @@ Create a custom 6PN with the Machines API when you create an app with a `POST /v
 
 For example:
 
-```json
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps" \\
+```sh
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps" \
   -d '{
       "name": "my-app-name",
       "org_slug": "personal",

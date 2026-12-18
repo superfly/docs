@@ -67,11 +67,31 @@ pip install "celery[redis]" django-celery-results
 Create a `celery.py`:
 
 ```python
+import os
+
 from celery import Celery
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "my_app.settings")
 
 app = Celery("my_app")
 app.config_from_object("django.conf:settings", namespace="CELERY")
 app.autodiscover_tasks()
+```
+
+Load the Celery app when Django starts, so `.delay()` calls from your web process can enqueue tasks. In `my_app/__init__.py`:
+
+```python
+from .celery import app as celery_app
+
+__all__ = ("celery_app",)
+```
+
+Upstash sets `REDIS_URL`, but Celery reads `CELERY_BROKER_URL`. In `settings.py`:
+
+```python
+import os
+
+CELERY_BROKER_URL = os.environ.get("REDIS_URL")
 ```
 
 Use `@shared_task` for defining tasks:

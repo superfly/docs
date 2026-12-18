@@ -119,7 +119,12 @@ Deployment wipes out all log files! In order to persist your Laravel log files, 
       destination="/var/www/html/storage/logs"
     ```
 
-3. Finally, deploy the changes!
+3. Make the mounted folder writable by the web server, using a [startup script](/laravel/the-basics/customizing-deployments):
+    ```bash
+    echo 'chown -R www-data:www-data /var/www/html/storage/logs' > .fly/scripts/0_log_permissions.sh
+    ```
+
+4. Finally, deploy the changes!
     ```bash
     fly deploy
     ```

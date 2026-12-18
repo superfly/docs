@@ -57,7 +57,7 @@ If the app name doesn't belong to an existing app in one of your orgs, flyctl as
 # a fly.toml just to provide an app name to commands
 # run from the same directory
 
-app = my-app-name
+app = "my-app-name"
 ```
 
 Use `--org <org-name>` to specify which organization a newly created app should belong to. The `--org` flag is ignored when creating the new Machine in an existing app.
@@ -293,14 +293,14 @@ You can see the [metadata in the Machine config](/machines/api/machines-resource
 
 <CodeGroup>
 ```bash cmd
-fly machine status -d -a my-app-name
+fly machine status <machine-id> -d -a my-app-name
 ```
 ```out out
 ...
   "metadata": {
     "fly_platform_version": "v2",
     "fly_process_group": "app",
-    "mymeta": "mineallmine"
+    "my_metadata": "mineallmine"
   },
 ...
 ```

@@ -35,7 +35,9 @@ From inside the `fly/applications/redis` folder, run:
 fly launch --image flyio/redis:6.2.6 --no-deploy --name my-project-name-redis
 ```
 
-This command will create a `Dockerfile` and `fly.toml` file that can be further configured for your application's needs.
+This command will create a `fly.toml` file that can be further configured for your application's needs.
+
+Delete the `[http_service]` section from `fly.toml`. Redis isn't an HTTP service, and the proxy would otherwise stop the Machine.
 
 Next, we can do some light configuration and then deploy the application:
 
@@ -60,14 +62,14 @@ fly deploy
 
 ## Accessing from the root application
 
-Fly creates DNS hosts for each of your applications based on the application name. For this example, we can reach the Redis instance via hostname `my-project-name.internal`.
+Fly creates DNS hosts for each of your applications based on the application name. For this example, we can reach the Redis instance via hostname `my-project-name-redis.internal`.
 
 ## Deploying updates
 
 In the future, when it's time to deploy updates to your Fly application within a Fly application, run:
 
 ```bash
-cd fly/application/redis
+cd fly/applications/redis
 fly deploy
 ```
 

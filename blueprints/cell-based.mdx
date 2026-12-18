@@ -180,7 +180,7 @@ export default class extends Controller {
 Finally, modify the `<body>` line in `app/views/layouts/application.html.erb`:
 
 ```erb
-  <body<% if ENV['FLY_MACHINE_ID'] %> data-instance="<%= ENV['FLY_MACHINE_ID'] %>" data-controller="fly-router"<% end %>>>
+  <body<% if ENV['FLY_MACHINE_ID'] %> data-instance="<%= ENV['FLY_MACHINE_ID'] %>" data-controller="fly-router"<% end %>>
 ```
 
 Deploy this change using `fly deploy`.

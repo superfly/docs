@@ -31,7 +31,7 @@ heroku config -s -a YOUR_HEROKU_APP | grep -v '^DATABASE_URL\|^REDIS_URL\|^HEROK
 
 # 2. Create Fly app (generates Dockerfile automatically)
 cd your-app-directory
-fly launch --no-deploy
+fly launch --no-deploy --no-db
 
 # 3. Create Managed Postgres and import data
 fly mpg create --name your-db --region iad
@@ -132,7 +132,7 @@ This will:
 **When prompted:**
 - Choose a name for your app (or accept the generated one)
 - Select your preferred region
-- Say **Yes** to Postgres if you need a database (choose "Managed Postgres" for the fully-managed option)
+- Say **No** to Postgres here (or pass `--no-db`); you'll create Managed Postgres in Step 4
 - Say **No** to deploy now - we'll do that after setting up secrets
 
 ## Step 4: Set Up Your Database

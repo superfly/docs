@@ -58,7 +58,17 @@ You can deploy images from the Fly.io registry or public registries, depending o
 
 ### To deploy a private image pushed to Fly.io's registry: {#to-deploy-a-private-image-pushed-to-fly-ios-registry}
 
-Use the `--image` option with the `fly deploy` command:
+A new app created with `fly apps create` has no Machines yet, so `fly deploy` needs a minimal `fly.toml`:
+
+```toml
+app = '<your-app-name>'
+primary_region = '<region>'
+
+[http_service]
+  internal_port = 8080
+```
+
+Then use the `--image` option with the `fly deploy` command:
 
 ```sh
 fly deploy --app <your-app-name> --image registry.fly.io/<your-app-name>:<your-tag>

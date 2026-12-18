@@ -32,7 +32,7 @@ Gogs runs a web service on port 3000 and an SSH service on port 22. We'll get Fl
 
 <CodeGroup>
 ```bash cmd
-> fly init appkata-gogs --image gogs/gogs --org personal --port 3000
+> fly launch --no-deploy --image gogs/gogs --internal-port 3000
 ```
 ```out out
 
@@ -100,7 +100,7 @@ This passes traffic on 10022 through to Gogs on port 22. There's no handler need
 
 ## Persistent Disks
 
-With the other port set up, we then move to the persistent data storage. Make a Fly volume in the region where the app will be running. When we "inited" the app, it told us it would initially be deployed to London, LHR region. Let's create a default (10GB) sized volume called `data` there:
+With the other port set up, we then move to the persistent data storage. Make a Fly volume in the region where the app will be running. When we "inited" the app, it told us it would initially be deployed to London, LHR region. Let's create a default (1GB) sized volume called `data` there:
 
 <CodeGroup>
 ```bash cmd
@@ -168,15 +168,15 @@ If you have a custom domain you want to use for your Gogs server, now is the tim
 
 The first stop on the install screen for Gogs is the database settings. As mentioned at the start, we want to set this to SQLlite3, which is nicely self-contained. We'll also want to make sure that the path is `/data/gogs.db` (an absolute path, not a relative one).
 
-![Database Settings](https://raw.githubusercontent.com/fly-examples/appkata-gogs/main/images//dbsettings.png)
+![Database Settings](https://raw.githubusercontent.com/fly-apps/appkata-gogs/main/images//dbsettings.png)
 
 Scroll down and you'll come the application settings. We'll want to change the domain to the Fly domain (or your custom domain name). You'll also want to change the ssh port to the one we set in the fly.toml services (10022). The HTTP port doesn't need to change but the application URL should change to the same domain as the application URL and there's no need to set a port in the URL.
 
-![App Settings](https://raw.githubusercontent.com/fly-examples/appkata-gogs/main/images/appsettings.png)
+![App Settings](https://raw.githubusercontent.com/fly-apps/appkata-gogs/main/images/appsettings.png)
 
 Finally, make sure to create your admin account otherwise anyone logging in first to the server will get access and thats not good.
 
-![Admin Settings](https://raw.githubusercontent.com/fly-examples/appkata-gogs/main/images/adminsettings.png)
+![Admin Settings](https://raw.githubusercontent.com/fly-apps/appkata-gogs/main/images/adminsettings.png)
 
 Click to install Gogs and it'll be set up with this configuration. You can now go back to the front page - run `fly open` if you can't remember the URL - and log in. You now have your own Git repository, issues tracker and more. 
 

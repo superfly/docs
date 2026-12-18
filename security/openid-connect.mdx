@@ -71,7 +71,7 @@ You can leverage the trust policy of an IAM role to restrict which Machines in y
             "Action": "sts:AssumeRoleWithWebIdentity",
             "Condition": {
               "StringEquals": {
-                "oidc.fly.io/<org-name>:aud": "sts.amazonaws.com",
+                "oidc.fly.io/<org-name>:aud": "sts.amazonaws.com"
               },
                 "StringLike": {
                 "oidc.fly.io/<org-name>:sub": "org-name:foo-bar:*"

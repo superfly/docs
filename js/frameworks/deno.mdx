@@ -8,40 +8,19 @@ In this guide we’ll learn how to deploy a [Deno](https://deno.land/) applicati
 
 ## _The Hellodeno Application_
 
-Our example will be a basic "hello world" example using Deno and [Dinatra](https://github.com/syumai/dinatra).
-
-You can get the code for the example from [the hellodeno GitHub repository](https://github.com/fly-apps/hellodeno). Just `git clone https://github.com/fly-apps/hellodeno` to get a local copy. Here's all the code:
+Our example is a basic "hello world" server that uses Deno's built-in `Deno.serve`. Here's all the code:
 
 ```typescript
-import {
-  app,
-  get,
-  post,
-  redirect,
-  contentType,
-} from "https://denopkg.com/syumai/dinatra/mod.ts";
-
 const greeting = "<h1>Hello From Deno on Fly!</h1>";
 
-app(
-  get("/", () => greeting),
-  get("/:id", ({ params }) => greeting + `</br>and hello to ${params.id}`),
-);
+Deno.serve({ hostname: "0.0.0.0", port: 8080 }, (req) => {
+  const name = new URL(req.url).pathname.slice(1);
+  const body = name ? greeting + `</br>and hello to ${name}` : greeting;
+  return new Response(body, { headers: { "content-type": "text/html" } });
+});
 ```
 
-We'll call this file `main.ts`. We also want a `deps.ts` file for dependencies, here it is:
-
-```typescript
-export {
-    app,
-    get,
-    post,
-    redirect,
-    contentType,
-  } from "https://denopkg.com/syumai/dinatra/mod.ts";
-```
-
-There's nothing else to run. Deno will manage getting packages for itself.
+We'll call this file `main.ts`. It has no dependencies.
 
 ## Running The Application
 
@@ -95,11 +74,11 @@ The `fly.toml` file now contains a default configuration for deploying your app.
 app = "empty-sea-2541"
 
 [processes]
-  app = "run --allow-net ./example.ts"
+  app = "run -A ./main.ts"
 ...
 ```
 
-We can also see a default `run` command for the main web process. We can change that to refer to `./main.ts`.
+We can also see the `run` command for the main web process, which points at `./main.ts`.
 
 The `flyctl` command will always refer to this file in the current directory if it exists, specifically for the `app` name/value at the start. That name will be used to identify the application to the Fly.io platform.
 

@@ -119,21 +119,15 @@ Note that the preceding example specifies:
 
 ## Scale an app's regions {#scale-an-apps-regions}
 
-The `--region` option takes one or more [region codes](/reference/regions). `fly scale count` creates and/or destroys Machines to reach the specified target count across the regions you list in this option, and tries to balance its changes across these regions.
+The `--region` option takes one or more [region codes](/reference/regions). `fly scale count` creates and/or destroys Machines to reach the target count in each region you list in this option.
 
-For example, to end up with a total of three Machines between the yyz (Toronto) and ewr (Secaucus) regions on an app:
+For example, to end up with three Machines in each of the yyz (Toronto) and ewr (Secaucus) regions on an app:
 
 ```bash
 fly scale count 3 --region yyz,ewr
 ```
 
-In the above example, the resulting total Machine count seen with `fly scale show` will be more than 3 if the app has existing Machines in regions other than yyz and ewr:
-
-```
-Groups
-NAME    COUNT   KIND    CPUS    MEMORY  REGIONS        
-web     4       shared  1       256 MB  ewr,mia,yyz(2)
-```
+Machines the app already has in other regions are left as they are, so `fly scale show` will report a higher total.
 
 You can also set the scale explicitly per region by specifying a single region per `fly scale` command. For example:
 
@@ -141,7 +135,7 @@ You can also set the scale explicitly per region by specifying a single region p
 fly scale count 4 --region ewr
 ```
 
-If `--region` is not used, then the target count is distributed across all the regions in which the app already has Machines that belong to any process group.
+If `--region` is not used, then the target count applies to each region where the group already has Machines.
 
 ## Scale by process group
 
@@ -163,11 +157,11 @@ worker  4       shared  1       256 MB  nrt(2),yyz(2)
 ```
 </CodeGroup>
 
-Scale it out to 10 `web` Machines and 6 `worker` Machines, without constraining the change by region:
+Scale it out to 5 `web` Machines and 3 `worker` Machines in each of its regions:
 
 <CodeGroup>
 ```bash cmd
-fly scale count web=10 worker=6
+fly scale count web=5 worker=3
 ```
 ```out out
 App 'my-app-name' is going to be scaled according to this plan:
@@ -248,25 +242,7 @@ Alternatively, you can [clone](#scale-up-with-fly-machine-clone) specific Machin
 
 ## Balance Machines between regions with `--max-per-region`
 
-Use `--max-per-region` for added control over Machine placement by region if the changes proposed by `fly scale count` look unbalanced. This option caps the resulting count of Machines in any one region to the number you provide.
-
-You can also use `--max-per-region` to redistribute the Machine count more evenly among regions.
-
-For example, on an app with 8 machines in yyz (Toronto), 2 in yul (Montreal) and only 1 in ewr (Secaucus):
-
-```
-NAME    COUNT   KIND    CPUS    MEMORY  REGIONS           
-app     11      shared  1       256 MB  ewr,yul(2),yyz(8)
-```
-
-```bash
-fly scale count 11 --max-per-region 5
-```
-
-```
-NAME    COUNT   KIND    CPUS    MEMORY  REGIONS              
-app     11      shared  1       256 MB  ewr(3),yul(3),yyz(5)
-```
+Use `--max-per-region` for added control over Machine placement by region if the changes proposed by `fly scale count` look unbalanced. This option caps the count of Machines in any one region. Targets above `--max-per-region` are rejected, and `fly scale count` doesn't redistribute Machines to fit.
 
 You can combine `--max-per-region` with process groups and `--region` in a single `fly scale count` command.
 
@@ -312,7 +288,7 @@ worker  2       shared  1       256 MB  yyz(2)
 ```
 </CodeGroup>
 
-`fly deploy` creates two Machines per process, for resilience purposes. 
+`fly deploy` creates two Machines for each process group with services, and one for groups without services, for resilience purposes. 
 
 We're back in business and can scale as desired!
 

@@ -30,7 +30,7 @@ fly volumes create name
 Replace `name` with your desired volume name.  Only alphanumeric characters and underscores are allowed in names.
 
 Optionally, you may specify the size of the volume, in gigabytes, by adding a `--size int` argument.
-The default volume size is 3 gigabytes.
+The default volume size is 1 gigabyte.
 
 Fly.io takes a snapshot of every volume daily and keeps each one for 5 days by default. See [Volume snapshots](/volumes/snapshots) to change the retention or restore one.
 
@@ -132,6 +132,7 @@ if config_env() == :prod do
   config :name, Name.Repo,
     database: database_path,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "5")
+end
 ```
 
 Finally, update your Repo to use the SQLite adapter in `lib/name/repo.ex`:
@@ -250,8 +251,8 @@ Finally, update your env in `fly.toml`:
 
 ```diff
 [env]
-- DATABASE_PATH = "/mnt/name.db"
-+ DATABASE_PATH = "/mnt/name-prod.db"
+- DATABASE_PATH = "/mnt/name/name.db"
++ DATABASE_PATH = "/mnt/name/name-prod.db"
 ```
 
 And to persist that change:

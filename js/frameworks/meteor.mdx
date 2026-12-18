@@ -33,7 +33,7 @@ Let's create the new project by running `meteor create`. We'll choose a "minimal
 
 <CodeGroup>
 ```bash cmd
-meteor create hello-meteor --minimal --release 3.0.0
+meteor create hello-meteor --minimal --release 3.0
 ```
 ```output output
 Created a new Meteor app in 'hello-meteor'.
@@ -290,13 +290,13 @@ primary_region = "jnb"
 Now, set the default username and password for the database:
 
 ```bash
-fly secrets set MONGODB_INITDB_ROOT_USERNAME=admin MONGODB_INITDB_ROOT_PASSWORD=password
+fly secrets set -c mongo.fly.toml MONGODB_INITDB_ROOT_USERNAME=admin MONGODB_INITDB_ROOT_PASSWORD=password
 ```
 
 And finally, deploy it:
 
 ```bash
-fly deploy --no-public-ips
+fly deploy -c mongo.fly.toml --no-public-ips
 ```
 
 Ok, now we can deploy our Meteor app. We'll use the Simple Tasks example app:

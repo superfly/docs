@@ -117,7 +117,7 @@ fly apps open
 
 ### Important IPv6 settings
 
-The `flyctl` command attempts to modify your project's Dockerfile and append the following lines:
+The `fly launch` command sets these values in your project's `rel/env.sh.eex`. Older versions of `flyctl` appended the following lines to your Dockerfile instead:
 
 ```Dockerfile
 # Appended by flyctl

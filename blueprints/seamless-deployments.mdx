@@ -28,8 +28,8 @@ The most common health check failure modes are easy to trip over:
 
 A typical HTTP health check might look like this:
 
-```
-[http_service.checks]
+```toml
+[[http_service.checks]]
   interval = "15s"
   timeout = "2s"
   grace_period = "10s"
@@ -46,11 +46,9 @@ Deployments get another layer: `machine_checks`. These aren't about routing traf
 
 **Example:**
 
-```
-[services.machine_checks]
+```toml
+[[http_service.machine_checks]]
   command = ["/bin/bash", "-c", "curl -f http://$FLY_TEST_MACHINE_IP:8080/healthz"]
-  interval = "30s"
-  timeout = "5s"
 ```
 
 Note: `machine_checks` run in a temporary Machine with the new image before it's deployed anywhere else. They're isolated, so they won't affect your running app—but they can save you from pushing broken code into production.

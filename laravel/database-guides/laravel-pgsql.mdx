@@ -10,7 +10,7 @@ We have a _[whole section](/unmanaged-postgres)_ dedicated to [PostgreSQL](https
 
 ## _Laravel and PostgreSQL Fly App_
 
-To run PostgreSQL as a [Fly App](/app-guides/mysql-on-fly), follow our guide [here](/unmanaged-postgres/getting-started/create-pg-cluster). Afterwards you can connect it with your Laravel Fly App through various means:
+To run PostgreSQL as a [Fly App](/unmanaged-postgres), follow our guide [here](/unmanaged-postgres/getting-started/create-pg-cluster). Afterwards you can connect it with your Laravel Fly App through various means:
 
 1. Connect From a Laravel Fly App by Attachment
 2. Connect From a Laravel Fly App Manually
@@ -32,10 +32,10 @@ To run PostgreSQL as a [Fly App](/app-guides/mysql-on-fly), follow our guide [he
         Thanks to the attach command, Postgres connection will now be available to your Laravel Fly App using the auto-generated `DATABASE_URL` from the attachment process.
 
 
-3. If you are using Laravel version 11, it no longer uses the `DATABASE_URL` env variable name, instead it uses [DB_URL](https://laravel.com/docs/11.x/database#:~:text=(or%20corresponding-,DB_URL,-environment%20variable)%20configuration). So, please set an additional Fly secret, `DB_URL` with the value of the `DATABASE_URL`.
+3. If you are using Laravel version 11, it no longer uses the `DATABASE_URL` env variable name, instead it uses [DB_URL](https://laravel.com/docs/11.x/database#:~:text=(or%20corresponding-,DB_URL,-environment%20variable)%20configuration). So, please attach with the variable name `DB_URL`.
 
     ```bash
-    fly secrets set DB_URL="<DATABASE_URL_VALUE>"
+    fly postgres attach <postgres-app> -a <laravel-app> --variable-name DB_URL
     ```
 
 ### _Connect From a Laravel Fly App Manually_

@@ -950,7 +950,7 @@ All keys are optional and `size` has lower precedence than all other keys.
   memory = "1gb"
   cpus = 2
   cpu_kind = "shared"
-  kernel_args = "no-hlt=true"
+  kernel_args = ["no-hlt=true"]
   host_dedication_id = "customer-id"
   persist_rootfs = "never"
   processes = ["app"]

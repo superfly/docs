@@ -32,7 +32,7 @@ The simplest way to get up and running with Node-RED on Fly is to use the nodere
 
 <CodeGroup>
 ```bash cmd
-fly init appkata-node-red --image nodered/node-red --port 1880 --org personal
+fly launch --no-deploy --image nodered/node-red --internal-port 1880
 ```
 ```out out
 Selected App Name: appkata-node-red
@@ -68,7 +68,7 @@ fly open
 
 Thanks to Fly's edge network, your connection will be upgraded automatically to HTTPS and you'll be talking to Node-RED. Or at least observing this warning:
 
-![Warning](https://raw.githubusercontent.com/fly-examples/appkata-node-red/main/images//nodered-data-warning.png)
+![Warning](https://raw.githubusercontent.com/fly-apps/appkata-node-red/main/images//nodered-data-warning.png)
 
 ## Volumes
 
@@ -182,7 +182,7 @@ And everything is exactly the same! Which isn't surprising because we haven't ch
 
 ### Adding a Password
 
-Open up the `settings.js` file and find the "Securing Node-RED" section. You'll see an example of what we need to add immediatly below that: it's an `adminAuth` object.
+Open up the `settings.js` file and find the "Security" section. You'll see an example of what we need to add immediatly below that: it's an `adminAuth` object.
 
 Add to the file a section that should look like this:
 
@@ -201,7 +201,7 @@ This will create us an admin user, but now we need to generate a hashed version 
 
 Now we can `fly deploy` and `fly open` and be greeted with:
 
-![Login Screen](https://raw.githubusercontent.com/fly-examples/appkata-node-red/main/images/login.png)
+![Login Screen](https://raw.githubusercontent.com/fly-apps/appkata-node-red/main/images/login.png)
 
 Now we can login as admin and the password we set and we've secured access to our Node-RED.
 

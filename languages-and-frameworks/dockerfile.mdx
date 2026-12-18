@@ -68,7 +68,12 @@ Add the values your Dockerfile requires.
 Sometimes you have secrets that shouldn't be checked in to `git` or shared publicly. You can set secrets using the [`fly secrets`](/apps/secrets#set-secrets) command. For example:
 
 <CodeGroup>
-  ```bash cmd flyctl secrets set MY_SECRET=romance ``` ```output output Secrets are staged for the first deployment ```
+```bash cmd
+flyctl secrets set MY_SECRET=romance
+```
+```output output
+Secrets are staged for the first deployment
+```
 </CodeGroup>
 
 You can list the secrets you've already set using `fly secrets list`. For example:

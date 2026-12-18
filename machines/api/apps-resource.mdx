@@ -59,9 +59,9 @@ Machines must be associated with a Fly App. App names must be unique.
 </ParamField>
 
 ```sh POST/v1/apps
-curl -i -X POST \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps" \\
+curl -i -X POST \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps" \
   -d '{
       "name": "my-app-name",
       "org_slug": "personal",
@@ -137,8 +137,8 @@ The name of the Fly App to get the details of.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}""
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name"
 ```
 
@@ -159,7 +159,7 @@ curl -i -X GET \\
 For sensitive environment variables, such as credentials, you can set [secrets](/apps/secrets/) on the app:
 
 ```sh
-fly secrets set DATABASE_URL=postgres://example.com/mydb <my-app-name>
+fly secrets set DATABASE_URL=postgres://example.com/mydb -a <my-app-name>
 ```
 
 Machines inherit secrets from the app. Existing Machines must be [updated](/machines/api/machines-resource#update-a-machine) to pick up secrets set after the Machine was created.
@@ -186,8 +186,8 @@ Stop all Machines and delete the app immediately.
 
 
 ```sh title="DELETE/v1/apps/{app\_name}"
-curl -i -X DELETE \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X DELETE \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name"
 ```
 
@@ -207,8 +207,8 @@ The organization to list apps for.
 
 
 ```sh title="GET/v1/apps?org_slug="
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps?org_slug=personal"
 ```
 
