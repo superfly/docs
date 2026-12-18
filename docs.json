@@ -364,8 +364,7 @@
                         "root": "rails/getting-started/index",
                         "pages": [
                           "rails/getting-started/existing",
-                          "rails/getting-started/dockerfiles",
-                          "rails/getting-started/fly-rails"
+                          "rails/getting-started/dockerfiles"
                         ]
                       },
                       {
@@ -3863,6 +3862,10 @@
     {
       "source": "/rails/advanced-guides/machine-api/",
       "destination": "/rails/advanced-guides/machine"
+    },
+    {
+      "source": "/rails/getting-started/fly-rails/",
+      "destination": "/rails/getting-started"
     },
     {
       "source": "/rails/getting-started/migrate-from-heroku/",
