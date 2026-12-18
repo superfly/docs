@@ -4195,36 +4195,36 @@
       "destination": "/llms-full.txt"
     },
     {
-      "source": "/sprites/quickstart",
-      "destination": "/sprites/sprites-2/getting-started"
+      "source": "/sprites/sprites-2/getting-started",
+      "destination": "/sprites/quickstart"
+    },
+    {
+      "source": "/sprites/sprites-2/sleep-and-wake",
+      "destination": "/sprites/concepts/lifecycle"
+    },
+    {
+      "source": "/sprites/sprites-2/forking",
+      "destination": "/sprites/concepts/checkpoints"
+    },
+    {
+      "source": "/sprites/sprites-2/service-urls",
+      "destination": "/sprites/concepts/services"
+    },
+    {
+      "source": "/sprites/sprites-2/always-on",
+      "destination": "/sprites/keeping-sprites-running"
     },
     {
       "source": "/sprites/working-with-sprites",
-      "destination": "/sprites/sprites-2/getting-started"
+      "destination": "/sprites/quickstart"
     },
     {
-      "source": "/sprites/keeping-sprites-running",
-      "destination": "/sprites/sprites-2/sleep-and-wake"
+      "source": "/sprites/concepts/networking",
+      "destination": "/sprites/sprites-1/concepts/networking"
     },
     {
       "source": "/sprites/sprite-maintenance",
       "destination": "/sprites/sprites-1/sprite-maintenance"
-    },
-    {
-      "source": "/sprites/concepts/checkpoints",
-      "destination": "/sprites/sprites-2/forking"
-    },
-    {
-      "source": "/sprites/concepts/lifecycle",
-      "destination": "/sprites/sprites-2/sleep-and-wake"
-    },
-    {
-      "source": "/sprites/concepts/networking",
-      "destination": "/sprites/sprites-2/service-urls"
-    },
-    {
-      "source": "/sprites/concepts/services",
-      "destination": "/sprites/sprites-2/service-urls"
     },
     {
       "source": "/sprites/cli/installation",
@@ -4232,7 +4232,7 @@
     },
     {
       "source": "/sprites/cli/authentication",
-      "destination": "/sprites/sprites-2/getting-started"
+      "destination": "/flyctl/cmd/fly_tokens_create_sprites"
     },
     {
       "source": "/sprites/cli/commands",
