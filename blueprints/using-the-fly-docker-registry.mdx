@@ -122,10 +122,10 @@ This will only return images used in past deploys.
 The registry has no retention controls. You can't set how long images are kept, and there's no supported way to delete individual images or tags or to get a record of when image data was removed.
 
 - Images used by existing Machines, including stopped Machines, are kept. Images that no Machine uses may be deleted, with no set schedule.
-- When you [destroy an app](/apps/delete), its repository in the registry is deleted.
+- When you [destroy an app](/apps/delete), its repository in the registry is deleted soon after.
 - Image layers are stored by content and can be shared between images. Deleting an image's repository doesn't guarantee that its layers, or copies cached on the hosts that ran it, are removed by any deadline.
 
-If you need to enforce or prove a maximum retention period for an image's contents, don't push that image to the Fly.io registry.
+If you need to enforce or prove a maximum retention period for an image's contents, don't push that image to the Fly.io registry or run it on Fly.io. Using another registry isn't enough on its own, because hosts can cache any image they run, wherever it's stored.
 
 ## Related use case
 
