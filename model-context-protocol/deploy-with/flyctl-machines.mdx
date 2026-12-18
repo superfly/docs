@@ -53,7 +53,7 @@ Adjust the [region](/reference/regions#fly-io-regions) as necessary.
 This next part contains a lot of [flags](/flyctl/cmd/fly_machine_run), so first an overview:
 
 * The first parameter specifies the image we will be running. Fly.io provides an image capable of running `npx` and `uvx`, which is sufficient to run many MCPs. If you have a custom MCP with unique requirements, you can provide your own image.
-* The next parameter specifies the command we will be running.
+* Everything after `--` is the command we will be running.
 * `--entrypoint` invokes `fly mcp wrap` passing the command we specified.
 * If you are using a volume, the `--region` selected must match a region in which you have an allocated but unattached volume.
 * `--volume` specifies the volume, and where it is to be mounted.
@@ -62,12 +62,12 @@ This next part contains a lot of [flags](/flyctl/cmd/fly_machine_run), so first 
 
 ```sh
 fly machine run flyio/mcp:latest \
-  "npx -f @modelcontextprotocol/server-filesystem /data/" \
   --entrypoint "/usr/bin/flyctl mcp wrap --" \
   --region iad --volume data:/data \
   --vm-cpu-kind shared --vm-cpus 1 --vm-memory 1024 \
   --autostart=true --autostop=stop \
-  --port 80:8080/tcp:http --port 443:8080/tcp:http:tls
+  --port 80:8080/tcp:http --port 443:8080/tcp:http:tls \
+  -- npx -f @modelcontextprotocol/server-filesystem /data/
 ```
 
 Note that this creates and starts a machine. If you want to only create the machine, use [`fly machine create`](/flyctl/cmd/fly_machine_create) instead.
