@@ -7458,7 +7458,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Name for this Machine. If omitted, one is generated for you. Names are not required to be\nunique."
+            "description": "Unique name for this Machine within the app. If omitted, one is generated for you. Names of\ndestroyed Machines can be reused. Uniqueness is enforced on a best-effort basis."
           },
           "region": {
             "type": "string",
@@ -8153,7 +8153,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Name of the Machine. Generated when not provided at creation. Names are not required\nto be unique."
+            "description": "Name of the Machine, unique among non-destroyed Machines in the app (enforced on a\nbest-effort basis). Generated when not provided at creation."
           },
           "nonce": {
             "type": "string",
