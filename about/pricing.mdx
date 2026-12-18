@@ -31,12 +31,12 @@ Monthly Machine prices assume 30 days of continuous runtime. Machines are billed
 | Dedicated IPv4 address | \$2/month | Optional. Apps get a shared IPv4 address and IPv6 addresses at no charge |
 | Static egress IP | \$0.005/hour (~\$3.60/month) | Optional |
 | SSL certificates | \$0.10/month per single hostname; \$1/month per wildcard | First 10 single-hostname certificates are free. Not prorated: you pay the full monthly price for a certificate that exists at any point in the month |
-| Outbound data to the internet | \$0.02/GB in North America and Europe<br/>\$0.04/GB in Asia Pacific, Oceania, and South America<br/>\$0.12/GB in Africa and India | Inbound data is free |
+| Outbound data to the internet | \$0.02/GB in North America and Europe<br/>\$0.04/GB in Asia Pacific, Oceania, and South America<br/>\$0.12/GB in Africa and India | Inbound data is free. Pulling images from the Fly.io registry is free |
 | Private network data between regions | \$0.006/GB in North America and Europe<br/>\$0.015/GB in Asia Pacific, Oceania, and South America<br/>\$0.050/GB in Africa and India | Data transfer within a region is free. Different rates apply to some older organizations; see [data transfer pricing](#data-transfer-pricing) |
 | Managed Postgres | \$4/month (Developer) to \$1,922/month (Performance) | The Developer Postgres plan includes storage. On other plans, storage is \$0.28/GB/month based on usage. See [Managed Postgres pricing](/postgres#pricing) |
 | Support | \$29/month Standard; \$199/month Premium; Enterprise starts at \$2,500/month | Optional. Community support is free |
 | Extensions such as Tigris and Upstash | Provider's list price | Pricing is set by the extension provider and charges appear on your Fly.io invoice |
-| App builders and registry image storage | No charge | Building images with Depot or Fly builders, and storing images in the Fly.io registry, are currently free. See [App builders](#app-builders) |
+| App builders and the Fly.io registry | No charge | Building images with Depot or Fly builders, and storing, pushing and pulling images in the Fly.io registry from anywhere, are currently free. See [App builders](#app-builders) |
 
 Your personal organization can use the [Free plan](/about/free-plan), with \$5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.
 
@@ -256,12 +256,16 @@ Fly.io offers two builders for creating Docker images from your app's source cod
 
 **There's currently no charge for builders.** You aren't charged for build time, resources, or cache, whether a build succeeds, fails, or is canceled.
 
-**There's currently no charge for storing images in the Fly.io registry** or for data transfer when Machines pull images from the registry. Images used by existing Machines are retained. Images that aren't used by any existing Machines may be deleted.
+**There's currently no charge for the Fly.io registry.** You aren't charged for storing images or for any registry traffic, including pulls to your own computer or CI. Registry traffic doesn't count as outbound data transfer.
+
+Images used by existing Machines are retained. Images that aren't used by any existing Machines may be deleted.
+
+To check what's in an image without starting a Machine, see [Inspecting an image's files](/blueprints/using-the-fly-docker-registry#inspecting-an-images-files).
 
 To build an image without deploying your app, use `fly deploy --build-only`. To also push the image to the Fly.io registry, use `fly deploy --build-only --push`.
 
 <Info>
-We may start charging for builders or registry storage in the future. If we do, we'll give you advance notice before any charges apply.
+We may start charging for builders or the registry in the future. If we do, we'll give you advance notice before any charges apply.
 </Info>
 
 ## Network prices
