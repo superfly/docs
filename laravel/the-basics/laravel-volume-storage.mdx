@@ -93,6 +93,7 @@ Check out its integration with Laravel [here](/laravel/the-basics/laravel-tigris
         echo "deleting storage_..."
         rm -rf /var/www/html/storage_
     fi
+    chown -R www-data:www-data /var/www/html/storage
     ```
 
     So what happened above?

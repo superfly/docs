@@ -80,7 +80,7 @@ If you would like to use [Redis' official docker image](https://hub.docker.com/_
 
     ```toml
     [processes]
-    app = "sh -c exec redis-server --requirepass \"$REDIS_PASSWORD\""
+    app = "sh -c 'exec redis-server --requirepass \"$REDIS_PASSWORD\"'"
     ```
     - Use the `fly secrets` **`REDIS_PASSWORD`** you've configured earlier
     - If this passphrase is not set and your Laravel configuration sends a REDIS_PASSWORD during its connection to your Redis Fly App, watch out! You'll get the infamous "ERR Client sent AUTH, but no password is set" error
@@ -104,7 +104,7 @@ Now that you have your Redis Fly App running, the next step is to connect it wit
     [env]
       ...
       REDIS_HOST= "<redis_app_name>.internal"
-      CACHE_DRIVER= "redis"
+      CACHE_STORE= "redis"
     ```
 
 4.  Make sure you set your Laravel Fly App's `REDIS_PASSWORD` through the `fly secrets` command:
@@ -140,7 +140,7 @@ The simplest way to connect your local Laravel application to a Redis Fly App is
 3. Next, revise your local Laravel application's .env file to update your Redis connection:
 
     ```env
-    CACHE_DRIVER=redis
+    CACHE_STORE=redis
     REDIS_HOST=127.0.0.1
     REDIS_PASSWORD=<redacted>
     REDIS_PORT=6379
@@ -172,7 +172,7 @@ To test whether your Laravel Fly App can successfully connect with your Upstash 
     ```toml
     [env]
       ...
-      CACHE_DRIVER="redis"
+      CACHE_STORE="redis"
       REDIS_URL="redis://default:<redacted>@fly-blue-brook-3843.upstash.io"
       REDIS_CACHE_DB=0
     ```
