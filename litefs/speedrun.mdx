@@ -61,16 +61,16 @@ ENTRYPOINT litefs mount
 
 ### 3. Set up & deploy to the Fly Platform {#3-set-up-amp-deploy-to-the-fly-platform}
 
-Create a volume:
-
-```sh
-fly volumes create litefs --size 10
-```
-
 Create your app config, but don't deploy it (say no when it asks):
 
 ```sh
 fly launch
+```
+
+Create a volume:
+
+```sh
+fly volumes create litefs --size 10
 ```
 
 Configure consul (this sets the `FLY_CONSUL_URL` secret for your app, which is required for LitefS leases):
