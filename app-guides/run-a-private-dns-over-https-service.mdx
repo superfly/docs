@@ -254,6 +254,12 @@ v0 deployed successfully
 
 This could take a while on the first one. Subsequent runs will reuse image layers and finish quite a bit faster.
 
+Newer `doh-proxy` versions answer the `?ct&dns=` test URL from easy mode with a 406. Send the `accept` header and drop `ct`:
+
+```bash
+curl -D - -sS -H 'accept: application/dns-message' "https://[your-app-name].fly.dev/dns-query?dns=q80BAAABAAAAAAAAB2V4YW1wbGUDY29tAAABAAE" | strings
+```
+
 ## _Optional configuration_
 
 ### Use a Different Resolver

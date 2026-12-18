@@ -127,13 +127,7 @@ For example, to end up with three Machines in each of the yyz (Toronto) and ewr 
 fly scale count 3 --region yyz,ewr
 ```
 
-In the above example, the resulting total Machine count seen with `fly scale show` will be higher if the app has existing Machines in regions other than yyz and ewr:
-
-```
-Groups
-NAME    COUNT   KIND    CPUS    MEMORY  REGIONS        
-web     4       shared  1       256 MB  ewr,mia,yyz(2)
-```
+Machines the app already has in other regions are left as they are, so `fly scale show` will report a higher total.
 
 You can also set the scale explicitly per region by specifying a single region per `fly scale` command. For example:
 
@@ -163,11 +157,11 @@ worker  4       shared  1       256 MB  nrt(2),yyz(2)
 ```
 </CodeGroup>
 
-Scale it out to 10 `web` Machines and 6 `worker` Machines, without constraining the change by region:
+Scale it out to 5 `web` Machines and 3 `worker` Machines in each of its regions:
 
 <CodeGroup>
 ```bash cmd
-fly scale count web=10 worker=6
+fly scale count web=5 worker=3
 ```
 ```out out
 App 'my-app-name' is going to be scaled according to this plan:
