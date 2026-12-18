@@ -1541,6 +1541,16 @@
                 }
               }
             }
+          },
+          "412": {
+            "description": "The Machine or its lease changed during acquisition.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaseErrorResponse"
+                }
+              }
+            }
           }
         },
         "x-codegen-request-body-name": "request"
