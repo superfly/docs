@@ -27,7 +27,7 @@ Here's what that looks like to launch a `performance-2x` machine (2 CPU, 4gb mem
 curl -i -X POST \
   -H "Authorization: Bearer ${FLY_API_TOKEN}" \
   -H "Content-Type: application/json" \
-  "http://${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines" \
+  "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines" \
   -d '{
   "name": "savvy-machine",
   "config": {
@@ -58,7 +58,7 @@ Here we create a machine with a 2 CPUs but double the RAM you'd get if using siz
 curl -i -X POST \
   -H "Authorization: Bearer ${FLY_API_TOKEN}" \
   -H "Content-Type: application/json" \
-  "http://${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines" \
+  "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines" \
   -d '{
   "name": "savvy-machine",
   "config": {
@@ -85,7 +85,7 @@ fly machine run \
     some-savvy-image
 ```
 
-There is not yet a CLI flag for `shared` vs `performance`. It defaults to `shared` CPU types.
+Use `--vm-cpu-kind performance` to choose performance CPUs. It defaults to `shared` CPU types.
 
 ## Adjusting Machine Size
 
@@ -99,7 +99,7 @@ If we create a machine with the same command as above (using 1024m memory), but 
 curl -i -X POST \
   -H "Authorization: Bearer ${FLY_API_TOKEN}" \
   -H "Content-Type: application/json" \
-  "http://${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/73d8d46dbee589" \
+  "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/73d8d46dbee589" \
   -d '{
   "config": {
     "image": "some-savvy-image",

@@ -451,7 +451,7 @@ curl -i -X PUT \
     -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes/vol_6r7ye90k98ynwk1r/extend" \
     -d '{
-    "size_gb": 10,
+    "size_gb": 10
 }'
 ```
 
@@ -587,10 +587,10 @@ curl -i -X POST \
     -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \
   -d '{
-  "name": "my-app-vol",
+  "name": "my_app_vol",
   "region": "yyz",
   "size_gb": 3,
-  "snapshot_id": "vs_evl65mZQ937tQ16xGGDX8BN",
+  "snapshot_id": "vs_evl65mZQ937tQ16xGGDX8BN"
 }'
 ```
 

@@ -159,7 +159,7 @@ curl -i -X GET \
 For sensitive environment variables, such as credentials, you can set [secrets](/apps/secrets/) on the app:
 
 ```sh
-fly secrets set DATABASE_URL=postgres://example.com/mydb <my-app-name>
+fly secrets set DATABASE_URL=postgres://example.com/mydb -a <my-app-name>
 ```
 
 Machines inherit secrets from the app. Existing Machines must be [updated](/machines/api/machines-resource#update-a-machine) to pick up secrets set after the Machine was created.
