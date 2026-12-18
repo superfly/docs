@@ -43,6 +43,16 @@ To view more details about database usage, connection strings, and more, use:
 flyctl redis dashboard <org_name>
 ```
 
+### Back up and restore a Redis database
+
+In the Upstash web console, open your database's **Backups** tab to:
+
+- Create a backup at any time with **Backup**
+- Turn on **Daily Backup** for automatic backups
+- Restore the database from one of its backups, or from a backup of another database in your organization, with **Restore**
+
+Restoring deletes all existing data in the target database first. Databases with Prod Pack get daily backups by default. See [Upstash's backup documentation](https://upstash.com/docs/redis/features/backup) for details.
+
 ### List your databases and view status
 Get a list of all of your Redis databases.
 
@@ -187,5 +197,7 @@ AutoUpgrade can be enabled on fixed plan DBs using  `fly redis update <dbname>` 
 
 #### Prod Pack - \$200/mo {#prod-pack-200-mo}
 Upstash offers a ProdPack add-on for enabled Enterprise level features on a per-database level. This add on unlocks additional monitoring, compliance, and availability features for your database. Prod Pack is available on both pay-as-you-go and fixed plans. For a full list of benefits, please see Upstash's official [ProdPack Documentation](https://upstash.com/docs/redis/overall/enterprise#prod-pack-and-enterprise)
+
+Prod Pack databases get daily backups by default. See [Back up and restore a Redis database](#back-up-and-restore-a-redis-database).
 
 Prod Pack can be enabled when provisioning a new DB, and on existing DBs using `fly redis update <dbname>`, or from your Upstash dashboard.
