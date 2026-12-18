@@ -4208,7 +4208,7 @@
     },
     {
       "source": "/sprites/sprite-maintenance",
-      "destination": "/sprites/sprites-2/move-from-sprites-1"
+      "destination": "/sprites/sprites-1/sprite-maintenance"
     },
     {
       "source": "/sprites/concepts/checkpoints",
