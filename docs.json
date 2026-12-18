@@ -4220,7 +4220,7 @@
     },
     {
       "source": "/sprites/concepts/networking",
-      "destination": "/sprites/sprites-1/concepts/networking"
+      "destination": "/sprites/sprites-2/egress-policies"
     },
     {
       "source": "/sprites/sprite-maintenance",
