@@ -419,7 +419,16 @@ In the case of secrets, the data itself is not stored in the Machine config; ins
 
 ## Start a Machine on a schedule
 
-Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on a fuzzy `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per (approximate) hour, day, week, or month. For machines created with `fly machine create --schedule`, the first run will need to be manually started, since the cycle begins on the first machine start. Scheduled machines cannot be started via flyctl or Machines API commands, they will only run according to the schedule. 
+Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on a fuzzy `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per (approximate) hour, day, week, or month.
+
+A Machine's creation time sets its schedule in UTC. Starting it later leaves that schedule in place.
+
+* Hourly runs use the same minute each hour.
+* Daily runs use the same hour and minute each day.
+* Weekly runs use the same weekday.
+* Monthly runs use the same day of the month.
+
+An hourly Machine created at 07:28 UTC and first started at 07:48 UTC next runs at 08:28 UTC.
 
 <Note>
 **Important:** If the host on which a stopped Machine resides doesn't have the resources to start it when its scheduled time comes, you'll get an error back. It's up to you to build the appropriate level of redundancy into your apps.
