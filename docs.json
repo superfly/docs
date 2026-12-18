@@ -4195,6 +4195,58 @@
       "destination": "/llms-full.txt"
     },
     {
+      "source": "/sprites/quickstart",
+      "destination": "/sprites/sprites-2/getting-started"
+    },
+    {
+      "source": "/sprites/working-with-sprites",
+      "destination": "/sprites/sprites-2/getting-started"
+    },
+    {
+      "source": "/sprites/keeping-sprites-running",
+      "destination": "/sprites/sprites-2/sleep-and-wake"
+    },
+    {
+      "source": "/sprites/sprite-maintenance",
+      "destination": "/sprites/sprites-2/move-from-sprites-1"
+    },
+    {
+      "source": "/sprites/concepts/checkpoints",
+      "destination": "/sprites/sprites-2/forking"
+    },
+    {
+      "source": "/sprites/concepts/lifecycle",
+      "destination": "/sprites/sprites-2/sleep-and-wake"
+    },
+    {
+      "source": "/sprites/concepts/networking",
+      "destination": "/sprites/sprites-2/service-urls"
+    },
+    {
+      "source": "/sprites/concepts/services",
+      "destination": "/sprites/sprites-2/service-urls"
+    },
+    {
+      "source": "/sprites/cli/installation",
+      "destination": "/flyctl/install"
+    },
+    {
+      "source": "/sprites/cli/authentication",
+      "destination": "/sprites/sprites-2/getting-started"
+    },
+    {
+      "source": "/sprites/cli/commands",
+      "destination": "/flyctl/cmd/fly_sprites"
+    },
+    {
+      "source": "/sprites/sdks/:slug*",
+      "destination": "/sprites/sprites-2/sdks"
+    },
+    {
+      "source": "/sprites/sprites",
+      "destination": "/sprites"
+    },
+    {
       "source": "/reference/terraform/",
       "destination": "/blueprints/infra-automation-without-terraform"
     },
