@@ -486,7 +486,7 @@ The time, in seconds, to wait for the Machine to enter the specified state: a wh
 </ParamField>
 
 <ParamField query="state" type="string enum">
-The Machine state to wait for. Values are: `started`, `stopped`, `suspended`, or `destroyed`. Default is `started`.
+The Machine state to wait for. Values are: `started`, `stopped`, `suspended`, `destroyed`, `failed`, `archived`, or `settled`. `settled` matches any of the other states; use it to wait for the end of an update. Default is `started`.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/machines/{machine_id}/wait"
@@ -561,7 +561,7 @@ curl -i -X GET \\
 
 `POST /v1/apps/{app_name}/machines/{machine_id}`
 
-Given the name of a Fly App and a Fly Machine ID, update the configuration of the Machine. If the Machine is running and the request is successful, it will reboot; if the Machine isn’t running, and you don’t want it to start up, set `skip_launch`.
+Given the name of a Fly App and a Fly Machine ID, update the configuration of the Machine. If the Machine is running and the request is successful, it will reboot, or stop if you set `skip_launch`. A stopped Machine stays stopped; [start it](#start-a-machine) after the update to run the new version.
 
 This is, in particular, how you would update the running image of a Machine (when you need to deploy new code), or roll back to a previous Machine release. It’s also how you’d vertically scale an application.
 
