@@ -260,6 +260,7 @@ These are the data models used across the Machines API requests and responses, g
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `config` | `fly.MachineConfig` | No | An object defining the Machine configuration |
+| `image_pins` | `main.imagePins` | No | Map exact image names in config to manifest digests for this request. Without containers or volumes, an empty value for config.image and any file aliases pins the digest returned in image_ref. The original image names remain visible in FLY_IMAGE_REF. |
 | `lease_ttl` | `integer` | No | Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce` field holds the lease nonce. |
 | `min_secrets_version` | `integer` | No | The minimum version of the app's secrets the Machine must run with. Set it to the `version` returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed to see those changes. This field belongs at the top level of the request body, not in `config`. If omitted, the app's current secrets version is looked up for you. |
 | `name` | `string` | No | Unique name for this Machine within the app. If omitted, one is generated for you. Names of destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis. |
@@ -1162,6 +1163,10 @@ Enum: v4, v6, shared_v4, private_v6, egress_v4, egress_v6, egress_pair
 | --- | --- | --- | --- |
 | `Regions` | `placement.RegionPlacement[]` | No | The regions Machines would be placed in. With `count` 0, every requested region with the organization's Machine limit in it. |
 
+## main.imagePins
+
+Type: `map<string, string>`
+
 ## main.memoryResponse
 
 | Property | Type | Required | Description |
@@ -1713,6 +1718,7 @@ Enum: 1, 2, 4, 8, 16, 31, 0
 | --- | --- | --- | --- |
 | `config` | `fly.MachineConfig` | No | The new Machine configuration. It replaces the current one entirely. |
 | `current_version` | `string` | No | Optional optimistic-concurrency guard: the Machine's `version`, as returned by create, get or a previous update. When set and it is no longer the Machine's current version, the update is rejected with 409 Conflict and nothing changes. Omit it to update unconditionally. |
+| `image_pins` | `main.imagePins` | No | Map exact image names in config to manifest digests for this request. Without containers or volumes, an empty value for config.image and any file aliases pins the digest returned in image_ref. |
 | `lease_ttl` | `integer` | No | Ignored. Use the lease endpoints to lease an existing Machine. |
 | `min_secrets_version` | `integer` | No | The minimum version of the app's secrets the Machine must run with. Set it to the `version` returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed to see those changes. This field belongs at the top level of the request body, not in `config`. If omitted, the app's current secrets version is looked up for you. |
 | `name` | `string` | No | Ignored. |
@@ -1811,5 +1817,5 @@ Enum: 1, 2, 4, 8, 16, 31, 0
 | --- | --- | --- | --- |
 | `event_id` | `string` | No | ID of the event that moved the Machine into `state`. Pass it as `from_event_id` to wait for a later state change. |
 | `ok` | `boolean` | No | Always true. |
-| `state` | `string` | No | The state the Machine reached, one of the requested states. |
+| `state` | `string` | No | The state the Machine reached. If you specify a version and wait only for `stopped`, the response can also report `replaced`. |
 | `version` | `string` | No | ID of the Machine version that reached `state`. |
