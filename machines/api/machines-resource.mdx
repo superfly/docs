@@ -477,8 +477,14 @@ The ID of the Machine to wait for.
 
 #### Query parameters
 
+<ParamField query="version" type="string">
+An optional Machine version ID. Omit it to follow the Machine across updates, even when waiting for `stopped`.
+
+If you specify a version and wait only for `stopped`, the request also succeeds when a newer version replaces it. In that case, the response includes `"state": "replaced"`.
+</ParamField>
+
 <ParamField query="instance_id" type="string">
-Filter for a specific Machine `instance_id` (version). Required when waiting for Machine to be in `stopped` state.
+Deprecated alias for `version`. The API uses it only when `version` is missing or empty.
 </ParamField>
 
 <ParamField query="timeout" type="integer">
@@ -490,14 +496,16 @@ The Machine state to wait for. Values are: `started`, `stopped`, `suspended`, or
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/machines/{machine_id}/wait"
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/73d8d46dbee589/wait?state=stopped&instance_id=01HMVXC16ED6SHK9452AF029Y7"
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/73d8d46dbee589/wait?state=stopped"
 ```
 
 ```json title="Status: 200 OK - Example response"
 {
-  "ok": true
+  "ok": true,
+  "state": "stopped",
+  "version": "01HMVXC16ED6SHK9452AF029Y7"
 }
 ```
 
