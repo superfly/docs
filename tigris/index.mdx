@@ -40,7 +40,19 @@ To view or create new keys for an existing bucket, open the Tigris web console w
 
 A failed `fly storage create` can leave an active access key. To review keys even if the bucket doesn't exist, run `fly storage dashboard --org <org-name>` and open **Access Keys**.
 
-Multiple keys can have the same name. Before you delete a key, verify its ID and make sure no app or service still uses it.
+Multiple keys can have the same name. Compare the key ID in the console with `AWS_ACCESS_KEY_ID` in each app or service's configuration.
+
+For a Fly app, use [`fly ssh console -a <app-name> --select`](/flyctl/cmd/fly_ssh_console) to open a shell on a running Machine. Replace `tid_example` with the key ID and run this check in that shell.
+
+```sh
+if [ "${AWS_ACCESS_KEY_ID:-}" = "tid_example" ]; then
+  echo "Key configured on this Machine"
+else
+  echo "No match on this Machine"
+fi
+```
+
+This checks only one Machine's environment. Check other Machines, deployment settings, and CI jobs too. If you find a match or can't confirm the key is unused, keep it.
 
 ### The Tigris web console
 
