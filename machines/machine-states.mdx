@@ -81,6 +81,8 @@ When you update a Machine:
 
 An update doesn't start a stopped Machine. To run the new version, [start the Machine](/machines/api/machines-resource#start-a-machine) after the update is done.
 
+An update leaves a [scheduled Machine](/machines/flyctl/fly-machine-run#start-a-machine-on-a-schedule) `stopped` until its next scheduled run, even if it was `started`.
+
 A new Machine starts automatically, or ends up `stopped` if you set `skip_launch` to true.
 
 During an update, a Machine can briefly report `created`, `replacing`, or `stopped`, even if it ends up `started`. A start request sent during an update fails with a `412` error. To know when the update is done, [wait for the `settled` state](/machines/api/machines-resource#wait-for-a-machine-to-reach-a-specified-state) of the new version.
