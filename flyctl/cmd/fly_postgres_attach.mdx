@@ -29,21 +29,21 @@ fly postgres attach <POSTGRES APP> [flags]
 ## Options
 
 ```
-  -a, --app string             Application name
-  -c, --config string          Path to application configuration file
-      --database-name string   The designated database name for this consuming app.
-      --database-user string   The database user to create. By default, we will use the name of the consuming app.
-  -h, --help                   help for attach
-      --superuser              Grants attached user superuser privileges (default true)
-      --variable-name string   Secret name on the consuming app (uppercase letters, digits and underscores) (default "DATABASE_URL")
-  -y, --yes                    Accept all confirmations (also --auto-confirm)
+  -a, --app string               Application name
+  -c, --config string            Path to application configuration file
+      --database-name string     The designated database name for this consuming app.
+      --database-user string     The database user to create. By default, we will use the name of the consuming app.
+  -h, --help[=true|false]        help for attach
+      --superuser[=true|false]   Grants attached user superuser privileges (default true)
+      --variable-name string     Secret name on the consuming app (uppercase letters, digits and underscores) (default "DATABASE_URL")
+  -y, --yes[=true|false]         Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

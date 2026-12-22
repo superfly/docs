@@ -27,26 +27,26 @@ fly extensions storage update <bucket_name> [flags]
 ## Options
 
 ```
-      --clear-custom-domain        Remove a custom domain from a bucket
-      --clear-shadow               Remove an existing shadow bucket
-      --custom-domain string       A custom domain name pointing at your bucket
-  -h, --help                       help for update
-      --private                    Set a public bucket to be private
-  -p, --public                     Objects in the bucket should be publicly accessible
-      --shadow-access-key string   Shadow bucket access key
-      --shadow-endpoint string     Shadow bucket endpoint
-      --shadow-name string         Shadow bucket name
-      --shadow-region string       Shadow bucket region
-      --shadow-secret-key string   Shadow bucket secret key
-      --shadow-write-through       Write objects through to the shadow bucket
-  -y, --yes                        Accept all confirmations (also --auto-confirm)
+      --clear-custom-domain[=true|false]    Remove a custom domain from a bucket
+      --clear-shadow[=true|false]           Remove an existing shadow bucket
+      --custom-domain string                A custom domain name pointing at your bucket
+  -h, --help[=true|false]                   help for update
+      --private[=true|false]                Set a public bucket to be private
+  -p, --public[=true|false]                 Objects in the bucket should be publicly accessible
+      --shadow-access-key string            Shadow bucket access key
+      --shadow-endpoint string              Shadow bucket endpoint
+      --shadow-name string                  Shadow bucket name
+      --shadow-region string                Shadow bucket region
+      --shadow-secret-key string            Shadow bucket secret key
+      --shadow-write-through[=true|false]   Write objects through to the shadow bucket
+  -y, --yes[=true|false]                    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

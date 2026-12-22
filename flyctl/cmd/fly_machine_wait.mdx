@@ -26,16 +26,16 @@ fly machine wait [id] [flags]
 ```
   -a, --app string              Application name
   -c, --config string           Path to application configuration file
-  -h, --help                    help for wait
+  -h, --help[=true|false]       help for wait
       --state string            Machine state to wait for (default "settled")
   -w, --wait-timeout duration   Time duration to wait for the machine to reach the requested state. (default 5m0s)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

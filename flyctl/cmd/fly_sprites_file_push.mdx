@@ -24,25 +24,25 @@ fly sprites file push [flags] <source>... [<sprite>:]<path>
   fly sprites file push -s my-sprite ./config.yml /etc/app/config.yml
   fly sprites file push ./config.yml my-sprite:/etc/app/config.yml
   fly sprites file push -s my-sprite ./a.txt ./b.txt /tmp/uploads/
-  fly sprites file push -s my-sprite -r ./dist/ /srv/app/
+  fly sprites file push --sprite my-sprite --recursive ./dist/ /srv/app/
   fly sprites file push -s my-sprite -p ./app.conf /etc/nested/dir/app.conf
 ```
 ## Options
 
 ```
-  -h, --help            help for push
-  -j, --json            JSON output
-  -o, --org string      The target Fly.io organization
-  -p, --parents         Create missing parent directories in the sprite
-  -r, --recursive       Copy directories recursively
-  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
+  -h, --help[=true|false]        help for push
+  -j, --json[=true|false]        JSON output
+  -o, --org string               The target Fly.io organization
+  -p, --parents[=true|false]     Create missing parent directories in the sprite
+  -r, --recursive[=true|false]   Copy directories recursively
+  -s, --sprite string            The target sprite. Defaults to the one set with 'fly sprites use'
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

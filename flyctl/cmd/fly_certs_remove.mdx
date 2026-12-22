@@ -18,19 +18,19 @@ fly certs remove <hostname> [flags]
 ## Options
 
 ```
-      --acme            Stop ACME certificate issuance, keeping custom certificates
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-      --custom          Remove only the custom certificate, keeping ACME certificates
-  -h, --help            help for remove
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+      --acme[=true|false]     Stop ACME certificate issuance, keeping custom certificates
+  -a, --app string            Application name
+  -c, --config string         Path to application configuration file
+      --custom[=true|false]   Remove only the custom certificate, keeping ACME certificates
+  -h, --help[=true|false]     help for remove
+  -y, --yes[=true|false]      Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -32,20 +32,20 @@ fly certs update <hostname> [flags]
 ## Options
 
 ```
-  -a, --app string          Application name
-  -c, --config string       Path to application configuration file
-      --default-key-types   Go back to the default key types, ecdsa-p256 and rsa-2048
-  -h, --help                help for update
-  -j, --json                JSON output
-      --key-type strings    Key types of the Fly-managed certificates, at most one ECDSA and one RSA: ecdsa-p256, ecdsa-p384, rsa-2048, rsa-3072. Repeat or separate with commas. Only the listed types get a certificate; the default is ecdsa-p256 and rsa-2048. Without an RSA certificate, clients that don't support ECDSA can't connect.
-  -y, --yes                 Accept all confirmations (also --auto-confirm)
+  -a, --app string                       Application name
+  -c, --config string                    Path to application configuration file
+      --default-key-types[=true|false]   Go back to the default key types, ecdsa-p256 and rsa-2048
+  -h, --help[=true|false]                help for update
+  -j, --json[=true|false]                JSON output
+      --key-type strings                 Key types of the Fly-managed certificates, at most one ECDSA and one RSA: ecdsa-p256, ecdsa-p384, rsa-2048, rsa-3072. Repeat or separate with commas. Only the listed types get a certificate; the default is ecdsa-p256 and rsa-2048. Without an RSA certificate, clients that don't support ECDSA can't connect.
+  -y, --yes[=true|false]                 Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

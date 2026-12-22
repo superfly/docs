@@ -46,23 +46,23 @@ fly mpg create [flags]
 ## Options
 
 ```
-      --enable-postgis-support   Enable PostGIS for the Postgres cluster
-  -h, --help                     help for create
-  -j, --json                     JSON output
-  -n, --name string              The name of your Postgres cluster
-  -o, --org string               The target Fly.io organization
-      --pg-major-version int     The major version of Postgres to use for the Postgres cluster. Supported versions are 16, 17 and 18. (default 17)
-      --plan string              The plan to use for the Postgres cluster: Dev-256, Basic, Starter, Launch, Scale, Performance (fly mpg plans lists them)
-  -r, --region string            The target region (see 'flyctl platform regions')
-      --volume-size int          Initial volume size in GB. Defaults to the plan's size.
-  -y, --yes                      Accepted for consistency; this command has no confirmation to skip
+      --enable-postgis-support[=true|false]   Enable PostGIS for the Postgres cluster
+  -h, --help[=true|false]                     help for create
+  -j, --json[=true|false]                     JSON output
+  -n, --name string                           The name of your Postgres cluster
+  -o, --org string                            The target Fly.io organization
+      --pg-major-version int                  The major version of Postgres to use for the Postgres cluster. Supported versions are 16, 17 and 18. (default 17)
+      --plan string                           The plan to use for the Postgres cluster: Dev-256, Basic, Starter, Launch, Scale, Performance (fly mpg plans lists them)
+  -r, --region string                         The target region (see 'flyctl platform regions')
+      --volume-size int                       Initial volume size in GB. Defaults to the plan's size.
+  -y, --yes[=true|false]                      Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -40,22 +40,22 @@ fly sprites usage [flags] [sprite-name]
 ## Options
 
 ```
-      --end string        End of the period: an RFC 3339 time, or a duration before now (default now)
-  -f, --follow            Keep printing a sprite's usage until interrupted
-      --group-by string   Break the organization's usage down: sprite
-  -h, --help              help for usage
-      --interval string   Bucket size, such as 1h or 1d, or auto. With --follow, how often to read (default 1m)
-  -j, --json              JSON output
-  -o, --org string        The target Fly.io organization
-  -s, --sprite string     The target sprite. Defaults to the one set with 'fly sprites use'
-      --start string      Start of the period: an RFC 3339 time, or a duration before now such as 2h (default 24h before --end)
+      --end string            End of the period: an RFC 3339 time, or a duration before now (default now)
+  -f, --follow[=true|false]   Keep printing a sprite's usage until interrupted
+      --group-by string       Break the organization's usage down: sprite
+  -h, --help[=true|false]     help for usage
+      --interval string       Bucket size, such as 1h or 1d, or auto. With --follow, how often to read (default 1m)
+  -j, --json[=true|false]     JSON output
+  -o, --org string            The target Fly.io organization
+  -s, --sprite string         The target sprite. Defaults to the one set with 'fly sprites use'
+      --start string          Start of the period: an RFC 3339 time, or a duration before now such as 2h (default 24h before --end)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

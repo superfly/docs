@@ -24,20 +24,20 @@ fly billing credits buy <usd> [flags]
 ## Options
 
 ```
-  -h, --help              help for buy
-  -j, --json              JSON output
-      --no-wait           Pay by Checkout: print the payment page's URL and exit
-  -o, --org string        The target Fly.io organization
-      --pay-with string   How to pay: link or checkout
-      --spt string        Pay with a Link shared payment token you already hold (implies --pay-with link). Prefer --spt - to read it from stdin, which keeps it out of the process list and shell history
-  -y, --yes               Accept all confirmations (also --auto-confirm)
+  -h, --help[=true|false]      help for buy
+  -j, --json[=true|false]      JSON output
+      --no-wait[=true|false]   Pay by Checkout: print the payment page's URL and exit
+  -o, --org string             The target Fly.io organization
+      --pay-with string        How to pay: link or checkout
+      --spt string             Pay with a Link shared payment token you already hold (implies --pay-with link). Prefer --spt - to read it from stdin, which keeps it out of the process list and shell history
+  -y, --yes[=true|false]       Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

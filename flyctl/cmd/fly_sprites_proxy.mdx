@@ -37,18 +37,18 @@ fly sprites proxy [flags] <port|local:remote>...
 ## Options
 
 ```
-  -h, --help            help for proxy
-  -o, --org string      The target Fly.io organization
-  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
-      --ssh             Serve an SSH session with the sprite over stdio, for use as an ssh ProxyCommand
-  -W, --stdio string    Forward stdin and stdout to [host]:port in the sprite
+  -h, --help[=true|false]   help for proxy
+  -o, --org string          The target Fly.io organization
+  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
+      --ssh[=true|false]    Serve an SSH session with the sprite over stdio, for use as an ssh ProxyCommand
+  -W, --stdio string        Forward stdin and stdout to [host]:port in the sprite
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

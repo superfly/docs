@@ -20,15 +20,15 @@ fly consul attach [flags]
 ```
   -a, --app string             Application name
   -c, --config string          Path to application configuration file
-  -h, --help                   help for attach
+  -h, --help[=true|false]      help for attach
       --variable-name string   The environment variable name that will be added to the consuming app. (default "FLY_CONSUL_URL")
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -52,16 +52,16 @@ fly mpg connect <CLUSTER ID> [flags]
   -c, --command stringArray   The SQL command to run and exit (repeatable; mutually exclusive with --file)
   -d, --database string       The database to connect to
   -f, --file stringArray      The SQL file to run and exit (repeatable, - for stdin; mutually exclusive with --command)
-  -h, --help                  help for connect
-  -j, --json                  Run --command or --file without psql and print the results as JSON
+  -h, --help[=true|false]     help for connect
+  -j, --json[=true|false]     Run --command or --file without psql and print the results as JSON
   -u, --username string       The username to connect as
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -32,23 +32,23 @@ fly sprites stop [flags] [sprite-name]
 ## Options
 
 ```
-      --cold                        Keep only the sprite's files, discarding anything kept in memory
-      --force                       Skip the graceful shutdown
-  -h, --help                        help for stop
-  -j, --json                        JSON output
+      --cold[=true|false]           Keep only the sprite's files, discarding anything kept in memory
+      --force[=true|false]          Skip the graceful shutdown
+  -h, --help[=true|false]           help for stop
+  -j, --json[=true|false]           JSON output
   -o, --org string                  The target Fly.io organization
       --shutdown-timeout duration   How long the sprite's processes get to exit before they are killed, such as 30s, up to 5m
   -s, --sprite string               The target sprite. Defaults to the one set with 'fly sprites use'
-      --suspend                     Save the sprite's memory so its next start carries on where it left off
+      --suspend[=true|false]        Save the sprite's memory so its next start carries on where it left off
       --wake-after duration         Start the sprite again after this long, such as 30m or 8h
-  -y, --yes                         Accept all confirmations (also --auto-confirm)
+  -y, --yes[=true|false]            Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

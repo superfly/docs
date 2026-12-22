@@ -30,16 +30,16 @@ fly tokens create machine-exec [command...] [flags]
   -p, --command-prefix strings   An allowed command with arguments. This command must match the prefix of a command
   -c, --config string            Path to application configuration file
   -x, --expiry duration          The duration that the token will be valid (default 175200h0m0s)
-  -h, --help                     help for machine-exec
-  -j, --json                     JSON output
+  -h, --help[=true|false]        help for machine-exec
+  -j, --json[=true|false]        JSON output
   -n, --name string              Token name (default "flyctl machine-exec token")
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

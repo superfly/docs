@@ -4,9 +4,9 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_extensions
 ---
 
 Provision and manage services from Fly.io extension partners, such as
-Tigris object storage, Upstash Vector, Arcjet and Wafris, as well as Fly
-Kubernetes clusters. Many extensions can be attached to an app, which then
-gets the extension's credentials as secrets.
+Tigris object storage, Upstash Vector, Arcjet and Wafris. Many extensions
+can be attached to an app, which then gets the extension's credentials as
+secrets.
 
 Each extension has its own subcommand, such as `fly ext storage` or
 `fly ext vector`. Most start with a create command.
@@ -17,7 +17,6 @@ fly extensions [command] [flags]
 ```
 ## Available Commands
 * [arcjet](/flyctl/cmd/fly_extensions_arcjet)	 - Provision and manage Arcjet sites
-* [kubernetes](/flyctl/cmd/fly_extensions_kubernetes)	 - Provision and manage Fly Kubernetes clusters
 * [sentry](/flyctl/cmd/fly_extensions_sentry)	 - Manage existing Sentry projects
 * [storage](/flyctl/cmd/fly_extensions_storage)	 - Provision and manage Tigris object storage buckets
 * [vector](/flyctl/cmd/fly_extensions_vector)	 - Provision and manage Upstash Vector indexes
@@ -26,14 +25,14 @@ fly extensions [command] [flags]
 ## Options
 
 ```
-  -h, --help   help for extensions
+  -h, --help[=true|false]   help for extensions
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

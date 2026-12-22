@@ -25,28 +25,28 @@ fly scale count [count] [flags]
 ## Options
 
 ```
-  -a, --app string                  Application name
-  -c, --config string               Path to application configuration file
-  -e, --env stringArray             Set of environment variables in the form of NAME=VALUE pairs. Can be specified multiple times.
-      --from-snapshot string        Restore new volumes from a snapshot ID (e.g. vs_..., see 'fly volumes snapshots list'). The default is an empty volume
-  -h, --help                        help for count
-      --host-dedication-id string   The dedication id of the reserved hosts for your organization (if any)
-      --max-per-region int          Max number of VMs per region (default -1)
-  -g, --process-group string        The process group to scale
-  -r, --region string               Comma separated list of regions to act on. Defaults to all regions where the group has machines
-      --vm-cpu-kind string          The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
-      --vm-cpus int                 Number of CPUs (also --cpus)
-      --vm-memory string            Memory (in megabytes) to attribute to the VM (also --memory)
-      --vm-size string              The VM size to set machines to. See "fly platform vm-sizes" for valid values
-      --with-new-volumes            New machines each get a new volume even if there are unattached volumes available
-  -y, --yes                         Accept all confirmations (also --auto-confirm)
+  -a, --app string                      Application name
+  -c, --config string                   Path to application configuration file
+  -e, --env stringArray                 Set of environment variables in the form of NAME=VALUE pairs. Can be specified multiple times.
+      --from-snapshot string            Restore new volumes from a snapshot ID (e.g. vs_..., see 'fly volumes snapshots list'). The default is an empty volume
+  -h, --help[=true|false]               help for count
+      --host-dedication-id string       The dedication id of the reserved hosts for your organization (if any)
+      --max-per-region int              Max number of VMs per region (default -1)
+  -g, --process-group string            The process group to scale
+  -r, --region string                   Comma separated list of regions to act on. Defaults to all regions where the group has machines
+      --vm-cpu-kind string              The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
+      --vm-cpus int                     Number of CPUs (also --cpus)
+      --vm-memory string                Memory (in megabytes) to attribute to the VM (also --memory)
+      --vm-size string                  The VM size to set machines to. See "fly platform vm-sizes" for valid values
+      --with-new-volumes[=true|false]   New machines each get a new volume even if there are unattached volumes available
+  -y, --yes[=true|false]                Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

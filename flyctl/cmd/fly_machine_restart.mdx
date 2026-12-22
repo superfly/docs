@@ -19,19 +19,19 @@ fly machine restart [<id>...] [flags]
 ## Options
 
 ```
-  -a, --app string           Application name
-  -c, --config string        Path to application configuration file
-  -h, --help                 help for restart
-  -s, --signal string        Signal to stop the machine with (default: SIGINT)
-      --skip-health-checks   Restarts app without waiting for health checks.
-      --time int             Seconds to wait before killing the machine
+  -a, --app string                        Application name
+  -c, --config string                     Path to application configuration file
+  -h, --help[=true|false]                 help for restart
+  -s, --signal string                     Signal to stop the machine with (default: SIGINT)
+      --skip-health-checks[=true|false]   Restarts app without waiting for health checks.
+      --time int                          Seconds to wait before killing the machine
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

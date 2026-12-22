@@ -36,8 +36,8 @@ fly sprites services register [flags] [sprite-name] <service> [-- <command> [arg
       --description string    What the service is for
   -e, --env stringArray       An environment variable for the command as KEY=value (can be repeated)
   -f, --file string           Read the service as JSON from this file, or from stdin with "-"
-  -h, --help                  help for register
-  -j, --json                  JSON output
+  -h, --help[=true|false]     help for register
+  -j, --json[=true|false]     JSON output
       --needs strings         A service that must be running before this one starts (can be repeated or comma-separated)
   -o, --org string            The target Fly.io organization
       --port int              The port the service listens on, which makes it an endpoint
@@ -51,9 +51,9 @@ fly sprites services register [flags] [sprite-name] <service> [-- <command> [arg
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

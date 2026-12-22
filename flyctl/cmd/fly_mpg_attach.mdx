@@ -35,20 +35,20 @@ fly mpg attach <CLUSTER ID> [flags]
 ## Options
 
 ```
-  -a, --app string               Application name
-  -c, --config string            Path to application configuration file
-  -d, --database string          The database to connect to
-  -h, --help                     help for attach
-      --hide-connection-string   Print only the name of the secret, not the connection string and its password
-  -u, --username string          The username to connect as
-      --variable-name string     The name of the environment variable that will be added to the attached app (default "DATABASE_URL")
+  -a, --app string                            Application name
+  -c, --config string                         Path to application configuration file
+  -d, --database string                       The database to connect to
+  -h, --help[=true|false]                     help for attach
+      --hide-connection-string[=true|false]   Print only the name of the secret, not the connection string and its password
+  -u, --username string                       The username to connect as
+      --variable-name string                  The name of the environment variable that will be added to the attached app (default "DATABASE_URL")
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

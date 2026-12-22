@@ -9,7 +9,7 @@ With no IDs, you pick machines of the app from a list in a terminal; without
 a terminal, IDs are required.
 
 Each machine gets `--signal` and is killed if it hasn't exited after
-`--timeout` seconds. Without them, the machine's configured stop signal and
+`--timeout`. Without them, the machine's configured stop signal and
 kill timeout apply (`kill_signal` and `kill_timeout` in `fly.toml`), and
 the signal is SIGINT if none is set. The command doesn't wait for machines to
 reach the stopped state unless you set `--wait-timeout`, which waits at most
@@ -24,17 +24,17 @@ fly machine stop [<id>...] [flags]
 ```
   -a, --app string              Application name
   -c, --config string           Path to application configuration file
-  -h, --help                    help for stop
+  -h, --help[=true|false]       help for stop
   -s, --signal string           Override the Machine's configured stop signal (SIGINT if none is configured)
-      --timeout int             Seconds to wait before sending SIGKILL to the machine
+      --timeout duration        Time to wait before sending SIGKILL to the machine (whole seconds, e.g. 30, 30s or 2m) (default 0s)
   -w, --wait-timeout duration   Time duration to wait for individual machines to transition states and become stopped.
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

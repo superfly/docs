@@ -29,16 +29,16 @@ fly wireguard create [org] [region] [name] [file] [flags]
 ## Options
 
 ```
-  -h, --help             help for create
-      --network string   Custom network name
-      --preshared-key    Give the peer a WireGuard preshared key, written to the configuration as PresharedKey (default true)
+  -h, --help[=true|false]            help for create
+      --network string               Custom network name
+      --preshared-key[=true|false]   Give the peer a WireGuard preshared key, written to the configuration as PresharedKey (default true)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

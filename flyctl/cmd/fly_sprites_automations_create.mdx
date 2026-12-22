@@ -29,27 +29,27 @@ fly sprites automations create [flags] [sprite-name] <automation> [-- <command>.
 ## Options
 
 ```
-      --after string       What happens to the sprite after an exec run: none, sleep_if_woken or sleep
-      --argv string        Command to run, as a JSON array such as '["make","backup"]', instead of one after --
-      --cron string        Five-field cron schedule, such as '*/15 * * * *'
-      --exec               Run the command after -- in the sprite on schedule
-  -f, --file string        JSON file with the definition, or - for standard input, instead of the flags above
-  -h, --help               help for create
-  -j, --json               JSON output
-  -o, --org string         The target Fly.io organization
-      --paused             Save the automation paused; resume it with 'fly sprites automations resume'
-  -s, --sprite string      The target sprite. Defaults to the one set with 'fly sprites use'
-      --timeout duration   How long the sprite stays awake (--wake) or the command may run (--exec), 1s to 24h
-      --timezone string    IANA time zone the schedule follows, such as America/New_York (default UTC); needs --cron
-      --wake               Wake the sprite on schedule
-  -y, --yes                Accepted for consistency; this command has no confirmation to skip
+      --after string          What happens to the sprite after an exec run: none, sleep_if_woken or sleep
+      --argv string           Command to run, as a JSON array such as '["make","backup"]', instead of one after --
+      --cron string           Five-field cron schedule, such as '*/15 * * * *'
+      --exec[=true|false]     Run the command after -- in the sprite on schedule
+  -f, --file string           JSON file with the definition, or - for standard input, instead of the flags above
+  -h, --help[=true|false]     help for create
+  -j, --json[=true|false]     JSON output
+  -o, --org string            The target Fly.io organization
+      --paused[=true|false]   Save the automation paused; resume it with 'fly sprites automations resume'
+  -s, --sprite string         The target sprite. Defaults to the one set with 'fly sprites use'
+      --timeout duration      How long the sprite stays awake (--wake) or the command may run (--exec), 1s to 24h
+      --timezone string       IANA time zone the schedule follows, such as America/New_York (default UTC); needs --cron
+      --wake[=true|false]     Wake the sprite on schedule
+  -y, --yes[=true|false]      Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
