@@ -909,16 +909,6 @@
                                 ]
                               },
                               {
-                                "group": "fly extensions kubernetes",
-                                "root": "flyctl/cmd/fly_extensions_kubernetes",
-                                "pages": [
-                                  "flyctl/cmd/fly_extensions_kubernetes_create",
-                                  "flyctl/cmd/fly_extensions_kubernetes_destroy",
-                                  "flyctl/cmd/fly_extensions_kubernetes_list",
-                                  "flyctl/cmd/fly_extensions_kubernetes_save-kubeconfig"
-                                ]
-                              },
-                              {
                                 "group": "fly extensions sentry",
                                 "root": "flyctl/cmd/fly_extensions_sentry",
                                 "pages": [
@@ -2384,23 +2374,43 @@
     },
     {
       "source": "/flyctl/extensions-kubernetes-create/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_create"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes-destroy/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_destroy"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes-list/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_list"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes-save-kubeconfig/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_save-kubeconfig"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes"
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_create",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_destroy",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_list",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_save-kubeconfig",
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-sentry-create/",
