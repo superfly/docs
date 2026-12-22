@@ -18,18 +18,18 @@ fly postgres backup create [flags]
 ## Options
 
 ```
-  -a, --app string             Application name
-  -c, --config string          Path to application configuration file
-  -h, --help                   help for create
-  -i, --immediate-checkpoint   Forces Postgres to perform an immediate checkpoint
-  -n, --name string            Backup name
+  -a, --app string                          Application name
+  -c, --config string                       Path to application configuration file
+  -h, --help[=true|false]                   help for create
+  -i, --immediate-checkpoint[=true|false]   Forces Postgres to perform an immediate checkpoint
+  -n, --name string                         Backup name
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

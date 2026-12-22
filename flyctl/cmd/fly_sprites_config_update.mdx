@@ -36,32 +36,33 @@ fly sprites config update [flags] [sprite-name]
 ## Options
 
 ```
-      --auto-idle                     Stop the sprite when it has been idle for --idle-timeout (the default)
-      --clear-labels                  Remove the sprite's labels, keeping only those --label adds
-      --clear-required-labels         Remove the labels a token must allow to reach the sprite
-      --external-group-id string      Your own identifier for grouping sprites
-  -h, --help                          help for update
-      --idle-timeout duration         How long the sprite stays running once idle, from 10s to 24h
-  -j, --json                          JSON output
-      --label stringArray             Label to add to the sprite (can be repeated)
-      --max-cpus int                  Number of vCPUs the sprite can use
-      --max-disk-gb float             Size of the sprite's root filesystem, in GiB. It can grow but not shrink
-      --max-ram-gb float              Memory the sprite can use, in GiB
-      --no-auto-idle                  Keep the sprite running when idle, until it is stopped
-  -o, --org string                    The target Fly.io organization
-      --private-access string         Who can reach a private sprite URL: "admins" or "org_users"
-      --private-service stringArray   Make a named HTTP service's URL private (controlled by --private-access; can be repeated)
-      --public-service stringArray    Make a named HTTP service's URL public (can be repeated)
-      --required-label stringArray    Label a token must allow to reach the sprite, replacing the current ones (can be repeated)
-  -s, --sprite string                 The target sprite. Defaults to the one set with 'fly sprites use'
-      --url-auth string               URL authentication: "public" or "sprite"
+      --auto-idle[=true|false]               Stop the sprite when it has been idle for --idle-timeout (the default)
+      --clear-labels[=true|false]            Remove the sprite's labels, keeping only those --label adds
+      --clear-required-labels[=true|false]   Remove the labels a token must allow to reach the sprite
+      --external-group-id string             Your own identifier for grouping sprites
+  -h, --help[=true|false]                    help for update
+      --idle-timeout duration                How long the sprite stays running once idle, from 10s to 24h
+  -j, --json[=true|false]                    JSON output
+      --label stringArray                    Label to add to the sprite (can be repeated)
+      --max-cpus int                         Number of vCPUs the sprite can use
+      --max-disk-gb float                    Size of the sprite's root filesystem, in GiB. It can grow but not shrink
+      --max-ram-gb float                     Memory the sprite can use, in GiB
+      --no-auto-idle[=true|false]            Keep the sprite running when idle, until it is stopped
+  -o, --org string                           The target Fly.io organization
+      --private-access string                Who can reach a private sprite URL: "admins" or "org_users"
+      --private-service stringArray          Make a named HTTP service's URL private (controlled by --private-access; can be repeated)
+      --public-service stringArray           Make a named HTTP service's URL public (can be repeated)
+      --required-label stringArray           Label a token must allow to reach the sprite, replacing the current ones (can be repeated)
+  -s, --sprite string                        The target sprite. Defaults to the one set with 'fly sprites use'
+      --url-auth string                      URL authentication: "public" or "sprite"
+  -y, --yes[=true|false]                     Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

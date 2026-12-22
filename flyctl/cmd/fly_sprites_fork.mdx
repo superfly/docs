@@ -28,22 +28,22 @@ fly sprites fork [flags] [sprite-name]
 ## Options
 
 ```
-      --checkpoint string   Checkpoint to fork from, such as v3. Without it, a new checkpoint is created first
-      --ephemeral-disk      Rebuild the new sprite's disk from the checkpoint at every cold start
-  -h, --help                help for fork
-  -j, --json                JSON output
-      --name string         Name of the new sprite. Default: <sprite>-fork-<random>
-  -o, --org string          The target Fly.io organization
-  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
-      --use                 Use the new sprite in the current directory, as 'fly sprites use' does
-  -y, --yes                 Accepted for consistency; this command has no confirmation to skip
+      --checkpoint string             Checkpoint to fork from, such as v3. Without it, a new checkpoint is created first
+      --ephemeral-disk[=true|false]   Rebuild the new sprite's disk from the checkpoint at every cold start
+  -h, --help[=true|false]             help for fork
+  -j, --json[=true|false]             JSON output
+      --name string                   Name of the new sprite. Default: <sprite>-fork-<random>
+  -o, --org string                    The target Fly.io organization
+  -s, --sprite string                 The target sprite. Defaults to the one set with 'fly sprites use'
+      --use[=true|false]              Use the new sprite in the current directory, as 'fly sprites use' does
+  -y, --yes[=true|false]              Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

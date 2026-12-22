@@ -20,20 +20,20 @@ fly machine exec [machine-id] <command> [flags]
 ## Options
 
 ```
-  -a, --app string         Application name
-  -c, --config string      Path to application configuration file
-      --container string   Container to run the command in
-  -h, --help               help for exec
-  -j, --json               JSON output
-      --no-container       Run the command on the machine itself rather than in one of its containers
-      --timeout int        Timeout in seconds
+  -a, --app string                  Application name
+  -c, --config string               Path to application configuration file
+      --container string            Container to run the command in
+  -h, --help[=true|false]           help for exec
+  -j, --json[=true|false]           JSON output
+      --no-container[=true|false]   Run the command on the machine itself rather than in one of its containers
+      --timeout duration            Command timeout (whole seconds, e.g. 30, 30s or 2m) (default 0s)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

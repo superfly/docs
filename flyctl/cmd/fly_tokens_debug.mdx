@@ -10,6 +10,14 @@ The token to decode is the one fly is using, normally passed with `-t`
 or `FLY_API_TOKEN`. See https://github.com/superfly/macaroon for details
 on Fly.io macaroon tokens.
 
+Pipe a complete FlyV1 token to `fly tokens debug --check-stdin` to check
+its format locally. This reads only stdin and ignores surrounding whitespace.
+It exits silently with status 0 if every segment decodes, or prints an error
+and exits with a nonzero status on failure.
+
+This check cannot detect expiration, revocation, insufficient scope, or a
+missing segment if the remaining segments still decode.
+
 ## Usage
 ```
 fly tokens debug [flags]
@@ -17,14 +25,15 @@ fly tokens debug [flags]
 ## Options
 
 ```
-  -h, --help   help for debug
+      --check-stdin[=true|false]   Check the format of a FlyV1 token from stdin without printing it
+  -h, --help[=true|false]          help for debug
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

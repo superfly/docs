@@ -21,6 +21,14 @@ its machines restart to pick them up; if the app hasn't been deployed
 yet, they take effect on its first deploy. If any of those secrets
 already exist, none are set. The credentials are always printed.
 
+Pass `--no-default-permissions` to request a key without Tigris's
+default permissions to list and create buckets or manage keys and
+policies. Bucket ownership, roles, and policies can still grant access.
+
+Keys can remain active after a failed create or a bucket deletion.
+To review them, run `fly storage dashboard --org \<org>` and open
+Access Keys.
+
 To add a shadow bucket, pass all five of `--shadow-access-key`,
 `--shadow-secret-key`, `--shadow-region`, `--shadow-name` and
 `--shadow-endpoint`.
@@ -32,26 +40,27 @@ fly storage create [flags]
 ## Options
 
 ```
-  -a, --app string                 Application name
-  -c, --config string              Path to application configuration file
-  -h, --help                       help for create
-  -n, --name string                The name of your bucket
-  -o, --org string                 The target Fly.io organization
-  -p, --public                     Objects in the bucket should be publicly accessible
-      --shadow-access-key string   Shadow bucket access key
-      --shadow-endpoint string     Shadow bucket endpoint
-      --shadow-name string         Shadow bucket name
-      --shadow-region string       Shadow bucket region
-      --shadow-secret-key string   Shadow bucket secret key
-      --shadow-write-through       Write objects through to the shadow bucket
-  -y, --yes                        Accept all confirmations (also --auto-confirm)
+  -a, --app string                            Application name
+  -c, --config string                         Path to application configuration file
+  -h, --help[=true|false]                     help for create
+  -n, --name string                           The name of your bucket
+      --no-default-permissions[=true|false]   Request an access key without Tigris's default organization permissions
+  -o, --org string                            The target Fly.io organization
+  -p, --public[=true|false]                   Objects in the bucket should be publicly accessible
+      --shadow-access-key string              Shadow bucket access key
+      --shadow-endpoint string                Shadow bucket endpoint
+      --shadow-name string                    Shadow bucket name
+      --shadow-region string                  Shadow bucket region
+      --shadow-secret-key string              Shadow bucket secret key
+      --shadow-write-through[=true|false]     Write objects through to the shadow bucket
+  -y, --yes[=true|false]                      Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

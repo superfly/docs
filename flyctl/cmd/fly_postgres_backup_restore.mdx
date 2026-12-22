@@ -22,20 +22,20 @@ fly postgres backup restore <destination-app-name> [flags]
 ## Options
 
 ```
-  -a, --app string                   Application name
-  -c, --config string                Path to application configuration file
-  -h, --help                         help for restore
-      --image-ref string             Specify a non-default base image for the restored Postgres app
-      --restore-target-inclusive     Set to true to stop recovery after the specified time, or false to stop before it (default true)
-      --restore-target-name string   ID or alias of backup to restore.
-      --restore-target-time string   RFC3339-formatted timestamp up to which recovery will proceed. Example: 2021-07-16T12:34:56Z
+  -a, --app string                              Application name
+  -c, --config string                           Path to application configuration file
+  -h, --help[=true|false]                       help for restore
+      --image-ref string                        Specify a non-default base image for the restored Postgres app
+      --restore-target-inclusive[=true|false]   Set to true to stop recovery after the specified time, or false to stop before it (default true)
+      --restore-target-name string              ID or alias of backup to restore.
+      --restore-target-time string              RFC3339-formatted timestamp up to which recovery will proceed. Example: 2021-07-16T12:34:56Z
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

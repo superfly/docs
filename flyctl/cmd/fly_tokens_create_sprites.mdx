@@ -50,24 +50,24 @@ fly tokens create sprites [flags]
 ## Options
 
 ```
-  -x, --expiry duration         The duration that the token will be valid, at most a year. Defaults to until revoked
-  -h, --help                    help for sprites
-  -j, --json                    JSON output
-      --label stringArray       Allow only Sprites with this label. Can be repeated
-      --max-sprites int         The most Sprites the token may create
-  -n, --name string             Token name (default "flyctl Sprites token")
-      --name-prefix string      Allow only Sprites whose names start with this prefix
-  -o, --org string              The target Fly.io organization
-      --privilege stringArray   Allow only this privilege (service.proxy, usage.read, sprite.full_access). Can be repeated
-      --read-only               Allow only reading Sprites and the organization
-      --sprite stringArray      Allow only this Sprite, as NAME or NAME=ACTION[,ACTION...]. Can be repeated
+  -x, --expiry duration          The duration that the token will be valid, at most a year. Defaults to until revoked
+  -h, --help[=true|false]        help for sprites
+  -j, --json[=true|false]        JSON output
+      --label stringArray        Allow only Sprites with this label. Can be repeated
+      --max-sprites int          The most Sprites the token may create
+  -n, --name string              Token name (default "flyctl Sprites token")
+      --name-prefix string       Allow only Sprites whose names start with this prefix
+  -o, --org string               The target Fly.io organization
+      --privilege stringArray    Allow only this privilege (service.proxy, usage.read, sprite.full_access). Can be repeated
+      --read-only[=true|false]   Allow only reading Sprites and the organization
+      --sprite stringArray       Allow only this Sprite, as NAME or NAME=ACTION[,ACTION...]. Can be repeated
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

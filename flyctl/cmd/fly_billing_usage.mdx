@@ -45,22 +45,22 @@ fly billing usage [flags]
 ## Options
 
 ```
-  -a, --app string       Only this app
-      --by string        Group by service (each with its products), app or sprite (default "service")
-      --from string      The first day, YYYY-MM-DD in UTC, from the 1st of the month 3 months ago (default: the 1st of --to's month)
-  -h, --help             help for usage
-  -j, --json             JSON output
-  -o, --org string       The target Fly.io organization
-      --service string   Only one service: apps, sprites or other
-      --sprite string    Only this Sprite, by the name as --by sprite shows it
-      --to string        The last day, YYYY-MM-DD in UTC, at most 35 days after --from (default: today)
+  -a, --app string          Only this app
+      --by string           Group by service (each with its products), app or sprite (default "service")
+      --from string         The first day, YYYY-MM-DD in UTC, from the 1st of the month 3 months ago (default: the 1st of --to's month)
+  -h, --help[=true|false]   help for usage
+  -j, --json[=true|false]   JSON output
+  -o, --org string          The target Fly.io organization
+      --service string      Only one service: apps, sprites or other
+      --sprite string       Only this Sprite, by the name as --by sprite shows it
+      --to string           The last day, YYYY-MM-DD in UTC, at most 35 days after --from (default: today)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

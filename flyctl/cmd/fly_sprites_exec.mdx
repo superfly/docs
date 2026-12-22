@@ -52,25 +52,25 @@ fly sprites exec [flags] -- <command> [args...]
 ## Options
 
 ```
-      --dir string         Working directory for the command
-  -e, --env stringArray    Environment variable as KEY=value (can be repeated)
-      --file stringArray   Upload a local file before running, as source:dest (can be repeated)
-  -h, --help               help for exec
-      --http-post          Use an HTTP POST request instead of a WebSocket (without --tty)
-      --no-port-forward    Do not forward ports opened by the command to localhost
-      --no-stdin           Do not read or forward stdin (without --tty)
-  -o, --org string         The target Fly.io organization
-  -s, --sprite string      The target sprite. Defaults to the one set with 'fly sprites use'
-      --stdin              Read and forward stdin (without --tty)
-      --timeout duration   Stop the command after it has run this long, such as 30s or 10m
-      --tty                Allocate a pseudo-terminal
+      --dir string                     Working directory for the command
+  -e, --env stringArray                Environment variable as KEY=value (can be repeated)
+      --file stringArray               Upload a local file before running, as source:dest (can be repeated)
+  -h, --help[=true|false]              help for exec
+      --http-post[=true|false]         Use an HTTP POST request instead of a WebSocket (without --tty)
+      --no-port-forward[=true|false]   Do not forward ports opened by the command to localhost
+      --no-stdin[=true|false]          Do not read or forward stdin (without --tty)
+  -o, --org string                     The target Fly.io organization
+  -s, --sprite string                  The target sprite. Defaults to the one set with 'fly sprites use'
+      --stdin[=true|false]             Read and forward stdin (without --tty)
+      --timeout duration               Stop the command after it has run this long, such as 30s or 10m
+      --tty[=true|false]               Allocate a pseudo-terminal
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

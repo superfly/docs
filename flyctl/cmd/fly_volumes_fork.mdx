@@ -20,26 +20,26 @@ fly volumes fork <volume id> [flags]
 ## Options
 
 ```
-  -a, --app string                  Application name
-  -c, --config string               Path to application configuration file
-  -h, --help                        help for fork
-      --host-dedication-id string   The dedication id of the reserved hosts for your organization (if any)
-  -j, --json                        JSON output
-  -n, --name string                 The name of the new volume
-  -r, --region string               The target region. By default, the new volume will be created in the source volume's region.
-      --require-unique-zone         Place the volume in a separate hardware zone from existing volumes. This is the default. (default true)
-      --unique-zone-app-wide        Checks all volumes in app for unique zone handling, instead of only volumes with the same name (which is the default)
-      --vm-cpu-kind string          The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
-      --vm-cpus int                 Number of CPUs (also --cpus)
-      --vm-memory string            Memory (in megabytes) to attribute to the VM (also --memory)
-      --vm-size string              The VM size to set machines to. See "fly platform vm-sizes" for valid values
+  -a, --app string                          Application name
+  -c, --config string                       Path to application configuration file
+  -h, --help[=true|false]                   help for fork
+      --host-dedication-id string           The dedication id of the reserved hosts for your organization (if any)
+  -j, --json[=true|false]                   JSON output
+  -n, --name string                         The name of the new volume
+  -r, --region string                       The target region. By default, the new volume will be created in the source volume's region.
+      --require-unique-zone[=true|false]    Place the volume in a separate hardware zone from existing volumes. This is the default. (default true)
+      --unique-zone-app-wide[=true|false]   Checks all volumes in app for unique zone handling, instead of only volumes with the same name (which is the default)
+      --vm-cpu-kind string                  The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
+      --vm-cpus int                         Number of CPUs (also --cpus)
+      --vm-memory string                    Memory (in megabytes) to attribute to the VM (also --memory)
+      --vm-size string                      The VM size to set machines to. See "fly platform vm-sizes" for valid values
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

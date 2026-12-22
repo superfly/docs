@@ -34,19 +34,19 @@ fly skills install [flags]
 ## Options
 
 ```
-      --agent strings       Act on exactly the named agent(s) instead of detecting them; universal, amp, delta and gemini share ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity, amp, delta, gemini. Can be repeated or comma-separated.
-      --force               Overwrite files you have modified locally instead of skipping them
-  -h, --help                help for install
-      --ref string          Install from a branch, tag or commit SHA of superfly/skills. The pin is remembered by later update and status runs; pass --ref main to track main again.
-      --with-instructions   Add Fly.io guidance to supported agents' global instruction files without a separate prompt (not implied by --yes)
-  -y, --yes                 Accept all confirmations (also --auto-confirm)
+      --agent strings                    Act on exactly the named agent(s) instead of detecting them; universal, amp, delta and gemini share ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity, amp, delta, gemini. Can be repeated or comma-separated.
+      --force[=true|false]               Overwrite files you have modified locally instead of skipping them
+  -h, --help[=true|false]                help for install
+      --ref string                       Install from a branch, tag or commit SHA of superfly/skills. The pin is remembered by later update and status runs; pass --ref main to track main again.
+      --with-instructions[=true|false]   Add Fly.io guidance to supported agents' global instruction files without a separate prompt (not implied by --yes)
+  -y, --yes[=true|false]                 Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

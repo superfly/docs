@@ -20,18 +20,18 @@ fly postgres failover [flags]
 ## Options
 
 ```
-      --allow-secondary-region   Allow failover to a machine in a secondary region. This is useful when the primary region is unavailable, but the secondary region is still healthy. This is only available for flex machines.
-  -a, --app string               Application name
-  -c, --config string            Path to application configuration file
-      --force                    On Flex clusters, pass -F to repmgr standby promote. Doesn't help when there is no primary
-  -h, --help                     help for failover
+      --allow-secondary-region[=true|false]   Allow failover to a machine in a secondary region. This is useful when the primary region is unavailable, but the secondary region is still healthy. This is only available for flex machines.
+  -a, --app string                            Application name
+  -c, --config string                         Path to application configuration file
+      --force[=true|false]                    On Flex clusters, pass -F to repmgr standby promote. Doesn't help when there is no primary
+  -h, --help[=true|false]                     help for failover
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -6,6 +6,10 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_destroy
 Permanently destroy a sprite and all of its data, including its checkpoints.
 This cannot be undone.
 
+A Sprites 2 sprite is deleted in the background, and its name can't be used
+again until that finishes. --wait waits up to 2 minutes for the sprite to be
+gone, and fails if it isn't.
+
 
 ## Usage
 ```
@@ -14,18 +18,19 @@ fly sprites destroy [flags] [sprite-name]
 ## Options
 
 ```
-  -h, --help            help for destroy
-  -j, --json            JSON output
-  -o, --org string      The target Fly.io organization
-  -s, --sprite string   The target sprite. Defaults to the one set with 'fly sprites use'
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+  -h, --help[=true|false]   help for destroy
+  -j, --json[=true|false]   JSON output
+  -o, --org string          The target Fly.io organization
+  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
+      --wait[=true|false]   Wait for the sprite to be gone, so that its name can be used again
+  -y, --yes[=true|false]    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

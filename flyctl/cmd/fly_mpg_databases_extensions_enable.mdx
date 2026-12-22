@@ -29,18 +29,18 @@ fly mpg databases extensions enable <EXTENSION> [flags]
 ## Options
 
 ```
-  -c, --cluster string    Target cluster ID
-      --create-schema     Create the schema if it does not exist
-  -d, --database string   Target database within the cluster
-  -h, --help              help for enable
-      --schema string     Schema in which to create the extension (defaults to the extension's default schema on v2, or public on v1)
+  -c, --cluster string               Target cluster ID
+      --create-schema[=true|false]   Create the schema if it does not exist
+  -d, --database string              Target database within the cluster
+  -h, --help[=true|false]            help for enable
+      --schema string                Schema in which to create the extension (defaults to the extension's default schema on v2, or public on v1)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -16,26 +16,26 @@ fly sftp put <local-path> [remote-path] [flags]
 ## Options
 
 ```
-  -A, --address string         Address of VM to connect to
-  -a, --app string             Application name
-  -c, --config string          Path to application configuration file
-      --container string       Container to connect to
-  -h, --help                   help for put
-      --machine string         Run the console in the existing machine with the specified ID
-  -m, --mode string            File mode/permissions for the uploaded file (default: 0644) (default "0644")
-      --no-container           Connect to the machine itself rather than to one of its containers
-  -g, --process-group string   The target process group (also --group)
-  -q, --quiet                  Don't print progress indicators for WireGuard
-  -R, --recursive              Upload directories recursively
-  -r, --region string          The target region (see 'flyctl platform regions')
-  -s, --select                 select available instances
+  -A, --address string              Address of VM to connect to
+  -a, --app string                  Application name
+  -c, --config string               Path to application configuration file
+      --container string            Container to connect to
+  -h, --help[=true|false]           help for put
+      --machine string              Run the console in the existing machine with the specified ID
+  -m, --mode string                 File mode/permissions for the uploaded file (default: 0644) (default "0644")
+      --no-container[=true|false]   Connect to the machine itself rather than to one of its containers
+  -g, --process-group string        The target process group (also --group)
+  -q, --quiet[=true|false]          Don't print progress indicators for WireGuard
+  -R, --recursive[=true|false]      Upload directories recursively
+  -r, --region string               The target region (see 'flyctl platform regions')
+  -s, --select[=true|false]         select available instances
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

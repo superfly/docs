@@ -27,28 +27,28 @@ fly mcp add [flags]
 ## Options
 
 ```
-  -a, --app string           Application name
-      --bearer-token         Use bearer token for authentication (default true)
-      --claude               Add MCP server to the Claude client configuration
-      --config stringArray   Path to the MCP client configuration file (can be specified multiple times)
-      --cursor               Add MCP server to the Cursor client configuration
-      --flycast              Use wireguard and flycast for access
-  -h, --help                 help for add
-      --neovim               Add MCP server to the Neovim client configuration
-      --password string      Password to authenticate with
-      --server string        Name to use for the MCP server in the MCP client configuration
-      --url string           URL of the MCP wrapper server
-      --user string          User to authenticate with
-      --vscode               Add MCP server to the VS Code client configuration
-      --windsurf             Add MCP server to the Windsurf client configuration
-      --zed                  Add MCP server to the Zed client configuration
+  -a, --app string                  Application name
+      --bearer-token[=true|false]   Use bearer token for authentication (default true)
+      --claude[=true|false]         Add MCP server to the Claude client configuration
+      --config stringArray          Path to the MCP client configuration file (can be specified multiple times)
+      --cursor[=true|false]         Add MCP server to the Cursor client configuration
+      --flycast[=true|false]        Use wireguard and flycast for access
+  -h, --help[=true|false]           help for add
+      --neovim[=true|false]         Add MCP server to the Neovim client configuration
+      --password string             Password to authenticate with
+      --server string               Name to use for the MCP server in the MCP client configuration
+      --url string                  URL of the MCP wrapper server
+      --user string                 User to authenticate with
+      --vscode[=true|false]         Add MCP server to the VS Code client configuration
+      --windsurf[=true|false]       Add MCP server to the Windsurf client configuration
+      --zed[=true|false]            Add MCP server to the Zed client configuration
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -97,23 +97,23 @@ fly setup agent [flags]
 ## Options
 
 ```
-      --agent strings       Act on exactly the named agent(s) instead of detecting them; universal, amp, delta and gemini share ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity, amp, delta, gemini. Can be repeated or comma-separated.
-      --force               Repair a fly MCP entry whose type, URL, tools, or enabled state does not match. Extra keys such as headers are kept
-  -h, --help                help for agent
-  -j, --json                JSON output
-      --skip-login          Do not prompt to log in or sign up
-      --skip-mcp            Do not write MCP configuration
-      --skip-skills         Do not install Fly agent skills
-      --with-instructions   Add Fly.io guidance to supported agents' global instruction files without a separate prompt (not implied by --yes)
-      --with-mcp            Configure Fly MCP for Amp and Gemini CLI without a separate prompt (not implied by --yes)
-  -y, --yes                 Accept all confirmations (also --auto-confirm)
+      --agent strings                    Act on exactly the named agent(s) instead of detecting them; universal, amp, delta and gemini share ~/.agents/skills. One of: universal, claude-code, codex, cursor, opencode, copilot, factory-droid, pi, antigravity, amp, delta, gemini. Can be repeated or comma-separated.
+      --force[=true|false]               Repair a fly MCP entry whose type, URL, tools, or enabled state does not match. Extra keys such as headers are kept
+  -h, --help[=true|false]                help for agent
+  -j, --json[=true|false]                JSON output
+      --skip-login[=true|false]          Do not prompt to log in or sign up
+      --skip-mcp[=true|false]            Do not write MCP configuration
+      --skip-skills[=true|false]         Do not install Fly agent skills
+      --with-instructions[=true|false]   Add Fly.io guidance to supported agents' global instruction files without a separate prompt (not implied by --yes)
+      --with-mcp[=true|false]            Configure Fly MCP for Amp and Gemini CLI without a separate prompt (not implied by --yes)
+  -y, --yes[=true|false]                 Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

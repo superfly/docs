@@ -34,33 +34,34 @@ fly sprites create [flags] [sprite-name]
 ## Options
 
 ```
-      --ephemeral-disk               Rebuild the sprite's disk from its image at every cold start. A sprite with one has no checkpoints
-      --external-group-id string     Your own identifier for grouping sprites
-  -h, --help                         help for create
-      --idle-timeout duration        How long the sprite stays running once idle, from 10s to 24h
-      --image string                 Container image to build the sprite from, with an explicit tag other than latest, or a digest
-      --image-auth string            Registry credentials for --image, as base64(username:token)
-      --image-auth-from-docker       Read registry credentials for --image from the Docker config (~/.docker/config.json)
-      --init string                  What runs as the sprite's init: "auto", "systemd" or "none"
-  -j, --json                         JSON output
-      --label stringArray            Label to add to the sprite (can be repeated)
-      --max-cpus int                 Number of vCPUs the sprite can use
-      --max-disk-gb float            Size of the sprite's root filesystem, in GiB. It can grow but not shrink
-      --max-ram-gb float             Memory the sprite can use, in GiB
-      --no-auto-idle                 Keep the sprite running when idle, until it is stopped
-      --no-start                     Create the sprite without starting it
-  -o, --org string                   The target Fly.io organization
-      --required-label stringArray   Label a token must allow to reach the sprite (can be repeated)
-      --service stringArray          Service to declare, as NAME:PORT or NAME:PORT:http|tcp (can be repeated)
-      --skip-console                 Exit after creating the sprite instead of opening a console
-  -s, --sprite string                The target sprite. Defaults to the one set with 'fly sprites use'
+      --ephemeral-disk[=true|false]           Rebuild the sprite's disk from its image at every cold start. A sprite with one has no checkpoints
+      --external-group-id string              Your own identifier for grouping sprites
+  -h, --help[=true|false]                     help for create
+      --idle-timeout duration                 How long the sprite stays running once idle, from 10s to 24h
+      --image string                          Container image to build the sprite from, with an explicit tag other than latest, or a digest
+      --image-auth string                     Registry credentials for --image, as base64(username:token)
+      --image-auth-from-docker[=true|false]   Read registry credentials for --image from the Docker config (~/.docker/config.json)
+      --init string                           What runs as the sprite's init: "auto", "systemd" or "none"
+  -j, --json[=true|false]                     JSON output
+      --label stringArray                     Label to add to the sprite (can be repeated)
+      --max-cpus int                          Number of vCPUs the sprite can use
+      --max-disk-gb float                     Size of the sprite's root filesystem, in GiB. It can grow but not shrink
+      --max-ram-gb float                      Memory the sprite can use, in GiB
+      --no-auto-idle[=true|false]             Keep the sprite running when idle, until it is stopped
+      --no-start[=true|false]                 Create the sprite without starting it
+  -o, --org string                            The target Fly.io organization
+      --required-label stringArray            Label a token must allow to reach the sprite (can be repeated)
+      --service stringArray                   Service to declare, as NAME:PORT or NAME:PORT:http|tcp (can be repeated)
+      --skip-console[=true|false]             Exit after creating the sprite instead of opening a console
+  -s, --sprite string                         The target sprite. Defaults to the one set with 'fly sprites use'
+  -y, --yes[=true|false]                      Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

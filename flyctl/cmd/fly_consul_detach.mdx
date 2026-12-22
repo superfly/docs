@@ -19,16 +19,16 @@ fly consul detach [flags]
 ```
   -a, --app string             Application name
   -c, --config string          Path to application configuration file
-  -h, --help                   help for detach
+  -h, --help[=true|false]      help for detach
       --variable-name string   The secret name that will be removed from the app. (default "FLY_CONSUL_URL")
-  -y, --yes                    Accepted for consistency; this command has no confirmation to skip
+  -y, --yes[=true|false]       Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

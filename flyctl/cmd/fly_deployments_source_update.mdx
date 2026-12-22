@@ -28,21 +28,21 @@ fly deployments source update [flags]
 
 ```
   -a, --app string                 Application name
-      --auto-deploy                Deploy on every push to the branch. --auto-deploy=false turns it off
+      --auto-deploy[=true|false]   Deploy on every push to the branch. --auto-deploy=false turns it off
       --branch string              The branch to deploy (default: the repository's default branch)
   -c, --config string              Path to application configuration file
       --config-path string         The path of fly.toml in the repository, from the working directory (default: fly.toml)
-  -h, --help                       help for update
-  -j, --json                       JSON output
+  -h, --help[=true|false]          help for update
+  -j, --json[=true|false]          JSON output
       --working-directory string   The app's directory in the repository (default: the top one)
-  -y, --yes                        Accepted for consistency; this command has no confirmation to skip
+  -y, --yes[=true|false]           Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -28,20 +28,20 @@ fly deployments create [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for create
-  -j, --json            JSON output
-      --ref string      The branch or full commit SHA to deploy (default: the branch in the repository settings)
-      --replace         Stop the running deployment, if there is one
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+  -a, --app string             Application name
+  -c, --config string          Path to application configuration file
+  -h, --help[=true|false]      help for create
+  -j, --json[=true|false]      JSON output
+      --ref string             The branch or full commit SHA to deploy (default: the branch in the repository settings)
+      --replace[=true|false]   Stop the running deployment, if there is one
+  -y, --yes[=true|false]       Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
