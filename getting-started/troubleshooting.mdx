@@ -170,6 +170,14 @@ failed to get manifest
 
 The image hasn't propagated to the registry yet. This happens with two-stage deploys (build + push in one command, deploy in another). Wait about a minute between stages, or retry.
 
+If CI reports `machine 1234567890abcd exited with non-zero status of 1` while running the release command, copy that Machine ID from the deploy output. The release command ran in that temporary Machine. Check the application or migration error in its logs.
+
+```sh
+fly logs -a my-app --machine 1234567890abcd --no-tail
+```
+
+If the workflow's deploy token can't read logs, open the **Monitoring** link printed in the warning while signed in to the Fly.io dashboard with access to the app. You can also open the app's **Monitoring** page and filter by the release Machine ID. Check these logs before changing the release command or retrying.
+
 ### Container registry rate limits
 
 ```
