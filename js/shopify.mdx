@@ -1,58 +1,164 @@
 ---
 title: Deploy a Shopify App
 sidebarTitle: Shopify
-description: "Deploy and host a Shopify app on Fly.io. fly launch reads your Shopify app config, sets secrets and env vars, and deploys it in one command."
+description: "Deploy and host a Shopify app on Fly.io: fly launch sets your Shopify secrets and env vars, keeps sessions on a volume, and points your app's URLs at Fly."
 source_url: https://fly.io/docs/js/shopify/
 ---
 
-Deploy and host your Shopify app on Fly.io. `fly launch` has built-in support for [Shopify apps](https://shopify.dev/docs/apps/build): simply [scaffold](https://shopify.dev/docs/apps/build/scaffold-app), [build](https://shopify.dev/docs/apps/build/build?framework=remix), and [launch](https://fly.io/shopify).
+Deploy and host your [Shopify app](https://shopify.dev/docs/apps/build) on Fly.io. `fly launch` has built-in support for apps made from Shopify's template: [scaffold](https://shopify.dev/docs/apps/build/scaffold-app) an app, then launch it.
 
-Check out a video from Shopify running through the deploy process [here](https://x.com/i/status/1892986447788966011).
-
-To see this in action, [Scaffold an app](https://shopify.dev/docs/apps/build/scaffold-app) and immediately proceed to fly launch:
-
-```
+```cmd
 shopify app init
-cd app
+cd my-app
 fly launch
 ```
 
-(substitute the name you gave to your app for `app` in the `cd` line above)
+Substitute the name you gave your app for `my-app`.
 
-## Configuration
+Check out a [video from Shopify](https://x.com/i/status/1892986447788966011) running through the deploy process.
 
-`fly launch` parses the output of [shopify app env show](https://shopify.dev/docs/api/shopify-cli/app/app-env-show).
+## Use a separate app for production
 
-The value of `SHOPIFY_API_SECRET` will be set as a [fly secret](/apps/secrets).  The remainder will be placed into your `fly.toml`:
+`fly launch` points the Shopify app in your config file at Fly.io and releases a new version of it. If that's the app you use with `shopify app dev`, your development app now points at Fly.io, and the next `shopify app dev` can point it back at a tunnel.
 
-```toml
-[env]
-  PORT = '3000'
-  SCOPES = 'write_products'
-  SHOPIFY_API_KEY = '…'
-  SHOPIFY_APP_URL = 'https://….fly.dev'
+Shopify recommends a [separate app for production](https://shopify.dev/docs/apps/launch/deployment). Create one, and a config file for it, before you launch:
+
+```cmd
+shopify app config link
 ```
 
-<Note>
-If you're using the Fly dashboard UI to launch your app directly from GitHub, you'll need to manually update the auto-generated `fly.toml` with these Shopify-related environment variables after the deployment completes.
-</Note>
+This creates a file such as `shopify.app.production.toml` next to `shopify.app.toml`. When there is more than one config file, `fly launch` asks which one to use. Pick the production one.
+
+## What fly launch does
+
+When your project has a `shopify.app.toml`, `fly launch`:
+
+* Keeps the template's `Dockerfile` and adds `dbsetup.js`, which runs your database migrations and puts the SQLite database on a [volume](/volumes) before your app starts.
+* Creates a volume named `data`, mounted at `/data`.
+* Runs [`shopify app env show`](https://shopify.dev/docs/api/shopify-cli/app/app-env-show), sets `SHOPIFY_API_SECRET` as a [secret](/apps/secrets), and puts the rest in your `fly.toml`:
+
+  ```toml
+  [env]
+    PORT = 3000
+    SHOPIFY_APP_URL = "https://my-app.fly.dev"
+    SHOPIFY_API_KEY = "…"
+    SCOPES = "write_products"
+  ```
+
+* Sets `application_url` and `redirect_urls` in your Shopify config file to your `fly.dev` address, and runs `shopify app deploy` to release them to Shopify.
+
+If your `fly.toml` already has an `[env]` section, `fly launch` leaves it alone and doesn't add these variables.
+
+## Set it up yourself
+
+Some launches skip the Shopify setup: launching from the Fly.io dashboard or GitHub, an existing `[env]` section, or a coding agent or CI job running `fly launch` in a project with more than one Shopify config file. In those cases, set it up yourself:
+
+1. Get your app's credentials:
+
+   ```cmd
+   shopify app env show --config shopify.app.production.toml
+   ```
+
+2. Set the secret, using the value from the previous step:
+
+   ```cmd
+   fly secrets set SHOPIFY_API_SECRET=<value>
+   ```
+
+3. Add `SHOPIFY_API_KEY`, `SCOPES`, `SHOPIFY_APP_URL` (`https://<your-app>.fly.dev`) and `PORT = 3000` to the `[env]` section of your `fly.toml`. The template's `Dockerfile` already sets `NODE_ENV=production`. If you use your own `Dockerfile`, set it too.
+4. In your Shopify config file, set `application_url` to your app's URL and add `https://<your-app>.fly.dev/auth/callback` to `redirect_urls`, then release the change:
+
+   ```cmd
+   shopify app deploy --config shopify.app.production.toml
+   ```
+
+Do the same in step 4 when you add a [custom domain](/networking/custom-domain), and also update `SHOPIFY_APP_URL`.
+
+## Keep your sessions
+
+Shopify's template stores sessions in SQLite. A Machine's root file system is reset every time it stops or is deployed, so the database file has to be on a volume. Otherwise merchants' sessions are lost and they get errors or have to authorize the app again.
+
+To check, list the volume and the template's database location:
+
+```cmd
+fly ssh console -C "ls -la /data /app/prisma"
+```
+
+The database is on the volume when `/data` has a `dev.sqlite` file and `/app/prisma/dev.sqlite` is a link to it (`dev.sqlite -> /data/dev.sqlite`).
+
+If `/app/prisma/dev.sqlite` is a regular file, the database is on the root file system. Apps made from Shopify's current template can be set up this way. To fix it:
+
+1. In `dbsetup.js`, change `path.resolve('/dev.sqlite')` to `path.resolve('prisma/dev.sqlite')`.
+2. Add these lines to `.dockerignore`, so a local database from `shopify app dev` isn't copied into the image:
+
+   ```
+   prisma/dev.sqlite
+   prisma/dev.sqlite-journal
+   ```
+
+3. Run `fly deploy`.
+
+Sessions stored before this deploy aren't moved to the volume.
+
+If `/data` doesn't exist, your app has no volume. See [Prisma with SQLite](/js/prisma/sqlite) to add one.
+
+SQLite on a volume runs on a single Machine, so your app is briefly unavailable during deploys, usually for a few hundred milliseconds. To run more than one Machine, or avoid that pause, use [Managed Postgres](/postgres): change `provider` to `postgresql` and `url` to `env("DATABASE_URL")` in `prisma/schema.prisma`, create new migrations for PostgreSQL, and [attach a cluster](/postgres/create-and-connect) to your app, which sets `DATABASE_URL`. See [Prisma with PostgreSQL](/js/prisma/postgres) for details.
+
+## Allow your IP addresses in Shopify
+
+Shopify requires apps to [list the IP addresses they call the Admin API from](https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist). Public apps need an allowlist now, and custom apps installed on stores outside your organization need one by January 1, 2027. See [Shopify's changelog](https://shopify.dev/changelog) for the current deadlines.
+
+The addresses your Machines connect from change over time, so allocate [static egress IPs](/networking/egress-ips) for your app, one pair in each region your app runs in:
+
+```cmd
+fly ips allocate-egress --app <your-app> -r <region>
+fly ips list --app <your-app>
+```
+
+Then add the addresses to your app in Shopify:
+
+1. In the Dev Dashboard, open your app, click **Settings**, then **Manage** next to **IP allowlist**.
+2. Add the egress IPv4 and IPv6 addresses from `fly ips list` under **IP addresses or CIDR ranges**. Add both: Machines can connect to Shopify over either.
+3. Click **Run test**, then turn on **Enforce IP allowlist** and save.
+
+When you add a region, allocate egress IPs there and add them to the allowlist before you start Machines in it. A new Machine can take a moment to start using the static egress IPs, so its first Admin API calls can be rejected, especially during [bluegreen deploys](/launch/deploy#deployment-strategy). See the [egress IP caveats](/networking/egress-ips#caveats). Use addresses rather than an ASN: Fly.io's outbound addresses can come from more than one network, and an ASN also covers everyone else on it.
 
 ## Scaling
 
-By default, all Machines will automatically be configured to stop when not in use, and restart on the next request; this is fine for development purposes, but for production you will need to adjust this to meet [Shopify performance requirements](https://shopify.dev/docs/apps/launch/built-for-shopify/requirements#performance).
+By default, Machines stop when they aren't handling requests and start again on the next one. That's fine for development, but production apps have to meet [Shopify's performance requirements](https://shopify.dev/docs/apps/launch/built-for-shopify/requirements#performance), and webhooks, checkout and carrier-service callbacks have short timeouts.
 
-Depending on your requirements:
+* Set `min_machines_running = 1` in the [`http_service` section](/reference/configuration#the-http_service-section) of your `fly.toml` so there's always a running Machine to answer Shopify.
+* Or set `auto_stop_machines = "off"` to keep all your Machines running.
+* [Suspend](/reference/suspend-resume) resumes Machines faster than a cold start. After a resume the clock can lag by a few seconds, which can cause the `"nbf" claim timestamp check failed` error below.
 
-* [suspend](https://community.fly.io/t/autosuspend-is-here-machine-suspension-is-enabled-everywhere/20942) can generally reduce startup time from hundreds of milliseconds to a single digit number of milliseconds.  Some applications may experience time skew issues, and there are other limits, so this is not the default.
-* Setting `min_machines_running` to 1 in the [http service section](/reference/configuration#the-http_service-section) of your `fly.toml` can make sure that there always is a started machine to process requests.
-* setting `auto_stop_machines` to `off` in the [http service section](/reference/configuration#the-http_service-section) will prevent your Machines from being stopped all together.
+You can also [scale Machine CPU and RAM](/launch/scale-machine) and [scale the number of Machines](/launch/scale-count). More than one Machine needs a database other than SQLite (see [Keep your sessions](#keep-your-sessions)).
 
-You can also [Scale Machine CPU and RAM](/launch/scale-machine), and  [Scale the number of Machines](/launch/scale-count).
+## Troubleshooting
 
-## Database
+### Merchants have to authorize the app again after a deploy
 
-Shopify's template starts you off with SQLite using Prisma.  Of particular note:
-  * By virtue of only running on a single Machine, SQLlite3 apps will experience brief unavailability during deploys. For a typical application without any new migrations, this will be on the order of a few hundred milliseconds.
-  * For PostgreSQL applications without any volumes, [rolling deploys](/launch/deploy#deployment-strategy) are the default, avoiding any downtime.
+The session database isn't on a volume. See [Keep your sessions](#keep-your-sessions).
 
-Additional information is available on [deploying Prisma apps on Fly.io](./prisma/).
+### The redirect_uri is not whitelisted
+
+Your app's URL isn't in `redirect_urls` in your Shopify config file, or the change wasn't released. Follow step 4 in [Set it up yourself](#set-it-up-yourself).
+
+### The app points at a tunnel again after shopify app dev
+
+`shopify app dev` updated the URLs of the app it runs. Use a [separate app for production](#use-a-separate-app-for-production).
+
+### The app shows a blank page or a 502 error
+
+Check that the app listens on port `3000` on `0.0.0.0`, and that `internal_port` in your `fly.toml` matches `PORT`. See [Troubleshoot your deployment](/getting-started/troubleshooting).
+
+### npm ci fails during the build
+
+Shopify's template lists `package-lock.json` in `.gitignore`, but its `Dockerfile` runs `npm ci`, which needs it. Deploys from your machine include the file. Deploys from a Git checkout, such as GitHub Actions, don't. Remove `package-lock.json` from `.gitignore` and commit it.
+
+### "nbf" claim timestamp check failed
+
+The clock on the Machine is behind Shopify's. If you use suspend, switch `auto_stop_machines` to `"stop"`.
+
+### The app deployed without its Shopify settings
+
+If `SHOPIFY_API_KEY` is missing from your `fly.toml` or `SHOPIFY_API_SECRET` from `fly secrets list`, `fly launch` skipped the Shopify setup. This happens when it finds more than one Shopify config file and can't ask which one to use, as when a coding agent runs it or you pass `--yes`. Run `fly launch` in a terminal without `--yes`, or [set it up yourself](#set-it-up-yourself).
