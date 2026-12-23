@@ -7,6 +7,7 @@ Source for the Fly.io docs at https://docs.fly.io, built with Mintlify.
 - Pages are MDX (`.mdx`) with a `title` in the frontmatter. Most also set `description` and `source_url`; copy them from a neighbouring page.
 - Navigation and redirects live in `docs.json`. Add a nav entry for a new page, and a `redirects` entry when you move or delete one.
 - Internal links are root-relative with no `/docs` prefix: `/postgres`, not `/docs/postgres/`.
+- Links to fly.io pages are absolute with a trailing slash: `https://fly.io/pricing/`. Link to Sprites pages as `/sprites/...`, never `docs.sprites.dev`.
 - Shared fragments are in `snippets/`, images in `images/`.
 - Don't edit generated pages. `flyctl/cmd/*.mdx` is synced from superfly/flyctl, and `api/machines/models.mdx` comes from the Machines API spec. Fix those at the source.
 - Pages under `/sprites` live in superfly/sprites-docs.

@@ -21,6 +21,30 @@ Rewriting a page as MDX is usually quicker than rebasing. Find the equivalent
 `.mdx` file, apply your change there, and open a fresh pull request. If yours was
 closed during the migration, the diff is still on it.
 
+## Contributing
+
+Edit the `.mdx` file and open a pull request. Each pull request gets a preview
+of the whole site at `fly-io-<branch>.mintlify.site`, and Mintlify posts the
+link as a comment. Vale checks the changed files and reports style issues, but
+doesn't block the pull request.
+
+To report a problem instead, open an issue with one of the templates, for
+content or for the docs site.
+
+[AGENTS.md](AGENTS.md) has the rest: how pages are laid out, which pages are
+generated and shouldn't be edited, and how to preview and check links locally.
+
+## Links
+
+Link to the canonical URL. The other form still loads, but it costs a redirect.
+
+| From | To | Form |
+| --- | --- | --- |
+| A docs page | Another docs page | Relative, no `/docs` prefix, no trailing slash: `/postgres` |
+| A docs page | A Sprites page | Relative: `/sprites/quickstart`, never `docs.sprites.dev` |
+| A docs page | A fly.io page | Absolute, with a trailing slash: `https://fly.io/pricing/` |
+| fly.io | A docs page | Absolute, no trailing slash: `https://docs.fly.io/postgres` |
+
 ## Sprites documentation lives elsewhere
 
 Pages under `/sprites` are built from
