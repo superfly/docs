@@ -72,12 +72,20 @@ When you update a Machine:
 
 1. A new Machine version is created with the updated configuration.
 2. The previous version is marked as `replaced`.
-3. The new version becomes the active version and:
-   - May stay in `created` if `skip_launch` is set to true.
-   - May transition to `started` by default.
-   - May transition to `stopped`, depending on how the update was triggered and the config used.
+3. The new version becomes the active version. The state it ends up in depends on the state before the update:
 
-Machines are launched automatically upon creation or after an update unless `skip_launch` is explicitly set. This flag allows you to create or update a Machine without starting it immediately.
+| State before the update | State after the update | With `skip_launch` set to true |
+|-------|-------------|-------------|
+| `started` | `started` | `stopped` |
+| `stopped` | `stopped` | `stopped` |
+
+An update doesn't start a stopped Machine. To run the new version, [start the Machine](/machines/api/machines-resource#start-a-machine) after the update is done.
+
+An update leaves a [scheduled Machine](/machines/flyctl/fly-machine-run#start-a-machine-on-a-schedule) `stopped` until its next scheduled run, even if it was `started`.
+
+A new Machine starts automatically, or ends up `stopped` if you set `skip_launch` to true.
+
+During an update, a Machine can briefly report `created`, `replacing`, or `stopped`, even if it ends up `started`. A start request sent during an update fails with a `412` error. To know when the update is done, [wait for the `settled` state](/machines/api/machines-resource#wait-for-a-machine-to-reach-a-specified-state) of the new version.
 
 If you query an old version by version ID, you may see `replaced`. To always get the current state, query the Machine without specifying a version.
 
