@@ -27,6 +27,7 @@ If the error isn't obvious, start here.
     - [403 Forbidden](#403-forbidden) — usually your app's CORS config or a third-party block
     - [520 with Cloudflare](#520-errors-with-cloudflare) — Cloudflare doesn't like the response
 - **My deploy failed**
+    - [A Dockerfile command failed](#a-dockerfile-command-failed)
     - [Build hangs at 'Waiting for depot builder...'](#build-hangs-waiting-for-depot-builder)
     - [Release command failures](#release-command-failures)
     - [Container registry rate limits](#container-registry-rate-limits)
@@ -130,6 +131,18 @@ Note: if Cloudflare itself goes down, your Fly-hosted apps behind Cloudflare go 
 
 ## Deployment failures
 
+### A Dockerfile command failed
+
+If the build output identifies a failed Dockerfile `RUN` instruction, look at its output just above the final exit-code summary. Start with the first error from the command itself. For example, a package manager can report a missing dependency or a lockfile mismatch before the build prints `exit code: 1`.
+
+From the same checkout and working directory as CI, rerun the build:
+
+```sh
+NO_COLOR=1 fly deploy --build-only --remote-only
+```
+
+Pass the same build context, Dockerfile, config, build target, arguments, and build secrets that CI uses. `--build-only` stops after the image build. Fix the reported error and rerun the build before trying the deploy again.
+
 ### Build hangs: Waiting for depot builder... {#build-hangs-waiting-for-depot-builder}
 
 Remote builds use Depot. When Depot is having issues, `fly deploy` hangs.
@@ -147,12 +160,6 @@ fly deploy --local-only
 ```
 
 This requires Docker installed locally. Slower on upload, but doesn't depend on any remote build infrastructure.
-
-If your build fails with `exit code: 1`, that's your Dockerfile failing — not a Fly problem. Debug it locally:
-
-```
-docker build .
-```
 
 ### Release command failures
 
