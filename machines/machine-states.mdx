@@ -98,7 +98,7 @@ If a Machine stays in a transient state for an extended time, it might be stuck 
 
 To troubleshoot:
 
-1. Check machine events via the Machines API.
+1. Check [machine events](/api/machines/machines/list-events) via the Machines API. If the Machine was updated in the meantime, events from before the update are only on its earlier version: [list the versions](/api/machines/machines/list-versions), then [get the Machine](/api/machines/machines/get-machine) with the `version` parameter.
 2. Try stopping and starting the Machine.
 3. If needed, contact Fly.io support with the Machine ID.
 
