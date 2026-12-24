@@ -96,7 +96,7 @@ You can use the Machines resource to create, stop, start, update, and delete Fly
 | `image_ref` | Object that defines the image details. |
 | `created_at` | Date and time the Machine was created. |
 | `updated_at` | Date and time the Machine was last updated. |
-| `events` | Array of objects that provide log of what’s happened with this Machine. |
+| `events` | Array of up to 5 of the most recent events of the current Machine version, newest first. An update creates a new version, so events from before the update aren't included. To see them, [get the Machine](/api/machines/machines/get-machine) with the `version` parameter set to the earlier version. |
 | `nonce` | The Machines lease nonce, if this Machine is currently leased. Also returned on Machine create if `lease_ttl` is provided. |
 
 ## List Machines
