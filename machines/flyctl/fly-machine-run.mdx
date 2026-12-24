@@ -431,14 +431,14 @@ The `--standby-for` flag sets the [`config.standbys`](/machines/api/machines-res
 
 ## Start a Machine on a schedule
 
-Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on a fuzzy `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per (approximate) hour, day, week, or month.
+Use the `--schedule` flag to set the Machine's [`config.schedule`](/machines/api/machines-resource#machine-config-object-properties) property, which starts the Machine on an `hourly`, `daily`, `weekly`, or `monthly` cycle. This is useful for running Machines that do a finite job, then exit. The Machine is started the first time when you run `fly machine run`, and again once per hour, day, week, or month.
 
 A Machine's creation time sets its schedule in UTC. Starting it later leaves that schedule in place.
 
 * Hourly runs use the same minute each hour.
 * Daily runs use the same hour and minute each day.
-* Weekly runs use the same weekday.
-* Monthly runs use the same day of the month.
+* Weekly runs use the same weekday, hour and minute.
+* Monthly runs use the same day of the month, hour and minute. If you create a Machine on the 29th, 30th or 31st, it skips months that don't have that date.
 
 An hourly Machine created at 07:28 UTC and first started at 07:48 UTC next runs at 08:28 UTC.
 
