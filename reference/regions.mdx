@@ -6,42 +6,43 @@ source_url: https://fly.io/docs/reference/regions/
 
   <img src="/images/regions-new.png" alt="Illustration by Annie Ruygt of servers in different regions with map markers" />
 
-Fly.io runs applications physically close to users: in datacenters around the world, on servers we run ourselves. You can deploy apps in regions worldwide, so your users in Tokyo, São Paulo, or Amsterdam connect to the nearest server through our global Anycast network.
-
-<Info>
-Run <code>fly platform regions</code> to get a list of regions.
-</Info>
+Fly.io runs applications physically close to users: in datacenters around the world, on servers we run ourselves.
 
 ## Fly.io Regions
 
-You can host your apps in any of the following regions.
+For new apps, choose one of these six regions. Run [`fly platform regions`](/flyctl/cmd/fly_platform_regions) to list regions. The command omits deprecated regions.
 
 | Region ID | Region Location               | Gateway     | MPG         |
 |-----------|-------------------------------|-------------|-------------|
-| ams       | Amsterdam, Netherlands        | ✓           | ✓           |
-| arn       | Stockholm, Sweden             | ✓           |             |
-| cdg       | Paris, France                 | ✓           |             |
-| dfw       | Dallas, Texas (US)            | ✓           | ✓           |
-| ewr       | Secaucus, NJ (US)             | ✓           |             |
 | fra       | Frankfurt, Germany            | ✓           | ✓           |
-| gru       | Sao Paulo, Brazil             |             | ✓           |
 | iad       | Ashburn, Virginia (US)        | ✓           | ✓           |
-| jnb       | Johannesburg, South Africa    |             |             |
-| lax       | Los Angeles, California (US)  | ✓           | ✓           |
 | lhr       | London, United Kingdom        | ✓           | ✓           |
 | nrt       | Tokyo, Japan                  | ✓           | ✓           |
-| ord       | Chicago, Illinois (US)        | ✓           | ✓           |
 | sin       | Singapore, Singapore          | ✓           | ✓           |
 | sjc       | San Jose, California (US)     | ✓           | ✓           |
-| syd       | Sydney, Australia             | ✓           | ✓           |
-| yyz       | Toronto, Canada               | ✓           | ✓           |
 
 - **Gateway regions:** "Gateway" regions also have WireGuard gateways, through which you connect to your organization's private network.
 - **MPG regions:** "MPG" regions can host [Managed Postgres](/postgres) clusters.
 
-## Discovering your app's region {#discovering-your-apps-region}
+## Regions scheduled to close in 2027
 
-View the list of Fly.io regions with [`fly platform regions`](/flyctl/cmd/fly_platform_regions).
+If your app already runs in one of these regions, Fly.io plans to move your workloads to the destination listed below. See the [2027 region consolidation announcement](https://community.fly.io/t/2027-region-consolidation/29308) for the migration schedule.
+
+| Region ID | Region Location               | Destination       |
+|-----------|-------------------------------|-------------------|
+| ams       | Amsterdam, Netherlands        | Frankfurt (fra)   |
+| arn       | Stockholm, Sweden             | Frankfurt (fra)   |
+| cdg       | Paris, France                 | Frankfurt (fra)   |
+| dfw       | Dallas, Texas (US)            | Ashburn (iad)     |
+| ewr       | Secaucus, NJ (US)             | Ashburn (iad)     |
+| gru       | São Paulo, Brazil             | San Jose (sjc)    |
+| jnb       | Johannesburg, South Africa    | Frankfurt (fra)   |
+| lax       | Los Angeles, California (US)  | San Jose (sjc)    |
+| ord       | Chicago, Illinois (US)        | Ashburn (iad)     |
+| syd       | Sydney, Australia             | Singapore (sin)   |
+| yyz       | Toronto, Canada               | Ashburn (iad)     |
+
+## Discovering your app's region {#discovering-your-apps-region}
 
 You can see which regions your app is running in with [`fly status`](/flyctl/cmd/fly_status).
 
