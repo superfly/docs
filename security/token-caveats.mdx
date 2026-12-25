@@ -246,7 +246,7 @@ A token limited to certain Machines can't manage the app's secrets, even if a [`
 
 On its own, this caveat blocks every request that isn't about a Machine. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
-This example allows Read and Control (`rC`) on one Machine:
+This example allows Read and Control (`rC`) on one Machine. That's enough to start, stop and restart the Machine through the Machines API, but not for `fly machine restart`, which also needs Create and Delete:
 
 ```json
 [
