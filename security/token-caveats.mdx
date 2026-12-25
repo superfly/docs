@@ -755,6 +755,13 @@ Makes a token work only in requests that come from one Machine.
 
 The Machine has to use the Machines API's private address, `http://_api.internal:4280`. The GraphQL API refuses the token.
 
+Some Machines API requests can be refused too, even from the right Machine:
+
+- creating or deleting an app
+- managing an app's IP addresses or certificates
+- creating a Machine or a volume
+- updating a Machine, unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`
+
 This example makes a token work only from Machine `148e21ea7ee389`:
 
 ```json
