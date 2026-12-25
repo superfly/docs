@@ -234,7 +234,7 @@ The Machines a token can reach, and the actions allowed on each Machine, respect
 | --- | --- |
 | List an app's Machines | Read (`r`) on `""`. |
 | Create a Machine | Every action (`rwcdC`) on `""`. Fly.io also checks for every action on every volume, so put this caveat in an [`IfPresent`](#ifpresent) with a [`Volumes`](#volumes) caveat that allows the same. |
-| Update a Machine | Read, Write, Create and Control (`rwcC`) on `""`. If the request sets `min_secrets_version`, or sets `skip_secrets` to `true`, Write (`w`) on the Machine is enough. |
+| Update a Machine | Read, Write, Create and Control (`rwcC`) on `""`. If the request sets `min_secrets_version`, or sets `skip_secrets` to `true`, Write (`w`) on the Machine is enough. A token limited to certain Machines can make only that second kind of update. |
 | Start, stop, restart or signal a Machine | Control (`C`) on the Machine. |
 | Run `fly machine start`, `stop` or `restart` | Read, Create, Delete and Control (`rcdC`) on the Machine. The command looks up the Machine, then creates a lease, which stops anything else from changing the Machine, and deletes the lease at the end. These actions also let the token delete the Machine. Use `--app` in the command, because without an app name the command also has to look up the app. |
 | Delete a Machine | Delete (`d`) on the Machine. |
