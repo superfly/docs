@@ -373,7 +373,7 @@ Holds several caveats, and applies each one only to requests about the kind of t
 
 In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations) and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
 
-Don't put [`Apps`](#apps) and [`FeatureSet`](#featureset) side by side on a token. `Apps` blocks requests about organization features, and `FeatureSet` blocks requests about apps, so together they block every request. Put both in one `IfPresent` instead.
+As a motivating example, don't put [`Apps`](#apps) and [`FeatureSet`](#featureset) side by side on a token. `Apps` blocks requests about organization features, and `FeatureSet` blocks requests about apps, so together they block every request. Put both in one `IfPresent` instead.
 
 <Accordion title="Example" id="ifpresent-example">
   This example is what a deploy token has: full access to one app, remote builders and private networking, and Read (`r`) on the organization itself. A deploy token can't reach any other app.
