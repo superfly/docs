@@ -709,7 +709,7 @@ This example limits a token to the Member role:
 
 When a token starts and stops working. Adding this caveat can make a token expire sooner, but not later.
 
-Both fields are in seconds since January 1, 1970 (Unix time). To get the number for a date on Linux:
+Set `not_before` and `not_after` in seconds since January 1, 1970 (Unix time). To get the number for a date on Linux:
 
 ```sh
 date -u -d "2030-01-01 00:00:00" +%s
