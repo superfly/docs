@@ -133,9 +133,11 @@ This example starts with a token for a whole organization, from `fly tokens crea
     fly tokens debug -t "<new token>"
     ```
 
-## What a token can reach
+## Caveat reference
 
-### `Organization`
+### What a token can reach
+
+#### `Organization`
 
 The organization for which a token was minted, and the types of actions the token can take. Every token you create has this caveat.
 
@@ -160,7 +162,7 @@ This example allows only Read (`r`) in organization `9876`:
 ]
 ```
 
-### `Apps`
+#### `Apps`
 
 The apps a token can reach, and the actions allowed on each app, respectively. Access to an app includes its Machines, volumes and secrets.
 
@@ -199,7 +201,7 @@ This example allows every action (`rwcdC`) on app `1234`, and only Read (`r`) on
 ]
 ```
 
-### `Machines`
+#### `Machines`
 
 The Machines a token can reach, and the actions allowed on each Machine, respectively.
 
@@ -239,7 +241,7 @@ This example allows Read and Control (`rC`) on one Machine. That's enough to sta
 ]
 ```
 
-### `Volumes`
+#### `Volumes`
 
 The volumes a token can reach, and the actions allowed on each volume, respectively.
 
@@ -273,7 +275,7 @@ This example allows Read and Write (`rw`) on one volume:
 ]
 ```
 
-### `FeatureSet`
+#### `FeatureSet`
 
 The parts of an organization that don't belong to any one app, such as billing. List each one in `features`, with the actions allowed on it.
 
@@ -315,7 +317,7 @@ This example allows every action (`rwcdC`) on private networking and remote buil
 ]
 ```
 
-### `AppFeatureSet`
+#### `AppFeatureSet`
 
 Parts of an app that can be allowed separately from the rest of the app.
 
@@ -343,7 +345,7 @@ This example allows only pulling images:
 ]
 ```
 
-### `MachineFeatureSet`
+#### `MachineFeatureSet`
 
 Parts of a Machine that can be allowed separately from the rest of the Machine.
 
@@ -386,7 +388,7 @@ This example allows only seeing and changing Machine metadata:
 ]
 ```
 
-### `NetworkNames`
+#### `NetworkNames`
 
 The private networks a token can reach, and the actions allowed on each network, respectively.
 
@@ -413,7 +415,7 @@ This example lists one private network, with Read and Write (`rw`):
 ]
 ```
 
-### `StorageObjects`
+#### `StorageObjects`
 
 The buckets and files a token can reach in object storage, and the actions allowed on them. This is for storage services that accept Fly.io tokens.
 
@@ -443,7 +445,7 @@ This example allows only Read (`r`) on everything in one bucket:
 ]
 ```
 
-### `Clusters`
+#### `Clusters`
 
 The LiteFS Cloud clusters a token can reach. LiteFS Cloud has been retired, so there's no reason to add this caveat now.
 
@@ -471,9 +473,9 @@ This example allows only Read (`r`) on one cluster:
 ]
 ```
 
-## Different limits for different things
+### Different limits for different things
 
-### `IfPresent`
+#### `IfPresent`
 
 Holds several caveats, and applies each one only to requests about the kind of thing it limits. For example, [`Apps`](#apps) applies only to requests about an app.
 
@@ -565,9 +567,9 @@ This example allows Read, Write, Create and Delete (`rwcd`) on the secrets of ap
 
 If you change the second `IfPresent`, make sure the first one allows the same actions on the app. For example, running commands, stopping Machines and using secret keys also need Control (`C`).
 
-## What a token can do
+### What a token can do
 
-### `Action`
+#### `Action`
 
 The only [actions](#actions) a token can take, on anything it can reach. The body is the action letters.
 
@@ -587,7 +589,7 @@ This example makes a token read-only:
 ]
 ```
 
-### `Commands`
+#### `Commands`
 
 The commands a token can run on Machines with `fly machine exec` or the Machines API. The body is a list, with one entry for each command. An empty list, `[]`, allows no commands.
 
@@ -624,7 +626,7 @@ This example allows `bin/rails db:migrate` exactly as written, and `ls` with any
 ]
 ```
 
-### `Mutations`
+#### `Mutations`
 
 The changes a token can make through Fly.io's GraphQL API.
 
@@ -671,7 +673,7 @@ This example allows only the three mutations that `fly ssh` uses. The caveat is 
 
 If you use [token mode](/flyctl/cmd/fly_wireguard_token-mode) for WireGuard, `fly ssh` also needs a [`FeatureSet`](#featureset) caveat in the same `IfPresent`, with every action (`rwcdC`) on `wg`.
 
-### `IsMember`
+#### `IsMember`
 
 Limits a token to what an ordinary [organization member](/security/org-roles-permissions) can do, even if an admin created it. There's nothing to set, so the body is always `{}`:
 
@@ -684,7 +686,7 @@ Limits a token to what an ordinary [organization member](/security/org-roles-per
 ]
 ```
 
-### `AllowedRoles`
+#### `AllowedRoles`
 
 The [organization roles](/security/org-roles-permissions) a token can use. The body is a number.
 
@@ -706,9 +708,9 @@ This example limits a token to the Member role:
 ]
 ```
 
-## When and where a token works
+### When and where a token works
 
-### `ValidityWindow`
+#### `ValidityWindow`
 
 When a token starts and stops working. Adding this caveat can make a token expire sooner, but not later.
 
@@ -743,7 +745,7 @@ This example makes a token expire on January 1, 2030, at midnight UTC:
 ]
 ```
 
-### `FromMachineSource`
+#### `FromMachineSource`
 
 Makes a token work only in requests that come from one Machine.
 
@@ -775,7 +777,7 @@ This example makes a token work only from Machine `148e21ea7ee389`:
 ]
 ```
 
-### `FlySrc`
+#### `FlySrc`
 
 Makes a token work only in requests that come from one place on Fly.io.
 
@@ -802,11 +804,11 @@ This example makes a token work only from Machine `148e21ea7ee389`:
 ]
 ```
 
-## Who can log in
+### Who can log in
 
 Some tokens work only together with a second token, which you get by logging in. This page calls the second one a login token. These caveats ask for a login token, or limit who can get one.
 
-### `3P`
+#### `3P`
 
 Makes a token work only together with a second token. That can be a login token from Fly.io, which you get by logging in, or a token from a service of your own. 3P stands for third party.
 
@@ -833,7 +835,7 @@ This example shows what the caveat looks like. The key and the ticket are made u
 ]
 ```
 
-### `ConfineUser`
+#### `ConfineUser`
 
 Only this Fly.io user can log in to use the token.
 
@@ -856,7 +858,7 @@ This example shows what the caveat looks like for user `4321`:
 ]
 ```
 
-### `ConfineOrganization`
+#### `ConfineOrganization`
 
 Only members of this Fly.io organization can log in to use the token.
 
@@ -879,7 +881,7 @@ This example shows what the caveat looks like for organization `9876`:
 ]
 ```
 
-### `ConfineGoogleHD`
+#### `ConfineGoogleHD`
 
 Only people with a Google account at this domain can log in to use the token. Fly.io uses this caveat when an organization [requires single sign-on](/security/sso) with Google. The body is the domain.
 
@@ -896,7 +898,7 @@ This example shows what the caveat looks like for Google accounts at `example.co
 ]
 ```
 
-### `ConfineGitHubOrg`
+#### `ConfineGitHubOrg`
 
 Only members of this GitHub organization can log in to use the token. Fly.io uses this caveat when an organization [requires single sign-on](/security/sso) with GitHub. The body is the GitHub organization's ID number.
 
@@ -913,7 +915,7 @@ This example shows what the caveat looks like for GitHub organization `8765`:
 ]
 ```
 
-### `MaxValidity`
+#### `MaxValidity`
 
 The longest that a login token can last. A login token is the second token that some tokens need, which you get by logging in. The body is a number of seconds.
 
@@ -930,11 +932,11 @@ This example shows what the caveat looks like for one hour:
 ]
 ```
 
-## Added by Fly.io
+### Added by Fly.io
 
 You might see these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
 
-### `BindToParentToken`
+#### `BindToParentToken`
 
 Goes on a login token, which is the second token that some tokens need. The login token then works only with the token that asked for it, or with a more limited version of that token.
 
@@ -951,7 +953,7 @@ This example shows what the caveat looks like:
 ]
 ```
 
-### `FlyioUserID`
+#### `FlyioUserID`
 
 Goes on a login token, which is the second token that some tokens need, and says which Fly.io user logged in.
 
@@ -968,7 +970,7 @@ This example shows what the caveat looks like:
 ]
 ```
 
-### `GitHubUserID`
+#### `GitHubUserID`
 
 Goes on a login token, which is the second token that some tokens need, and says which GitHub user logged in.
 
@@ -985,7 +987,7 @@ This example shows what the caveat looks like:
 ]
 ```
 
-### `GoogleUserID`
+#### `GoogleUserID`
 
 Goes on a login token, which is the second token that some tokens need, and says which Google user logged in.
 
@@ -1002,7 +1004,7 @@ This example shows what the caveat looks like:
 ]
 ```
 
-### `IsUser`
+#### `IsUser`
 
 Says which Fly.io user a token was issued to. This is for information only, and doesn't limit the token. Don't add this caveat to a token yourself: if the caveat names a different user from the one who logged in, some requests are refused.
 
