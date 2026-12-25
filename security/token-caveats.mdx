@@ -369,7 +369,7 @@ Holds several caveats, and applies each one only to requests about the kind of t
 | Field | What it means |
 | --- | --- |
 | `ifs` | The caveats to check. If a request is about several of these things, such as an app and one of the app's Machines, the request has to pass the caveat for each. |
-| `else` | The [actions](#actions) allowed in requests that no caveat in `ifs` is about. An app that `Apps` doesn't list is still blocked, because a request for that app is about an app. |
+| `else` | The [actions](#actions) allowed in requests that no caveat in `ifs` covers. However, an app that `Apps` doesn't list is still blocked, because a request for that app is about an app, for example. |
 
 In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations) and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
 
