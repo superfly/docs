@@ -703,9 +703,9 @@ The [organization roles](/security/org-roles-permissions) a token can use. The b
 | Body | What it means |
 | --- | --- |
 | `1` | Member. This does the same as [`IsMember`](#ismember). |
-| `3` | Member and Billing manager. No request uses the Billing manager role at the moment, so `3` does the same as `1`. |
 | `4294967295` | Admin, which includes every other role. |
-| `2` | Billing manager only. Every request needs the Member or Admin role, so `2` blocks every request. |
+
+Use only these two values, because some others block every request.
 
 This example limits a token to the Member role:
 
