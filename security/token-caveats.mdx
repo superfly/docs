@@ -704,6 +704,17 @@ To learn more about how this works, see [the part about third-party caveats](htt
 | `VerifierKey` | An encrypted key that Fly.io uses to check the discharge token. |
 | `Ticket` | An encrypted message that tells the service what to check. |
 
+For its own services, Fly.io puts caveats in the ticket that say who can get a discharge token. The ticket is encrypted, so you won't see these caveats when you inspect a token:
+
+| Caveat in the ticket | Service | Who can get a discharge token |
+| --- | --- | --- |
+| `ConfineUser` | Login | One Fly.io user. |
+| `ConfineOrganization` | Login | Members of one Fly.io organization. |
+| `ConfineGoogleHD` | Single sign-on | People with a Google account at one domain. |
+| `ConfineGitHubOrg` | Single sign-on | Members of one GitHub organization. |
+
+These caveats work only inside a ticket. If you add one to a token yourself, the token stops working.
+
 You can't write this caveat by hand. To make a token depend on a service of your own, use the [`fly tokens 3p`](/flyctl/cmd/fly_tokens_3p) commands.
 
 <Accordion title="Example" id="3p-example">
