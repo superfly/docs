@@ -237,6 +237,8 @@ The Machines a token can reach, and the actions allowed on each Machine, respect
 | Delete a Machine | Delete (`d`) on the Machine. |
 | Run `fly machine destroy` | Read, Create and Delete (`rcd`) on the Machine, inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because the command also looks up the app. |
 
+Control (`C`) on a Machine also allows running any command on the Machine. To stop that, put this caveat in an [`IfPresent`](#ifpresent) with a [`Commands`](#commands) caveat whose body is `[]`.
+
 A token limited to certain Machines can't manage the app's secrets through the Machines API. To allow requests about secrets, use [`MachineFeatureSet`](#machinefeatureset) with `secrets` instead.
 
 On its own, this caveat blocks every request that isn't about a Machine. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
@@ -602,7 +604,7 @@ This example makes a token read-only:
 
 ### `Commands`
 
-The commands a token can run on Machines with `fly machine exec` or the Machines API. The body is a list, with one entry for each command.
+The commands a token can run on Machines with `fly machine exec` or the Machines API. The body is a list, with one entry for each command. An empty list, `[]`, allows no commands.
 
 | Field of each command | What it means |
 | --- | --- |
