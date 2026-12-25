@@ -684,35 +684,6 @@ Some Machines API requests can be refused too, even from the right Machine:
   ```
 </Accordion>
 
-#### `FlySrc`
-
-Makes a token work only in requests that come from one place on Fly.io.
-
-| Field | What it means |
-| --- | --- |
-| `instance` | A Machine's ID. This works just like [`FromMachineSource`](#frommachinesource). |
-| `app` | An app's name. |
-| `organization` | An organization's slug. |
-
-Leave a field as `""` to skip that check. Fly.io's APIs can check only the Machine, so setting `app` or `organization` blocks every request.
-
-<Accordion title="Example" id="flysrc-example">
-  This example makes a token work only from Machine `148e21ea7ee389`:
-
-  ```json
-  [
-    {
-      "type": "FlySrc",
-      "body": {
-        "organization": "",
-        "app": "",
-        "instance": "148e21ea7ee389"
-      }
-    }
-  ]
-  ```
-</Accordion>
-
 ### Login requirements
 
 Some tokens work only together with a second token, which you get by logging in. This page calls the second token a login token. These caveats ask for a login token, or limit who can get one.
