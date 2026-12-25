@@ -170,7 +170,8 @@ The apps a token can reach, and the actions allowed on each app, respectively. A
 | --- | --- |
 | List all of an organization's Machines or volumes | Read (`r`) on `"0"`. Read on each app by its ID isn't enough, even if you include them all. |
 | Create a Machine or a volume in an app | Every action (`rwcdC`) on the app. |
-| Run `fly deploy`, `fly ssh` or `fly proxy` | Every action (`rwcdC`) on the app. These commands also use private networking or remote builders, so allow both too, as in [this example](#example-limit-a-token-to-one-app). |
+| Run `fly deploy` or `fly ssh` | Every action (`rwcdC`) on the app. These commands also use private networking or remote builders, so allow both too, as in [this example](#example-limit-a-token-to-one-app). |
+| Run `fly proxy` | Read (`r`) on the app. The command also uses private networking, so put this caveat in an [`IfPresent`](#ifpresent) with `else` set to `"r"` and a [`FeatureSet`](#featureset) caveat that allows every action (`rwcdC`) on `wg`. |
 | Create an app | Read, Write, Create and Control (`rwcC`) on `"0"`, inside an [`IfPresent`](#ifpresent) with `else` set to `"rwcd"`. |
 
 An `else` of `"rwcd"` also allows other changes to the organization, such as to its Managed Postgres clusters.
