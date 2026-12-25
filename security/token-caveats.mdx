@@ -1,0 +1,956 @@
+---
+title: Token caveats
+description: "Every type of caveat that can limit a Fly.io API token (macaroon), with its options, the actions that common requests need, and a JSON example for fly tokens attenuate."
+---
+
+A caveat is a limit on what a Fly.io token can do. This page lists every type of caveat that you can add or might see on a token, and the options for each one.
+
+To create a token, see [Access tokens](/security/tokens). Tokens for the Sprites API are limited in a different way: see [`fly tokens create sprites`](/flyctl/cmd/fly_tokens_create_sprites).
+
+## How caveats work
+
+A token can have many caveats. Because each request must pass all caveats, and caveats cannot be removed, adding a caveat to ("attenuating") a token can only further remove access from the token.
+
+A token is limited only by the caveats it has, but a caveat can also block requests about other types of things. For example, a [`Volumes`](#volumes) caveat on its own blocks every request about Machines, even if the token has no [`Machines`](#machines) caveat. To avoid that, put caveats inside an [`IfPresent`](#ifpresent). It applies each caveat only to requests about the kind of thing that caveat limits, and its `else` lists the actions allowed in every other request.
+
+Each caveat has a `type`, which is its name, and a `body`, which holds its options.
+
+To add caveats, put them in a file as a JSON list, like the examples on this page, and run [`fly tokens attenuate`](/flyctl/cmd/fly_tokens_attenuate):
+
+```sh
+fly tokens attenuate -t "<token>" -f caveats.json
+```
+
+That prints a new, more limited token. The original keeps working too. If you revoke the original, the new token stops working as well.
+
+To see the caveats a token already has, run [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug), which prints them as JSON:
+
+```sh
+fly tokens debug -t "<token>"
+```
+
+## Choose a caveat
+
+These are the caveats you're most likely to add yourself.
+
+| To limit a token to | Use |
+| --- | --- |
+| Certain apps | [`Apps`](#apps) |
+| Certain Machines | [`Machines`](#machines) |
+| Certain volumes | [`Volumes`](#volumes) |
+| Certain parts of an organization, such as private networking, remote builders or billing | [`FeatureSet`](#featureset) |
+| An app's images | [`AppFeatureSet`](#appfeatureset) |
+| Certain parts of a Machine, such as its metadata, or an app's secrets | [`MachineFeatureSet`](#machinefeatureset) |
+| Different actions on different types of things | [`IfPresent`](#ifpresent) |
+| Certain actions on everything it can reach, such as only Read | [`Action`](#action) |
+| Certain commands on Machines | [`Commands`](#commands) |
+| Certain changes through the GraphQL API | [`Mutations`](#mutations) |
+| What an ordinary organization member can do | [`IsMember`](#ismember) |
+| A certain period of time | [`ValidityWindow`](#validitywindow) |
+| Requests that come from one Machine | [`FromMachineSource`](#frommachinesource) |
+| Requests that come with a second token, from a service of your own | [`3P`](#3p) |
+
+## Actions
+
+Many caveats list the actions they allow. Each action is one letter, and capitals matter.
+
+| Letter | Action | What it allows |
+| --- | --- | --- |
+| `r` | Read | See something, such as an app's details or a Machine's events. |
+| `w` | Write | Change something that exists, such as a Machine's settings or a volume's size. |
+| `c` | Create | Make something new, such as an app, a Machine or a volume. |
+| `d` | Delete | Delete something. |
+| `C` | Control | Start, stop, restart or signal a Machine, or run a command on it. |
+
+Put the letters together to allow several: `"rw"` is Read and Write. `"*"` allows every action, and `""` allows none.
+
+Most changes made through the GraphQL API need Write, Create, Delete and Control (`wcdC`) together.
+
+## Find app and organization ID numbers
+
+Most caveats use ID numbers for apps and organizations, not names. To find both, [look up an app](/machines/api/apps-resource#get-app-details) with the Machines API:
+
+```sh
+curl -H "Authorization: Bearer <token>" "https://api.machines.dev/v1/apps/my-app"
+```
+
+The app's ID number is `internal_numeric_id`, and the organization's is `organization.internal_numeric_id`. In this part of a response, the app is `1234` and the organization is `9876`:
+
+```json
+{
+  "name": "my-app",
+  "internal_numeric_id": 1234,
+  "organization": {
+    "slug": "my-org",
+    "internal_numeric_id": 9876
+  }
+}
+```
+
+The response also has an `id` for the app, which is letters and numbers. Caveats don't use that one.
+
+## Example: limit a token to one app
+
+This example starts with a token for a whole organization, from `fly tokens create org`, and makes a copy that can manage and deploy only one app and expires at the start of 2030. (To create a new token like this instead, run [`fly tokens create deploy`](/flyctl/cmd/fly_tokens_create_deploy).)
+
+1. [Find the app's ID number](#find-app-and-organization-id-numbers). The app in this example is `1234`.
+
+2. Save these two caveats as `caveats.json`:
+
+    ```json
+    [
+      {
+        "type": "IfPresent",
+        "body": {
+          "ifs": [
+            {
+              "type": "Apps",
+              "body": {
+                "apps": {
+                  "1234": "rwcdC"
+                }
+              }
+            },
+            {
+              "type": "FeatureSet",
+              "body": {
+                "features": {
+                  "wg": "rwcdC",
+                  "builder": "rwcdC"
+                }
+              }
+            }
+          ],
+          "else": "r"
+        }
+      },
+      {
+        "type": "ValidityWindow",
+        "body": {
+          "not_before": 0,
+          "not_after": 1893456000
+        }
+      }
+    ]
+    ```
+
+    - `Apps` allows every action on app `1234`, including its Machines, volumes and secrets. Every other app is blocked.
+    - `FeatureSet` allows private networking (`wg`) and remote builders (`builder`), which `fly deploy` uses.
+    - `else` allows only Read in requests that aren't about an app or an organization feature, such as looking up the organization.
+    - `ValidityWindow` makes the token expire on January 1, 2030, at midnight UTC.
+
+3. Make the limited copy:
+
+    ```sh
+    fly tokens attenuate -t "<organization token>" -f caveats.json
+    ```
+
+    The new token starts with `FlyV1 fm2_`. The space is part of the token, so copy the whole line, and put the token in quotes when you use it in a shell.
+
+4. Check that the new token has both caveats, at the end of its list:
+
+    ```sh
+    fly tokens debug -t "<new token>"
+    ```
+
+## What a token can reach
+
+### `Organization`
+
+The organization for which a token was minted, and the types of actions the token can take. Every token you create has this caveat.
+
+| Field | What it means |
+| --- | --- |
+| `id` | The organization's [ID number](#find-app-and-organization-id-numbers). `0` means any organization. |
+| `mask` | The allowed [actions](#actions). |
+
+Managed Postgres has no caveat of its own. Requests about a cluster count as requests about the organization, so a token can't be limited to one cluster.
+
+This example allows only Read (`r`) in organization `9876`:
+
+```json
+[
+  {
+    "type": "Organization",
+    "body": {
+      "id": 9876,
+      "mask": "r"
+    }
+  }
+]
+```
+
+### `Apps`
+
+The apps a token can reach, and the actions allowed on each app, respectively. Access to an app includes its Machines, volumes and secrets.
+
+| What to list in `apps` | What it means |
+| --- | --- |
+| `"1234"` | One app, by its [ID number](#find-app-and-organization-id-numbers). |
+| `"0"` | Every app. If you list any others too, the caveat blocks every request. |
+
+| Request | What this caveat has to allow |
+| --- | --- |
+| List all of an organization's Machines or volumes | Read (`r`) on `"0"`. Read on each app by its ID isn't enough, even if you include them all. |
+| Create a Machine or a volume in an app | Every action (`rwcdC`) on the app. |
+| Create an app | Read, Write, Create and Control (`rwcC`) on `"0"`, inside an [`IfPresent`](#ifpresent) with `else` set to `"rwcd"`. |
+
+An `else` of `"rwcd"` also allows other changes to the organization, such as to its Managed Postgres clusters.
+
+To stop a token from creating apps, leave `c` out of `else`, and out of the actions on `"0"` if you list it. Listing only certain apps isn't always enough.
+
+On its own, this caveat blocks every request that isn't about an app. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows every action (`rwcdC`) on app `1234`, and only Read (`r`) on app `5678`:
+
+```json
+[
+  {
+    "type": "Apps",
+    "body": {
+      "apps": {
+        "1234": "rwcdC",
+        "5678": "r"
+      }
+    }
+  }
+]
+```
+
+### `Machines`
+
+The Machines a token can reach, and the actions allowed on each Machine, respectively.
+
+| What to list in `machines` | What it means |
+| --- | --- |
+| `"148e21ea7ee389"` | One Machine, by its ID. |
+| `""` | Every Machine. If you list any others too, the caveat blocks every request. |
+
+| Request | What this caveat has to allow |
+| --- | --- |
+| List an app's Machines | Read (`r`) on `""`. |
+| Create a Machine | Every action (`rwcdC`) on `""`. Fly.io also checks for every action on every volume, so put this caveat in an [`IfPresent`](#ifpresent) with a [`Volumes`](#volumes) caveat that allows the same. |
+| Update a Machine | Read, Write, Create and Control (`rwcC`) on `""`. If the request sets `min_secrets_version`, or sets `skip_secrets` to `true`, Write (`w`) on the Machine is enough. |
+| Start, stop, restart or signal a Machine | Control (`C`) on the Machine. |
+| Run `fly machine start`, `stop` or `restart` | Control (`C`) on the Machine, as well as Read (`r`) to look it up, Create (`c`) to take a lease on it, and Delete (`d`) to release the lease. The lease stops anything else from changing the Machine at the same time. |
+| Delete a Machine | Delete (`d`) on the Machine. |
+| Run `fly machine destroy` | Read, Create and Delete (`rcd`) on the Machine, inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because the command also looks up the app. |
+
+A token limited to certain Machines can't manage the app's secrets through the Machines API. To allow requests about secrets, use [`MachineFeatureSet`](#machinefeatureset) with `secrets` instead.
+
+On its own, this caveat blocks every request that isn't about a Machine. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows Read and Control (`rC`) on one Machine:
+
+```json
+[
+  {
+    "type": "Machines",
+    "body": {
+      "machines": {
+        "148e21ea7ee389": "rC"
+      }
+    }
+  }
+]
+```
+
+### `Volumes`
+
+The volumes a token can reach, and the actions allowed on each volume, respectively.
+
+| What to list in `volumes` | What it means |
+| --- | --- |
+| `"vol_69dy8ejkwj30v54z"` | One volume, by its ID. |
+| `""` | Every volume. If you list any others too, the caveat blocks every request. |
+
+| Request | What this caveat has to allow |
+| --- | --- |
+| List an app's volumes, or a volume's snapshots | Read (`r`) on `""`. |
+| Create a volume or a Machine | Every action (`rwcdC`) on `""`. Fly.io also checks for every action on every Machine, so put this caveat in an [`IfPresent`](#ifpresent) with a [`Machines`](#machines) caveat that allows the same. |
+| Extend a volume, change its settings or take a snapshot | Write (`w`) on the volume. |
+| Update a Machine that has a volume | Read, Write and Control (`rwC`) on the volume, inside an [`IfPresent`](#ifpresent) that also allows [updating the Machine](#machines). |
+| Delete a volume | Delete (`d`) on the volume. |
+
+On its own, this caveat blocks every request that isn't about a volume. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows Read and Write (`rw`) on one volume:
+
+```json
+[
+  {
+    "type": "Volumes",
+    "body": {
+      "volumes": {
+        "vol_69dy8ejkwj30v54z": "rw"
+      }
+    }
+  }
+]
+```
+
+### `FeatureSet`
+
+The parts of an organization that don't belong to any one app, such as billing. List each one in `features`, with the actions allowed on it.
+
+| What to list in `features` | What it covers | Who can use it |
+| --- | --- | --- |
+| `"wg"` | Private networking: WireGuard connections, including the ones `fly ssh` and `fly proxy` make, and creating an app on its own private network. | Any member |
+| `"builder"` | Remote builders, which build your images when you deploy. The apps they run in count as this feature, not as apps. | Any member |
+| `"addon"` | Extensions, such as Tigris buckets and Upstash Redis databases. | Any member |
+| `"checks"` | Check jobs, which request a URL from the locations you choose. | Any member |
+| `"domain"` | Domains. Nothing uses this at the moment. | Any member |
+| `"site"` | Sites, from an older Fly.io product. | Any member |
+| `"litefs-cloud"` | LiteFS Cloud, which has been retired. | Any member |
+| `"membership"` | Members and invitations. | Any member can view, and only admins can change |
+| `"billing"` | Billing. | Any member can view, and only admins can change |
+| `"authentication"` | Login settings, such as requiring single sign-on. | Any member can view, and only admins can change |
+| `"deletion"` | Deleting the organization. | Only admins |
+| `"document_signing"` | Agreements to sign, such as a data processing agreement (DPA) or business associate agreement (BAA). | Only admins |
+| `"replay_sources"` | Which other organizations can use `fly-replay` to [send requests to this organization's apps](/networking/dynamic-request-routing#cross-organization-routing). | Only admins |
+| `"cross_network_replays"` | Whether `fly-replay` can [send requests between private networks](/networking/dynamic-request-routing#cross-network-routing). | Only admins |
+| `""` | Every feature. If you list any others too, the caveat blocks every request. | Depends on the feature |
+
+Changing one of these through the GraphQL API usually needs Write, Create, Delete and Control (`wcdC`) together.
+
+On its own, this caveat blocks every request that isn't about an organization feature. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows every action (`rwcdC`) on private networking and remote builders:
+
+```json
+[
+  {
+    "type": "FeatureSet",
+    "body": {
+      "features": {
+        "wg": "rwcdC",
+        "builder": "rwcdC"
+      }
+    }
+  }
+]
+```
+
+### `AppFeatureSet`
+
+Parts of an app that can be allowed separately from the rest of the app.
+
+| What to list in `features` | What it means |
+| --- | --- |
+| `"images"` | The app's images in Fly.io's registry, `registry.fly.io`. Read (`r`) is for pulling them. |
+| `""` | Every app feature. If you list any others too, the caveat blocks every request. |
+
+On its own, this caveat blocks every request that isn't about an app feature. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows only pulling images:
+
+```json
+[
+  {
+    "type": "AppFeatureSet",
+    "body": {
+      "features": {
+        "images": "r"
+      }
+    }
+  }
+]
+```
+
+### `MachineFeatureSet`
+
+Parts of a Machine that can be allowed separately from the rest of the Machine.
+
+| What to list in `features` | What it means |
+| --- | --- |
+| `"metadata"` | The Machine's metadata: Read (`r`) to see it, Write (`w`) to change it. |
+| `"lifecycle"` | Control (`C`) to stop or suspend the Machine or change its memory limit, and Read (`r`) to wait for the Machine to change state. Starting a Machine isn't included. |
+| `"oidc"` | Getting an [OpenID Connect token](/security/openid-connect) that proves which Machine is asking. Needs Read and Create (`rc`). |
+| `"kmstoken"` | Getting a token that lets the Machine use the app's encryption keys. Needs Read and Create (`rc`). |
+| `"secrets"` | All of the app's secrets, not just one Machine's. Only the app's own Machines can see the values of secrets. |
+| `""` | Every Machine feature. If you list any others too, the caveat blocks every request. |
+
+| Request | What this caveat has to allow |
+| --- | --- |
+| List an app's secrets | Read (`r`) on `secrets`. |
+| Set one secret | Create and Write (`wc`) on `secrets`. |
+| Delete one secret | Delete (`d`) on `secrets`. |
+| Update several secrets at once | Create, Write and Delete (`wcd`) on `secrets`. |
+| Run `fly secrets set` or `fly secrets unset` with `--stage` | Create, Write and Delete (`wcd`) on `secrets`, inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because the commands also look up the app. |
+| Run `fly secrets set` or `fly secrets unset` without `--stage` | Create, Write and Delete (`wcd`) on `secrets`, inside an [`IfPresent`](#ifpresent) with `else` set to `"rwcdC"`, because the commands update the app's Machines too. That `else` also allows every action on the app, its Machines and its volumes. |
+| Create a secret key | Read, Create and Write (`rwc`) on `secrets`. |
+| Use a secret key, such as to encrypt or sign something | Control (`C`) on `secrets`. |
+
+On its own, this caveat blocks every request that isn't about a Machine feature. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows only seeing and changing Machine metadata:
+
+```json
+[
+  {
+    "type": "MachineFeatureSet",
+    "body": {
+      "features": {
+        "metadata": "rw"
+      }
+    }
+  }
+]
+```
+
+### `NetworkNames`
+
+The private networks a token can reach, and the actions allowed on each network, respectively.
+
+Fly.io's APIs don't check private networks at the moment, so this caveat can't limit a token to one. On its own, this caveat blocks every request.
+
+| What to list in `network_names` | What it means |
+| --- | --- |
+| `"my-network"` | One private network, by its name. |
+| `":default"` | The organization's default private network. |
+| `""` | Every private network. If you list any others too, the caveat blocks every request. |
+
+This example lists one private network, with Read and Write (`rw`):
+
+```json
+[
+  {
+    "type": "NetworkNames",
+    "body": {
+      "network_names": {
+        "my-network": "rw"
+      }
+    }
+  }
+]
+```
+
+### `StorageObjects`
+
+The buckets and files a token can reach in object storage, and the actions allowed on them. This is for storage services that accept Fly.io tokens.
+
+Fly.io's own APIs don't handle storage objects. On its own, this caveat stops a token from working with the Machines API and the GraphQL API.
+
+| What to list in `storage_objects` | What it means |
+| --- | --- |
+| `"https://storage.fly/"` | Everything at one storage service. |
+| `"https://storage.fly/my_bucket/"` | Everything in one bucket. Without the `/` at the end, buckets such as `my_bucket_2` are included too. |
+| `"https://storage.fly/my_bucket/my_file"` | One file, and any other whose URL starts the same way. |
+| `""` | Every object. If you list any others too, the caveat blocks every request. |
+
+When several URLs match an object, a token can take only the actions that all of them allow.
+
+This example allows only Read (`r`) on everything in one bucket:
+
+```json
+[
+  {
+    "type": "StorageObjects",
+    "body": {
+      "storage_objects": {
+        "https://storage.fly/my_bucket/": "r"
+      }
+    }
+  }
+]
+```
+
+### `Clusters`
+
+The LiteFS Cloud clusters a token can reach. LiteFS Cloud has been retired, so there's no reason to add this caveat now.
+
+| What to list in `clusters` | What it means |
+| --- | --- |
+| `"my-cluster"` | One cluster. |
+| `""` | Every cluster. If you list any others too, the caveat blocks every request. |
+
+On its own, this caveat blocks every request that isn't about a LiteFS Cloud cluster. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows only Read (`r`) on one cluster:
+
+```json
+[
+  {
+    "type": "Clusters",
+    "body": {
+      "clusters": {
+        "my-cluster": "r"
+      }
+    }
+  }
+]
+```
+
+## Different limits for different things
+
+### `IfPresent`
+
+Holds several caveats, and applies each one only to requests about the kind of thing it limits. For example, [`Apps`](#apps) applies only to requests about an app.
+
+| Field | What it means |
+| --- | --- |
+| `ifs` | The caveats to check. If a request is about several of these things, such as an app and one of the app's Machines, the request has to pass the caveat for each. |
+| `else` | The [actions](#actions) allowed in requests that no caveat in `ifs` is about. An app that `Apps` doesn't list is still blocked, because a request for that app is about an app. |
+
+In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Clusters`](#clusters), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations), [`NetworkNames`](#networknames), [`StorageObjects`](#storageobjects) and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
+
+Don't put [`Apps`](#apps) and [`FeatureSet`](#featureset) side by side on a token. `Apps` blocks requests about organization features, and `FeatureSet` blocks requests about apps, so together they block every request. Put both in one `IfPresent` instead.
+
+This example is what a deploy token has: full access to one app, remote builders and private networking, and Read (`r`) on the organization itself. A deploy token can't reach any other app.
+
+```json
+[
+  {
+    "type": "IfPresent",
+    "body": {
+      "ifs": [
+        {
+          "type": "Apps",
+          "body": {
+            "apps": {
+              "1234": "rwcdC"
+            }
+          }
+        },
+        {
+          "type": "FeatureSet",
+          "body": {
+            "features": {
+              "wg": "rwcdC",
+              "builder": "rwcdC"
+            }
+          }
+        }
+      ],
+      "else": "r"
+    }
+  }
+]
+```
+
+## What a token can do
+
+### `Action`
+
+The only [actions](#actions) a token can take, on anything it can reach. The body is the action letters.
+
+| Body | What it means |
+| --- | --- |
+| `"r"` | Makes a token read-only. |
+| `"rC"` | Any mix of the action letters. This one is Read and Control. |
+
+This example makes a token read-only:
+
+```json
+[
+  {
+    "type": "Action",
+    "body": "r"
+  }
+]
+```
+
+### `Commands`
+
+The commands a token can run on Machines with `fly machine exec` or the Machines API. The body is a list, with one entry for each command.
+
+| Field of each command | What it means |
+| --- | --- |
+| `args` | The command, then its arguments. With an empty list, `[]`, and `exact` off, any command is allowed. |
+| `exact` | `true` allows only the command as written. `false` also allows extra arguments at the end, and is the default. |
+
+Running a command also needs the Control (`C`) action.
+
+`fly machine exec` looks up the Machine before running the command. For that to work, put this caveat inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`.
+
+On its own, this caveat blocks every request that isn't about running a command on a Machine. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows `bin/rails db:migrate` exactly as written, and `ls` with any arguments:
+
+```json
+[
+  {
+    "type": "Commands",
+    "body": [
+      {
+        "args": ["bin/rails", "db:migrate"],
+        "exact": true
+      },
+      {
+        "args": ["ls"],
+        "exact": false
+      }
+    ]
+  }
+]
+```
+
+### `Mutations`
+
+The changes a token can make through Fly.io's GraphQL API.
+
+| Field | What it means |
+| --- | --- |
+| `mutations` | The names of the allowed mutations. |
+
+The token also needs access to whatever the mutation changes.
+
+On its own, this caveat blocks every request that isn't about a GraphQL mutation. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
+
+This example allows the three mutations that `fly ssh` uses. `fly ssh` also looks up the app first. For that to work, put this caveat inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`.
+
+```json
+[
+  {
+    "type": "Mutations",
+    "body": {
+      "mutations": [
+        "issueCertificate",
+        "addWireGuardPeer",
+        "validateWireGuardPeers"
+      ]
+    }
+  }
+]
+```
+
+### `IsMember`
+
+Limits a token to what an ordinary [organization member](/security/org-roles-permissions) can do, even if an admin created it. There's nothing to set, so the body is always `{}`:
+
+```json
+[
+  {
+    "type": "IsMember",
+    "body": {}
+  }
+]
+```
+
+### `AllowedRoles`
+
+The [organization roles](/security/org-roles-permissions) a token can use. The body is a number.
+
+| Body | What it means |
+| --- | --- |
+| `1` | Member. This does the same as [`IsMember`](#ismember). |
+| `3` | Member and Billing manager. No request uses the Billing manager role at the moment, so `3` does the same as `1`. |
+| `4294967295` | Admin, which includes every other role. |
+| `2` | Billing manager only. Every request needs the Member or Admin role, so `2` blocks every request. |
+
+This example limits a token to the Member role:
+
+```json
+[
+  {
+    "type": "AllowedRoles",
+    "body": 1
+  }
+]
+```
+
+## When and where a token works
+
+### `ValidityWindow`
+
+When a token starts and stops working. This can make a token expire sooner, but not later.
+
+Both fields are in seconds since January 1, 1970 (Unix time).
+
+| Field | What it means |
+| --- | --- |
+| `not_before` | When the token starts working. `0` means it already has. |
+| `not_after` | When the token expires. Always set this, because `0` is in the past. |
+
+This example makes a token expire on January 1, 2030, at midnight UTC:
+
+```json
+[
+  {
+    "type": "ValidityWindow",
+    "body": {
+      "not_before": 0,
+      "not_after": 1893456000
+    }
+  }
+]
+```
+
+### `FromMachineSource`
+
+Makes a token work only in requests that come from one Machine.
+
+| Field | What it means |
+| --- | --- |
+| `id` | The Machine's ID. |
+
+The Machine has to use the Machines API's private address, `http://_api.internal:4280`. The GraphQL API refuses the token.
+
+This example makes a token work only from Machine `148e21ea7ee389`:
+
+```json
+[
+  {
+    "type": "FromMachineSource",
+    "body": {
+      "id": "148e21ea7ee389"
+    }
+  }
+]
+```
+
+### `FlySrc`
+
+Makes a token work only in requests that come from one place on Fly.io.
+
+| Field | What it means |
+| --- | --- |
+| `instance` | A Machine's ID. This works just like [`FromMachineSource`](#frommachinesource). |
+| `app` | An app's name. |
+| `organization` | An organization's slug. |
+
+Leave a field as `""` to skip that check. Fly.io's APIs can check only the Machine, so setting `app` or `organization` blocks every request.
+
+This example makes a token work only from Machine `148e21ea7ee389`:
+
+```json
+[
+  {
+    "type": "FlySrc",
+    "body": {
+      "organization": "",
+      "app": "",
+      "instance": "148e21ea7ee389"
+    }
+  }
+]
+```
+
+## Who can log in
+
+Some tokens work only together with a second token, which you get by logging in. This page calls the second one a login token. These caveats ask for a login token, or limit who can get one.
+
+### `3P`
+
+Makes a token work only together with a second token. That can be a login token from Fly.io, which you get by logging in, or a token from a service of your own. 3P stands for third party.
+
+| Field | What it means |
+| --- | --- |
+| `Location` | The service's URL. `https://api.fly.io/aaa/v1` and `https://auth.fly.io` are Fly.io's login. `http://_api.internal:4280` is the Machines API, which checks where a request comes from. |
+| `VerifierKey` | An encrypted key that Fly.io uses to check the second token. |
+| `Ticket` | An encrypted message that tells the service what to check. |
+
+You can't write this caveat by hand. If you run a service of your own, [`fly tokens 3p add`](/flyctl/cmd/fly_tokens_3p_add) adds the caveat for you.
+
+This example shows what the caveat looks like. The key and the ticket are made up, so a token with this caveat wouldn't work:
+
+```json
+[
+  {
+    "type": "3P",
+    "body": {
+      "Location": "https://auth.example.com",
+      "VerifierKey": "dmVyaWZpZXIga2V5",
+      "Ticket": "dGlja2V0"
+    }
+  }
+]
+```
+
+### `ConfineUser`
+
+Only this Fly.io user can log in to use the token.
+
+| Field | What it means |
+| --- | --- |
+| `id` | The user's ID number. |
+
+This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
+
+This example is for user `4321`:
+
+```json
+[
+  {
+    "type": "ConfineUser",
+    "body": {
+      "id": 4321
+    }
+  }
+]
+```
+
+### `ConfineOrganization`
+
+Only members of this Fly.io organization can log in to use the token.
+
+| Field | What it means |
+| --- | --- |
+| `id` | The organization's [ID number](#find-app-and-organization-id-numbers). |
+
+This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
+
+This example is for organization `9876`:
+
+```json
+[
+  {
+    "type": "ConfineOrganization",
+    "body": {
+      "id": 9876
+    }
+  }
+]
+```
+
+### `ConfineGoogleHD`
+
+Only people with a Google account at this domain can log in to use the token. Fly.io uses this caveat when an organization [requires single sign-on](/security/sso) with Google. The body is the domain.
+
+This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
+
+This example is for Google accounts at `example.com`:
+
+```json
+[
+  {
+    "type": "ConfineGoogleHD",
+    "body": "example.com"
+  }
+]
+```
+
+### `ConfineGitHubOrg`
+
+Only members of this GitHub organization can log in to use the token. Fly.io uses this caveat when an organization [requires single sign-on](/security/sso) with GitHub. The body is the GitHub organization's ID number.
+
+This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
+
+This example is for GitHub organization `8765`:
+
+```json
+[
+  {
+    "type": "ConfineGitHubOrg",
+    "body": 8765
+  }
+]
+```
+
+### `MaxValidity`
+
+The longest that a login token can last. A login token is the second token that some tokens need, which you get by logging in. The body is a number of seconds.
+
+This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
+
+This example is an hour:
+
+```json
+[
+  {
+    "type": "MaxValidity",
+    "body": 3600
+  }
+]
+```
+
+## Added by Fly.io
+
+You might see these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
+
+### `BindToParentToken`
+
+Goes on a login token, which is the second token that some tokens need. The login token then works only with the token that asked for it, or with a more limited version of that token.
+
+The body is in base64, and is the start of a SHA-256 hash of the signature of the token that asked for the login token. If you add this caveat to a token yourself, the token stops working.
+
+This example shows what the caveat looks like:
+
+```json
+[
+  {
+    "type": "BindToParentToken",
+    "body": "q83vEjRWeJA="
+  }
+]
+```
+
+### `FlyioUserID`
+
+Goes on a login token, which is the second token that some tokens need, and says which Fly.io user logged in.
+
+The body is the Fly.io user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
+
+This example shows what the caveat looks like:
+
+```json
+[
+  {
+    "type": "FlyioUserID",
+    "body": 4321
+  }
+]
+```
+
+### `GitHubUserID`
+
+Goes on a login token, which is the second token that some tokens need, and says which GitHub user logged in.
+
+The body is the GitHub user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
+
+This example shows what the caveat looks like:
+
+```json
+[
+  {
+    "type": "GitHubUserID",
+    "body": 5432
+  }
+]
+```
+
+### `GoogleUserID`
+
+Goes on a login token, which is the second token that some tokens need, and says which Google user logged in.
+
+The body is the Google user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
+
+This example shows what the caveat looks like:
+
+```json
+[
+  {
+    "type": "GoogleUserID",
+    "body": 104729000000000000000
+  }
+]
+```
+
+### `IsUser`
+
+Says which Fly.io user a token was issued to. This is for information only, and doesn't limit the token. Don't add this caveat to a token yourself: if it names a different user from the one who logged in, the token stops working.
+
+| Field | What it means |
+| --- | --- |
+| `uint64` | The user's ID number. |
+
+This example is for user `4321`:
+
+```json
+[
+  {
+    "type": "IsUser",
+    "body": {
+      "uint64": 4321
+    }
+  }
+]
+```
+
+## Related topics
+
+- [Access tokens](/security/tokens)
+- [Organization roles and permissions](/security/org-roles-permissions)
+- [`fly tokens attenuate`](/flyctl/cmd/fly_tokens_attenuate)
+- [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug)
+- [The code that checks caveats, superfly/macaroon](https://github.com/superfly/macaroon)
