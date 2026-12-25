@@ -700,7 +700,7 @@ To learn more about how this works, see [the part about third-party caveats](htt
 
 | Field | What it means |
 | --- | --- |
-| `Location` | The service's URL. `https://api.fly.io/aaa/v1` and `https://auth.fly.io` are Fly.io's login. `http://_api.internal:4280` is the Machines API, which checks where a request comes from. |
+| `Location` | The service's URL. `https://api.fly.io/aaa/v1` is Fly.io's login service. `https://auth.fly.io` is Fly.io's single sign-on service, for organizations that [require signing in with Google or GitHub](/security/sso). `http://_api.internal:4280` is the Machines API, which checks where a request comes from. |
 | `VerifierKey` | An encrypted key that Fly.io uses to check the discharge token. |
 | `Ticket` | An encrypted message that tells the service what to check. |
 
@@ -767,7 +767,7 @@ The body is the Fly.io user's ID number. You can't add this caveat yourself, bec
 
 #### `GitHubUserID`
 
-Goes on a login token, which is the second token that some tokens need, and says which GitHub user logged in.
+Goes on a [discharge token](#3p) from Fly.io's single sign-on service, and says which GitHub user signed in.
 
 The body is the GitHub user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
 
@@ -786,7 +786,7 @@ The body is the GitHub user's ID number. You can't add this caveat yourself, bec
 
 #### `GoogleUserID`
 
-Goes on a login token, which is the second token that some tokens need, and says which Google user logged in.
+Goes on a [discharge token](#3p) from Fly.io's single sign-on service, and says which Google user signed in.
 
 The body is the Google user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
 
