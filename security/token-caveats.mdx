@@ -265,9 +265,6 @@ A token has the [role](/security/org-roles-permissions) of the person who create
 | `"builder"` | Remote builders, which build your images when you deploy. The apps they run in count as this feature, not as apps. | Member |
 | `"addon"` | Extensions, such as Tigris buckets and Upstash Redis databases. | Member |
 | `"checks"` | Check jobs, which request a URL from the locations you choose. | Member |
-| `"domain"` | Domains. Nothing uses this at the moment. | Member |
-| `"site"` | Sites, from an older Fly.io product. | Member |
-| `"litefs-cloud"` | LiteFS Cloud, which has been retired. | Member |
 | `"membership"` | Members and invitations. | Member to view, Admin to change |
 | `"billing"` | Buying credit and changing the spend alert. Viewing billing isn't included, because that needs only Read (`r`) on the organization. | Admin |
 | `"authentication"` | Login settings, such as requiring single sign-on, in the GraphQL API. | Member to view, Admin to change |
@@ -363,97 +360,6 @@ On its own, this caveat blocks every request that isn't about a Machine feature.
   ```
 </Accordion>
 
-#### `NetworkNames`
-
-The private networks a token can reach, and the actions allowed on each network, respectively.
-
-Fly.io's APIs don't check private networks at the moment, so this caveat can't limit a token to one. On its own, this caveat blocks every request.
-
-| What to list in `network_names` | What it means |
-| --- | --- |
-| `"my-network"` | One private network, by its name. |
-| `":default"` | The organization's default private network. |
-| `""` | Every private network. If you list any others too, the caveat blocks every request. |
-
-<Accordion title="Example" id="networknames-example">
-  This example lists one private network, with Read and Write (`rw`):
-
-  ```json
-  [
-    {
-      "type": "NetworkNames",
-      "body": {
-        "network_names": {
-          "my-network": "rw"
-        }
-      }
-    }
-  ]
-  ```
-</Accordion>
-
-#### `StorageObjects`
-
-The buckets and files a token can reach in object storage, and the actions allowed on them. This is for storage services that accept Fly.io tokens.
-
-Fly.io's own APIs don't handle storage objects. On its own, this caveat stops a token from working with the Machines API and the GraphQL API.
-
-| What to list in `storage_objects` | What it means |
-| --- | --- |
-| `"https://storage.fly/"` | Everything at one storage service. |
-| `"https://storage.fly/my_bucket/"` | Everything in one bucket. Without the `/` at the end, buckets such as `my_bucket_2` are included too. |
-| `"https://storage.fly/my_bucket/my_file"` | One file, and any other whose URL starts the same way. |
-| `""` | Every object. If you list any others too, the caveat blocks every request. |
-
-When several URLs match an object, a token can take only the actions that all of them allow.
-
-<Accordion title="Example" id="storageobjects-example">
-  This example allows only Read (`r`) on everything in one bucket:
-
-  ```json
-  [
-    {
-      "type": "StorageObjects",
-      "body": {
-        "storage_objects": {
-          "https://storage.fly/my_bucket/": "r"
-        }
-      }
-    }
-  ]
-  ```
-</Accordion>
-
-#### `Clusters`
-
-The LiteFS Cloud clusters a token can reach. LiteFS Cloud has been retired, so there's no reason to add this caveat now.
-
-This caveat isn't about Managed Postgres clusters. For those, see [`Organization`](#organization).
-
-| What to list in `clusters` | What it means |
-| --- | --- |
-| `"my-cluster"` | One cluster. |
-| `""` | Every cluster. If you list any others too, the caveat blocks every request. |
-
-On its own, this caveat blocks every request that isn't about a LiteFS Cloud cluster. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
-
-<Accordion title="Example" id="clusters-example">
-  This example allows only Read (`r`) on one cluster:
-
-  ```json
-  [
-    {
-      "type": "Clusters",
-      "body": {
-        "clusters": {
-          "my-cluster": "r"
-        }
-      }
-    }
-  ]
-  ```
-</Accordion>
-
 ### Combining caveats
 
 #### `IfPresent`
@@ -465,7 +371,7 @@ Holds several caveats, and applies each one only to requests about the kind of t
 | `ifs` | The caveats to check. If a request is about several of these things, such as an app and one of the app's Machines, the request has to pass the caveat for each. |
 | `else` | The [actions](#actions) allowed in requests that no caveat in `ifs` is about. An app that `Apps` doesn't list is still blocked, because a request for that app is about an app. |
 
-In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Clusters`](#clusters), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations), [`NetworkNames`](#networknames), [`StorageObjects`](#storageobjects) and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
+In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations) and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
 
 Don't put [`Apps`](#apps) and [`FeatureSet`](#featureset) side by side on a token. `Apps` blocks requests about organization features, and `FeatureSet` blocks requests about apps, so together they block every request. Put both in one `IfPresent` instead.
 
