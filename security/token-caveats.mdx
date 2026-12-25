@@ -41,7 +41,7 @@ Many caveats list the actions they allow. Each action is one, case-sensitive, le
 | `d` | Delete | Delete something. |
 | `C` | Control | Start, stop, restart or signal a Machine, or run a command on it. |
 
-Put the letters together to allow several: `"rw"` is Read and Write. `"*"` allows every action, and `""` allows none.
+Concatenate letters to allow more than one action: `"rw"` is Read and Write. `"*"` allows every action, and `""` allows none.
 
 Most changes made through the GraphQL API need Write, Create, Delete and Control (`wcdC`) together.
 
