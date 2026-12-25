@@ -648,24 +648,32 @@ The changes a token can make through Fly.io's GraphQL API.
 | --- | --- |
 | `mutations` | The names of the allowed mutations. |
 
-The token also needs access to whatever the mutation changes.
+The token also needs access to whatever the mutation changes. For `fly ssh`, that's the app and private networking (`wg`).
 
 This caveat applies to every app the token can reach. To limit the token to one app too, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app).
 
 On its own, this caveat blocks every request that isn't about a GraphQL mutation. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
-This example allows the three mutations that `fly ssh` uses. `fly ssh` also looks up the app first. For that to work, put this caveat inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`.
+This example allows only the three mutations that `fly ssh` uses. The caveat is inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because `fly ssh` also looks up the app:
 
 ```json
 [
   {
-    "type": "Mutations",
+    "type": "IfPresent",
     "body": {
-      "mutations": [
-        "issueCertificate",
-        "addWireGuardPeer",
-        "validateWireGuardPeers"
-      ]
+      "ifs": [
+        {
+          "type": "Mutations",
+          "body": {
+            "mutations": [
+              "issueCertificate",
+              "addWireGuardPeer",
+              "validateWireGuardPeers"
+            ]
+          }
+        }
+      ],
+      "else": "r"
     }
   }
 ]
