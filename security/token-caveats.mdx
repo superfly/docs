@@ -724,14 +724,24 @@ This example limits a token to the Member role:
 
 ### `ValidityWindow`
 
-When a token starts and stops working. This can make a token expire sooner, but not later.
+When a token starts and stops working. Adding this caveat can make a token expire sooner, but not later.
 
-Both fields are in seconds since January 1, 1970 (Unix time).
+Both fields are in seconds since January 1, 1970 (Unix time). To get the number for a date on Linux:
+
+```sh
+date -u -d "2030-01-01 00:00:00" +%s
+```
+
+On macOS:
+
+```sh
+date -u -j -f "%Y-%m-%d %H:%M:%S" "2030-01-01 00:00:00" +%s
+```
 
 | Field | What it means |
 | --- | --- |
-| `not_before` | When the token starts working. `0` means it already has. |
-| `not_after` | When the token expires. Always set this, because `0` is in the past. |
+| `not_before` | When the token starts working. Use `0` for straight away. |
+| `not_after` | When the token expires. Always set this: if you leave it out or use `0`, the token has already expired. |
 
 This example makes a token expire on January 1, 2030, at midnight UTC:
 
