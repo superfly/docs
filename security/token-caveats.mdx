@@ -650,7 +650,7 @@ The changes a token can make through Fly.io's GraphQL API.
 
 | Field | What it means |
 | --- | --- |
-| `mutations` | The names of the allowed mutations. |
+| `mutations` | The names of the allowed changes, which GraphQL calls mutations. [Fly.io's GraphQL schema](https://github.com/superfly/flyctl/blob/master/gql/schema.graphql) lists them under `type Mutations`. |
 
 The token also needs access to whatever the mutation changes. For `fly ssh`, that's the app and private networking (`wg`).
 
