@@ -377,7 +377,7 @@ Parts of a Machine that can be allowed separately from the rest of the Machine.
 | Delete one secret | Delete (`d`) on `secrets`. |
 | Update several secrets at once | Create, Write and Delete (`wcd`) on `secrets`. |
 | Run `fly secrets set` or `fly secrets unset` with `--stage` | Create, Write and Delete (`wcd`) on `secrets`, inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because the commands also look up the app. |
-| Run `fly secrets set` or `fly secrets unset` without `--stage` | Create, Write and Delete (`wcd`) on `secrets`, inside an [`IfPresent`](#ifpresent) with `else` set to `"rwcdC"`, because the commands update the app's Machines too. That `else` also allows every action on the app, its Machines and its volumes. |
+| Run `fly secrets set` or `fly secrets unset` without `--stage` | Every action (`rwcdC`) on the app itself, because the commands also update the app's Machines. This caveat can't allow that, so use a [token limited to one app](#example-limit-a-token-to-one-app) instead. |
 | Create a secret key | Read, Create and Write (`rwc`) on `secrets`. |
 | Use a secret key, such as to encrypt or sign something | Control (`C`) on `secrets`. |
 
