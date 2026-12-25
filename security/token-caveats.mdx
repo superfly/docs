@@ -242,7 +242,7 @@ The Machines a token can reach, and the actions allowed on each Machine, respect
 
 Control (`C`) on a Machine also allows running any command on the Machine. To stop that, put this caveat in an [`IfPresent`](#ifpresent) with a [`Commands`](#commands) caveat whose body is `[]`.
 
-A token limited to certain Machines can't manage the app's secrets through the Machines API. To allow requests about secrets, use [`MachineFeatureSet`](#machinefeatureset) with `secrets` instead.
+A token limited to certain Machines can't manage the app's secrets, even if a [`MachineFeatureSet`](#machinefeatureset) in the same `IfPresent` allows `secrets`. To allow requests about secrets, leave out the `Machines` caveat.
 
 On its own, this caveat blocks every request that isn't about a Machine. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
