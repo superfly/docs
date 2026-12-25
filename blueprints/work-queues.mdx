@@ -102,6 +102,8 @@ app = "gunicorn my_app.wsgi"
 worker = "celery -A my_app worker -l info"
 ```
 
+Workers get 5 seconds to finish when a deploy replaces their Machine. If your tasks take longer, [raise `kill_timeout`](/launch/processes#give-workers-time-to-finish).
+
 Then:
 
 ```bash
