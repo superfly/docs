@@ -21,7 +21,7 @@ To add caveats, put them in a file as a JSON list, like the examples on this pag
 fly tokens attenuate -t "<token>" -f caveats.json
 ```
 
-That prints a new, attenuated token. The original keeps working too. If you revoke the original, the new token stops working as well.
+That prints a new, attenuated token. The original continues to work. If you revoke the original, the new token stops working as well.
 
 To see the caveats a token already has, run [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug), which prints them as JSON:
 
