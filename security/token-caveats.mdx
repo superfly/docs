@@ -257,6 +257,8 @@ On its own, this caveat blocks every request that isn't about a volume. To allow
 
 The parts of an organization that don't belong to any one app, such as billing. List each one in `features`, with the actions allowed on it.
 
+A token has the [role](/security/org-roles-permissions) of the person who created it. If that person is a Member, the token can't use an Admin feature, even if you list the feature here.
+
 | What to list in `features` | What it covers | Role needed |
 | --- | --- | --- |
 | `"wg"` | Private networking: WireGuard connections, including the ones `fly ssh` and `fly proxy` make, and creating an app on its own private network. | Member |
