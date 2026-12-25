@@ -690,15 +690,25 @@ Some tokens work only together with a second token, which you get by logging in.
 
 #### `3P`
 
-Makes a token work only together with a second token. That can be a login token from Fly.io, which you get by logging in, or a token from a service of your own. 3P stands for third party.
+Makes a token work only together with a second token, called a discharge token, which comes from another service. 3P stands for third party, which is that service. This lets a token depend on something the service checks, such as whether someone has logged in.
+
+Using a token with this caveat takes three steps:
+
+1. Send the caveat's ticket to the service. The ticket is an encrypted message that says what the service has to check.
+2. If the check passes, the service gives you a discharge token.
+3. Send both tokens with every request to Fly.io.
+
+Tokens from `fly tokens create` already have this caveat, and the service is Fly.io's own login. The command does the first two steps for you. It prints the token and its discharge token, which is a login token, with a comma between them. Keep the two together, because the first one doesn't work alone.
+
+To learn more about how this works, see [the part about third-party caveats](https://fly.io/blog/macaroons-escalated-quickly/#4) in our blog post about macaroons.
 
 | Field | What it means |
 | --- | --- |
 | `Location` | The service's URL. `https://api.fly.io/aaa/v1` and `https://auth.fly.io` are Fly.io's login. `http://_api.internal:4280` is the Machines API, which checks where a request comes from. |
-| `VerifierKey` | An encrypted key that Fly.io uses to check the second token. |
+| `VerifierKey` | An encrypted key that Fly.io uses to check the discharge token. |
 | `Ticket` | An encrypted message that tells the service what to check. |
 
-You can't write this caveat by hand. If you run a service of your own, [`fly tokens 3p add`](/flyctl/cmd/fly_tokens_3p_add) adds the caveat for you.
+You can't write this caveat by hand. To make a token depend on a service of your own, use the [`fly tokens 3p`](/flyctl/cmd/fly_tokens_3p) commands.
 
 <Accordion title="Example" id="3p-example">
   This example shows what the caveat looks like. The key and the ticket are made up, so a token with this caveat wouldn't work:
