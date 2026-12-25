@@ -729,7 +729,7 @@ You can't write this caveat by hand. To make a token depend on a service of your
 
 ### Caveats that only Fly.io should add
 
-You might see some of these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
+You might see these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
 
 #### `BindToParentToken`
 
@@ -825,113 +825,6 @@ Says which Fly.io user a token was issued to. This is for information only, and 
       "body": {
         "uint64": 4321
       }
-    }
-  ]
-  ```
-</Accordion>
-
-#### `ConfineUser`
-
-Only this Fly.io user can log in to use the token.
-
-| Field | What it means |
-| --- | --- |
-| `id` | The user's ID number. |
-
-This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
-
-<Accordion title="Example" id="confineuser-example">
-  This example shows what the caveat looks like for user `4321`:
-
-  ```json
-  [
-    {
-      "type": "ConfineUser",
-      "body": {
-        "id": 4321
-      }
-    }
-  ]
-  ```
-</Accordion>
-
-#### `ConfineOrganization`
-
-Only members of this Fly.io organization can log in to use the token.
-
-| Field | What it means |
-| --- | --- |
-| `id` | The organization's [ID number](#find-app-and-organization-id-numbers). |
-
-This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
-
-<Accordion title="Example" id="confineorganization-example">
-  This example shows what the caveat looks like for organization `9876`:
-
-  ```json
-  [
-    {
-      "type": "ConfineOrganization",
-      "body": {
-        "id": 9876
-      }
-    }
-  ]
-  ```
-</Accordion>
-
-#### `ConfineGoogleHD`
-
-Only people with a Google account at this domain can log in to use the token. Fly.io uses this caveat when an organization [requires single sign-on](/security/sso) with Google. The body is the domain.
-
-This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
-
-<Accordion title="Example" id="confinegooglehd-example">
-  This example shows what the caveat looks like for Google accounts at `example.com`:
-
-  ```json
-  [
-    {
-      "type": "ConfineGoogleHD",
-      "body": "example.com"
-    }
-  ]
-  ```
-</Accordion>
-
-#### `ConfineGitHubOrg`
-
-Only members of this GitHub organization can log in to use the token. Fly.io uses this caveat when an organization [requires single sign-on](/security/sso) with GitHub. The body is the GitHub organization's ID number.
-
-This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
-
-<Accordion title="Example" id="confinegithuborg-example">
-  This example shows what the caveat looks like for GitHub organization `8765`:
-
-  ```json
-  [
-    {
-      "type": "ConfineGitHubOrg",
-      "body": 8765
-    }
-  ]
-  ```
-</Accordion>
-
-#### `MaxValidity`
-
-The longest that a login token can last. A login token is the second token that some tokens need, which you get by logging in. The body is a number of seconds.
-
-This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, where Fly.io puts it. If you add this caveat to a token yourself, the token stops working.
-
-<Accordion title="Example" id="maxvalidity-example">
-  This example shows what the caveat looks like for one hour:
-
-  ```json
-  [
-    {
-      "type": "MaxValidity",
-      "body": 3600
     }
   ]
   ```
