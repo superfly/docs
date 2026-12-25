@@ -1004,7 +1004,7 @@ This example shows what the caveat looks like:
 
 ### `IsUser`
 
-Says which Fly.io user a token was issued to. This is for information only, and doesn't limit the token. Don't add this caveat to a token yourself: if it names a different user from the one who logged in, the token stops working.
+Says which Fly.io user a token was issued to. This is for information only, and doesn't limit the token. Don't add this caveat to a token yourself: if the caveat names a different user from the one who logged in, some requests are refused.
 
 | Field | What it means |
 | --- | --- |
