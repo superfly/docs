@@ -631,7 +631,7 @@ The token also needs access to whatever the mutation changes. For `fly ssh`, tha
 
 This caveat can also block some Machines API requests, even inside an [`IfPresent`](#ifpresent), because those requests make a change through the GraphQL API too. They are creating or deleting an app, and creating or updating a Machine unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`.
 
-This caveat applies to every app the token can reach. To limit the token to one app too, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app).
+This caveat applies to every app the token can reach. To limit the token to one app too, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app). For `fly ssh`, the first `IfPresent` there has to allow every action (`rwcdC`) on the app, and also needs a [`FeatureSet`](#featureset) caveat that allows every action on `wg`.
 
 On its own, this caveat blocks every request that isn't about a GraphQL mutation. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
