@@ -29,28 +29,6 @@ To see the caveats a token already has, run [`fly tokens debug`](/flyctl/cmd/fly
 fly tokens debug -t "<token>"
 ```
 
-## Choose a caveat
-
-These are the caveats you're most likely to add yourself.
-
-| To limit a token to | Use |
-| --- | --- |
-| Certain apps | [`Apps`](#apps) |
-| Certain Machines | [`Machines`](#machines) |
-| Certain volumes | [`Volumes`](#volumes) |
-| Certain parts of an organization, such as private networking, remote builders or billing | [`FeatureSet`](#featureset) |
-| An app's images | [`AppFeatureSet`](#appfeatureset) |
-| Certain parts of a Machine, such as its metadata, or an app's secrets | [`MachineFeatureSet`](#machinefeatureset) |
-| Different actions on different types of things | [`IfPresent`](#ifpresent) |
-| One part of one app, such as its secrets | [Two `IfPresent` caveats](#limit-a-token-to-one-part-of-one-app) |
-| Certain actions on everything it can reach, such as only Read | [`Action`](#action) |
-| Certain commands on Machines | [`Commands`](#commands) |
-| Certain changes through the GraphQL API | [`Mutations`](#mutations) |
-| What an ordinary organization member can do | [`IsMember`](#ismember) |
-| A certain period of time | [`ValidityWindow`](#validitywindow) |
-| Requests that come from one Machine | [`FromMachineSource`](#frommachinesource) |
-| Requests that come with a second token, from a service of your own | [`3P`](#3p) |
-
 ## Actions
 
 Many caveats list the actions they allow. Each action is one letter, and capitals matter.
