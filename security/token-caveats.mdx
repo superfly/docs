@@ -11,7 +11,9 @@ To create a token, see [Access tokens](/security/tokens). Tokens for the Sprites
 
 A token can have many caveats. Because each request must pass all caveats, and caveats cannot be removed, adding a caveat to ("attenuating") a token can only further remove access from the token.
 
-A token is limited only by the caveats it has, but a caveat can also block requests about other types of things. For example, a [`Volumes`](#volumes) caveat on its own blocks every request about Machines, even if the token has no [`Machines`](#machines) caveat. To avoid that, put caveats inside an [`IfPresent`](#ifpresent). It applies each caveat only to requests about the kind of thing that caveat limits, and its `else` lists the actions allowed in every other request.
+A caveat can also block requests about things the caveat doesn't mention. For example, a [`Volumes`](#volumes) caveat on its own, meaning outside an [`IfPresent`](#ifpresent), blocks every request about Machines, even if the token has no [`Machines`](#machines) caveat.
+
+To avoid that, put the caveat inside an [`IfPresent`](#ifpresent). An `IfPresent` holds other caveats, and checks each one only in the requests that caveat is about. For example, `Volumes` is checked only in requests about a volume. The `else` of an `IfPresent` lists the actions allowed in all other requests.
 
 Each caveat has a `type`, which is its name, and a `body`, which holds its options.
 
