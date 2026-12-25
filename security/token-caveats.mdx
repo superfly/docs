@@ -372,7 +372,7 @@ Parts of a Machine that can be allowed separately from the rest of the Machine.
 | What to list in `features` | What it means |
 | --- | --- |
 | `"metadata"` | The Machine's metadata: Read (`r`) to see it, Write (`w`) to change it. |
-| `"lifecycle"` | Control (`C`) to stop or suspend the Machine or change its memory limit, and Read (`r`) to wait for the Machine to change state. Starting a Machine isn't included. |
+| `"lifecycle"` | Control (`C`) to stop or suspend the Machine or change its memory limit, and Read (`r`) to wait for the Machine to change state. Starting, restarting or signaling a Machine isn't included. |
 | `"oidc"` | Getting an [OpenID Connect token](/security/openid-connect) that proves which Machine is asking. Needs Read and Create (`rc`). |
 | `"kmstoken"` | Getting a token that lets the Machine use the app's encryption keys. Needs Read and Create (`rc`). |
 | `"secrets"` | All of an app's secrets, not just one Machine's. Only the app's own Machines can see the values of secrets. |
