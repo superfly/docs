@@ -491,7 +491,7 @@ The commands a token can run on Machines with `fly machine exec` or the Machines
 | `args` | The command, then its arguments. If `args` is an empty list, `[]`, and `exact` is `false`, any command is allowed. |
 | `exact` | `true` allows only the command as written. `false` also allows extra arguments at the end, and is the default. |
 
-Running a command also needs the Control (`C`) action.
+Running a command also needs Control (`C`) on the Machine. If the token has an [`Apps`](#apps) or [`Machines`](#machines) caveat too, that caveat has to allow Control.
 
 `fly machine exec` looks up the Machine before running the command. For that to work, put this caveat inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`.
 
