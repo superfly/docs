@@ -135,7 +135,7 @@ This example starts with a token for a whole organization, from `fly tokens crea
 
 ## Caveat reference
 
-### What a token can reach
+### Resources
 
 #### `Organization`
 
@@ -473,7 +473,7 @@ This example allows only Read (`r`) on one cluster:
 ]
 ```
 
-### Different limits for different things
+### Combining caveats
 
 #### `IfPresent`
 
@@ -567,7 +567,7 @@ This example allows Read, Write, Create and Delete (`rwcd`) on the secrets of ap
 
 If you change the second `IfPresent`, make sure the first one allows the same actions on the app. For example, running commands, stopping Machines and using secret keys also need Control (`C`).
 
-### What a token can do
+### Actions, commands and roles
 
 #### `Action`
 
@@ -708,7 +708,7 @@ This example limits a token to the Member role:
 ]
 ```
 
-### When and where a token works
+### Expiration
 
 #### `ValidityWindow`
 
@@ -744,6 +744,8 @@ This example makes a token expire on January 1, 2030, at midnight UTC:
   }
 ]
 ```
+
+### Request source
 
 #### `FromMachineSource`
 
@@ -804,7 +806,7 @@ This example makes a token work only from Machine `148e21ea7ee389`:
 ]
 ```
 
-### Who can log in
+### Login requirements
 
 Some tokens work only together with a second token, which you get by logging in. This page calls the second one a login token. These caveats ask for a login token, or limit who can get one.
 
@@ -932,7 +934,7 @@ This example shows what the caveat looks like for one hour:
 ]
 ```
 
-### Added by Fly.io
+### Caveats that only Fly.io should add
 
 You might see these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
 
