@@ -1,6 +1,6 @@
 ---
 title: Token caveats
-description: "Every type of caveat that can limit a Fly.io API token (macaroon), with its options, the actions that common requests need, and a JSON example for fly tokens attenuate."
+description: "Every type of caveat that can limit a Fly.io API token (macaroon), with its options and a JSON example for fly tokens attenuate."
 ---
 
 A caveat is a limit on what a Fly.io token can do. This page lists every type of caveat that you can add or might see on a token, and the options for each one.
@@ -173,18 +173,6 @@ The apps a token can reach, and the actions allowed on each app, respectively. A
 | `"1234"` | One app, by its [ID number](#find-app-and-organization-id-numbers). |
 | `"0"` | Every app. If you list any others too, the caveat blocks every request. |
 
-<Accordion title="What common requests need" id="apps-requests">
-  | Request | What this caveat has to allow |
-  | --- | --- |
-  | List all of an organization's Machines or volumes | Read (`r`) on `"0"`. Read on each app by its ID isn't enough, even if you include them all. |
-  | Create a Machine or a volume in an app | Every action (`rwcdC`) on the app. |
-  | Run `fly deploy` or `fly ssh` | Every action (`rwcdC`) on the app. These commands also use private networking or remote builders, so allow both too, as in [this example](#example-limit-a-token-to-one-app). |
-  | Run `fly proxy` | Read (`r`) on the app. The command also uses private networking, so put this caveat in an [`IfPresent`](#ifpresent) with `else` set to `"r"` and a [`FeatureSet`](#featureset) caveat that allows every action (`rwcdC`) on `wg`. |
-  | Create an app | Read, Write, Create and Control (`rwcC`) on `"0"`, inside an [`IfPresent`](#ifpresent) with `else` set to `"rwcd"`. |
-
-  An `else` of `"rwcd"` also allows other changes to the organization, such as to its Managed Postgres clusters.
-</Accordion>
-
 To stop a token from creating apps, leave `c` out of `else` in the [`IfPresent`](#ifpresent) that holds this caveat. If you list `"0"`, leave `c` out of its actions too. Listing only certain apps isn't enough, because some requests to create an app count as requests about the organization, and only `else` limits those.
 
 On its own, this caveat blocks every request that isn't about an app. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
@@ -215,18 +203,6 @@ The Machines a token can reach, and the actions allowed on each Machine, respect
 | --- | --- |
 | `"148e21ea7ee389"` | One Machine, by its ID. |
 | `""` | Every Machine. If you list any others too, the caveat blocks every request. |
-
-<Accordion title="What common requests need" id="machines-requests">
-  | Request | What this caveat has to allow |
-  | --- | --- |
-  | List an app's Machines | Read (`r`) on `""`. |
-  | Create a Machine | Every action (`rwcdC`) on `""`. Fly.io also checks for every action on every volume, so put this caveat in an [`IfPresent`](#ifpresent) with a [`Volumes`](#volumes) caveat that allows the same. |
-  | Update a Machine | Read, Write, Create and Control (`rwcC`) on `""`. If the request sets `min_secrets_version`, or sets `skip_secrets` to `true`, Write (`w`) on the Machine is enough. A token limited to certain Machines can make only that second kind of update. |
-  | Start, stop, restart or signal a Machine | Control (`C`) on the Machine. |
-  | Run `fly machine start`, `stop` or `restart` | Read, Create, Delete and Control (`rcdC`) on the Machine. The command looks up the Machine, then creates a lease, which stops anything else from changing the Machine, and deletes the lease at the end. These actions also let the token delete the Machine. Use `--app` in the command, because without an app name the command also has to look up the app. |
-  | Delete a Machine | Delete (`d`) on the Machine. |
-  | Run `fly machine destroy` | Read, Create and Delete (`rcd`) on the Machine, inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because the command also looks up the app. |
-</Accordion>
 
 Control (`C`) on a Machine also allows running any command on the Machine. To stop that, put this caveat in an [`IfPresent`](#ifpresent) with a [`Commands`](#commands) caveat whose body is `[]`.
 
@@ -259,16 +235,6 @@ The volumes a token can reach, and the actions allowed on each volume, respectiv
 | --- | --- |
 | `"vol_69dy8ejkwj30v54z"` | One volume, by its ID. |
 | `""` | Every volume. If you list any others too, the caveat blocks every request. |
-
-<Accordion title="What common requests need" id="volumes-requests">
-  | Request | What this caveat has to allow |
-  | --- | --- |
-  | List an app's volumes, or a volume's snapshots | Read (`r`) on `""`. |
-  | Create a volume or a Machine | Every action (`rwcdC`) on `""`. Fly.io also checks for every action on every Machine, so put this caveat in an [`IfPresent`](#ifpresent) with a [`Machines`](#machines) caveat that allows the same. |
-  | Extend a volume, change its settings or take a snapshot | Write (`w`) on the volume. |
-  | Update a Machine that has a volume | Read, Write and Control (`rwC`) on the volume, inside an [`IfPresent`](#ifpresent) that also allows [updating the Machine](#machines-requests). |
-  | Delete a volume | Delete (`d`) on the volume. |
-</Accordion>
 
 On its own, this caveat blocks every request that isn't about a volume. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
@@ -375,19 +341,6 @@ Parts of a Machine that can be allowed separately from the rest of the Machine.
 | `"kmstoken"` | Getting a token that lets the Machine use the app's encryption keys. Needs Read and Create (`rc`). |
 | `"secrets"` | All of an app's secrets, not just one Machine's. Only the app's own Machines can see the values of secrets. |
 | `""` | Every Machine feature. If you list any others too, the caveat blocks every request. |
-
-<Accordion title="What common requests need" id="machinefeatureset-requests">
-  | Request | What this caveat has to allow |
-  | --- | --- |
-  | List an app's secrets | Read (`r`) on `secrets`. |
-  | Set one secret | Create and Write (`wc`) on `secrets`. |
-  | Delete one secret | Delete (`d`) on `secrets`. |
-  | Update several secrets at once | Create, Write and Delete (`wcd`) on `secrets`. |
-  | Run `fly secrets set` or `fly secrets unset` with `--stage` | Create, Write and Delete (`wcd`) on `secrets`, inside an [`IfPresent`](#ifpresent) with `else` set to `"r"`, because the commands also look up the app. For a full example, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app). |
-  | Run `fly secrets set` or `fly secrets unset` without `--stage` | Every action (`rwcdC`) on the app itself, because the commands also update the app's Machines. This caveat can't allow that, so use a [token limited to one app](#example-limit-a-token-to-one-app) instead. |
-  | Create a secret key | Read, Create and Write (`rwc`) on `secrets`. |
-  | Use a secret key, such as to encrypt or sign something | Control (`C`) on `secrets`. |
-</Accordion>
 
 This caveat applies to every app the token can reach. To limit the token to one app too, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app).
 
