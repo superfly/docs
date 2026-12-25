@@ -729,7 +729,7 @@ You might see these when you inspect a token with [`fly tokens debug`](/flyctl/c
 
 #### `BindToParentToken`
 
-Goes on a login token, which accompanies an access token. The login token then works only with the token that asked for it, or with a more limited version of that token.
+Goes on a login token, which accompanies an access token. The login token then works only with the access token that asked for it, or with an attenuated version of that access token.
 
 The body is in base64, and is the start of a SHA-256 hash of the signature of the token that asked for the login token. If you add this caveat to a token yourself, the token stops working.
 
