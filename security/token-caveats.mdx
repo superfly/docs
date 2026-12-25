@@ -299,22 +299,22 @@ This example allows Read and Write (`rw`) on one volume:
 
 The parts of an organization that don't belong to any one app, such as billing. List each one in `features`, with the actions allowed on it.
 
-| What to list in `features` | What it covers | Who can use it |
+| What to list in `features` | What it covers | Role needed |
 | --- | --- | --- |
-| `"wg"` | Private networking: WireGuard connections, including the ones `fly ssh` and `fly proxy` make, and creating an app on its own private network. | Any member |
-| `"builder"` | Remote builders, which build your images when you deploy. The apps they run in count as this feature, not as apps. | Any member |
-| `"addon"` | Extensions, such as Tigris buckets and Upstash Redis databases. | Any member |
-| `"checks"` | Check jobs, which request a URL from the locations you choose. | Any member |
-| `"domain"` | Domains. Nothing uses this at the moment. | Any member |
-| `"site"` | Sites, from an older Fly.io product. | Any member |
-| `"litefs-cloud"` | LiteFS Cloud, which has been retired. | Any member |
-| `"membership"` | Members and invitations. | Any member can view, and only admins can change |
-| `"billing"` | Billing. | Any member can view, and only admins can change |
-| `"authentication"` | Login settings, such as requiring single sign-on. | Any member can view, and only admins can change |
-| `"deletion"` | Deleting the organization. | Only admins |
-| `"document_signing"` | Agreements to sign, such as a data processing agreement (DPA) or business associate agreement (BAA). | Only admins |
-| `"replay_sources"` | Which other organizations can use `fly-replay` to [send requests to this organization's apps](/networking/dynamic-request-routing#cross-organization-routing). | Only admins |
-| `"cross_network_replays"` | Whether `fly-replay` can [send requests between private networks](/networking/dynamic-request-routing#cross-network-routing). | Only admins |
+| `"wg"` | Private networking: WireGuard connections, including the ones `fly ssh` and `fly proxy` make, and creating an app on its own private network. | Member |
+| `"builder"` | Remote builders, which build your images when you deploy. The apps they run in count as this feature, not as apps. | Member |
+| `"addon"` | Extensions, such as Tigris buckets and Upstash Redis databases. | Member |
+| `"checks"` | Check jobs, which request a URL from the locations you choose. | Member |
+| `"domain"` | Domains. Nothing uses this at the moment. | Member |
+| `"site"` | Sites, from an older Fly.io product. | Member |
+| `"litefs-cloud"` | LiteFS Cloud, which has been retired. | Member |
+| `"membership"` | Members and invitations. | Member to view, Admin to change |
+| `"billing"` | Billing. | Member to view, Admin to change |
+| `"authentication"` | Login settings, such as requiring single sign-on. | Member to view, Admin to change |
+| `"deletion"` | Deleting the organization. | Admin |
+| `"document_signing"` | Agreements to sign, such as a data processing agreement (DPA) or business associate agreement (BAA). | Admin |
+| `"replay_sources"` | Which other organizations can use `fly-replay` to [send requests to this organization's apps](/networking/dynamic-request-routing#cross-organization-routing). | Admin |
+| `"cross_network_replays"` | Whether `fly-replay` can [send requests between private networks](/networking/dynamic-request-routing#cross-network-routing). | Admin |
 | `""` | Every feature. If you list any others too, the caveat blocks every request. | Depends on the feature |
 
 Changing one of these through the GraphQL API usually needs Write, Create, Delete and Control (`wcdC`) together.
