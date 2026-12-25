@@ -613,7 +613,7 @@ The commands a token can run on Machines with `fly machine exec` or the Machines
 
 | Field of each command | What it means |
 | --- | --- |
-| `args` | The command, then its arguments. With an empty list, `[]`, and `exact` off, any command is allowed. |
+| `args` | The command, then its arguments. If `args` is an empty list, `[]`, and `exact` is `false`, any command is allowed. |
 | `exact` | `true` allows only the command as written. `false` also allows extra arguments at the end, and is the default. |
 
 Running a command also needs the Control (`C`) action.
