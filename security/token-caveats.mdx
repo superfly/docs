@@ -700,7 +700,7 @@ To learn more about how this works, see [the part about third-party caveats](htt
 
 | Field | What it means |
 | --- | --- |
-| `Location` | The service's URL. `https://api.fly.io/aaa/v1` is Fly.io's login service. `https://auth.fly.io` is Fly.io's single sign-on service, for organizations that [require signing in with Google or GitHub](/security/sso). `http://_api.internal:4280` is the Machines API, which checks where a request comes from. |
+| `Location` | The third-party service's URL. `https://api.fly.io/aaa/v1` is Fly.io's login service. `https://auth.fly.io` is Fly.io's single sign-on service, for organizations that [require signing in with Google or GitHub](/security/sso). `http://_api.internal:4280` is the Machines API, which checks where a request comes from. |
 | `VerifierKey` | An encrypted key that Fly.io uses to check the discharge token. |
 | `Ticket` | An encrypted message that tells the service what to check. |
 
