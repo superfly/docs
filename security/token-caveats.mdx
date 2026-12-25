@@ -686,7 +686,7 @@ Some Machines API requests can be refused too, even from the right Machine:
 
 ### `3P`
 
-Makes a token work only together with a second token, called a discharge token, which comes from another service. 3P stands for third party, which is that service. This lets a token depend on something the service checks, such as whether someone has logged in.
+3P stands for third party. This caveat makes a token work only together with a second token, called a discharge token. The discharge token is issued by a third-party service, meaning this caveat lets a token depend on something the third-party service checks, such as whether someone is logged in.
 
 Using a token with this caveat takes three steps:
 
