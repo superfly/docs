@@ -756,6 +756,8 @@ Some Machines API requests can be refused too, even from the right Machine:
 - managing an app's IP addresses or certificates
 - creating a Machine or a volume
 - updating a Machine, unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`
+- creating, changing or deleting a [network policy](/machines/guides-examples/network-policies)
+- anything to do with Managed Postgres clusters
 
 This example makes a token work only from Machine `148e21ea7ee389`:
 
