@@ -71,7 +71,7 @@ Ignore the `id` field in the response, since caveats don't use that format.
 
 ## Example: limit a token to one app
 
-This example starts with a token for a whole organization, from `fly tokens create org`, and makes a copy that can manage and deploy only one app and expires at the start of 2030. (To create a new token like this instead, run [`fly tokens create deploy`](/flyctl/cmd/fly_tokens_create_deploy).)
+This example starts with a token for a whole organization, from `fly tokens create org`, and makes a copy that can manage and deploy only one app and expires at the start of 2030. This is essentially how [`fly tokens create deploy`](/flyctl/cmd/fly_tokens_create_deploy) creates an app deploy token.
 
 1. [Find the app's ID number](#find-app-and-organization-id-numbers). The app in this example is `1234`.
 
