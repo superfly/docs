@@ -201,7 +201,7 @@ The apps a token can reach, and the actions allowed on each app, respectively. A
 
 An `else` of `"rwcd"` also allows other changes to the organization, such as to its Managed Postgres clusters.
 
-To stop a token from creating apps, leave `c` out of `else`, and out of the actions on `"0"` if you list it. Listing only certain apps isn't always enough.
+To stop a token from creating apps, leave `c` out of `else`. If you list `"0"`, leave `c` out of its actions too. Listing only certain apps isn't enough, because some requests to create an app count as requests about the organization, and only `else` limits those.
 
 On its own, this caveat blocks every request that isn't about an app. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
