@@ -275,7 +275,7 @@ The parts of an organization that don't belong to any one app, such as billing. 
 | `"cross_network_replays"` | Whether `fly-replay` can [send requests between private networks](/networking/dynamic-request-routing#cross-network-routing). | Admin |
 | `""` | Every feature. If you list any others too, the caveat blocks every request. | Depends on the feature |
 
-Changing one of these through the GraphQL API usually needs Write, Create, Delete and Control (`wcdC`) together.
+To let a token make changes with a feature, such as creating a Tigris bucket with `addon`, allow every action (`rwcdC`) on that feature. Write (`w`) alone usually isn't enough.
 
 On its own, this caveat blocks every request that isn't about an organization feature. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
