@@ -167,7 +167,7 @@ The organization for which a token was minted, and the types of actions the toke
 | `id` | The organization's [ID number](#find-app-and-organization-id-numbers). `0` means any organization. |
 | `mask` | The allowed [actions](#actions). |
 
-Managed Postgres has no caveat of its own. Requests about a cluster count as requests about the organization, so a token can't be limited to one cluster.
+Managed Postgres has no caveat of its own. Requests about a cluster count as requests about the organization, so a token can't be limited to one cluster. An unmanaged [Fly Postgres](/unmanaged-postgres) cluster is an app, so [`Apps`](#apps) can limit a token to one of those.
 
 This example allows only Read (`r`) in organization `9876`:
 
@@ -468,6 +468,8 @@ This example allows only Read (`r`) on everything in one bucket:
 ### `Clusters`
 
 The LiteFS Cloud clusters a token can reach. LiteFS Cloud has been retired, so there's no reason to add this caveat now.
+
+This caveat isn't about Managed Postgres clusters. For those, see [`Organization`](#organization).
 
 | What to list in `clusters` | What it means |
 | --- | --- |
