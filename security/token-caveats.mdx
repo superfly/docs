@@ -631,7 +631,11 @@ The changes a token can make through Fly.io's GraphQL API.
 
 The token also needs access to whatever the mutation changes. For `fly ssh`, that's the app and private networking (`wg`).
 
-This caveat can also block some Machines API requests, even inside an [`IfPresent`](#ifpresent), because those requests make a change through the GraphQL API too. They are creating or deleting an app, and creating or updating a Machine unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`.
+This caveat can also block some Machines API requests, even inside an [`IfPresent`](#ifpresent), because those requests make a change through the GraphQL API too:
+
+- creating or deleting an app
+- creating or updating a Machine, unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`
+- creating, changing or deleting a [network policy](/machines/guides-examples/network-policies)
 
 This caveat applies to every app the token can reach. To limit the token to one app too, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app). For `fly ssh`, the first `IfPresent` there has to allow every action (`rwcdC`) on the app, and also needs a [`FeatureSet`](#featureset) caveat that allows every action on `wg`.
 
