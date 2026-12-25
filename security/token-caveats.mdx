@@ -686,7 +686,7 @@ Some Machines API requests can be refused too, even from the right Machine:
 
 ### Login requirements
 
-Some tokens work only together with a second token, which you get by logging in. This page calls the second token a login token. These caveats ask for a login token, or limit who can get one.
+Some tokens work only together with a second token, which you get by logging in. This page calls the second token a login token.
 
 #### `3P`
 
@@ -721,6 +721,109 @@ You can't write this caveat by hand. To make a token depend on a service of your
         "Location": "https://auth.example.com",
         "VerifierKey": "dmVyaWZpZXIga2V5",
         "Ticket": "dGlja2V0"
+      }
+    }
+  ]
+  ```
+</Accordion>
+
+### Caveats that only Fly.io should add
+
+You might see some of these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
+
+#### `BindToParentToken`
+
+Goes on a login token, which is the second token that some tokens need. The login token then works only with the token that asked for it, or with a more limited version of that token.
+
+The body is in base64, and is the start of a SHA-256 hash of the signature of the token that asked for the login token. If you add this caveat to a token yourself, the token stops working.
+
+<Accordion title="Example" id="bindtoparenttoken-example">
+  This example shows what the caveat looks like:
+
+  ```json
+  [
+    {
+      "type": "BindToParentToken",
+      "body": "q83vEjRWeJA="
+    }
+  ]
+  ```
+</Accordion>
+
+#### `FlyioUserID`
+
+Goes on a login token, which is the second token that some tokens need, and says which Fly.io user logged in.
+
+The body is the Fly.io user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
+
+<Accordion title="Example" id="flyiouserid-example">
+  This example shows what the caveat looks like:
+
+  ```json
+  [
+    {
+      "type": "FlyioUserID",
+      "body": 4321
+    }
+  ]
+  ```
+</Accordion>
+
+#### `GitHubUserID`
+
+Goes on a login token, which is the second token that some tokens need, and says which GitHub user logged in.
+
+The body is the GitHub user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
+
+<Accordion title="Example" id="githubuserid-example">
+  This example shows what the caveat looks like:
+
+  ```json
+  [
+    {
+      "type": "GitHubUserID",
+      "body": 5432
+    }
+  ]
+  ```
+</Accordion>
+
+#### `GoogleUserID`
+
+Goes on a login token, which is the second token that some tokens need, and says which Google user logged in.
+
+The body is the Google user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
+
+<Accordion title="Example" id="googleuserid-example">
+  This example shows what the caveat looks like:
+
+  ```json
+  [
+    {
+      "type": "GoogleUserID",
+      "body": 104729000000000000000
+    }
+  ]
+  ```
+</Accordion>
+
+#### `IsUser`
+
+Says which Fly.io user a token was issued to. This is for information only, and doesn't limit the token. Don't add this caveat to a token yourself: if the caveat names a different user from the one who logged in, some requests are refused.
+
+| Field | What it means |
+| --- | --- |
+| `uint64` | The user's ID number. |
+
+<Accordion title="Example" id="isuser-example">
+  This example shows what the caveat looks like for user `4321`:
+
+  ```json
+  [
+    {
+      "type": "IsUser",
+      "body": {
+        "uint64": 4321
       }
     }
   ]
@@ -829,109 +932,6 @@ This caveat works only inside the encrypted `Ticket` of a [`3P`](#3p) caveat, wh
     {
       "type": "MaxValidity",
       "body": 3600
-    }
-  ]
-  ```
-</Accordion>
-
-### Caveats that only Fly.io should add
-
-You might see these when you inspect a token with [`fly tokens debug`](/flyctl/cmd/fly_tokens_debug). Don't add them yourself: they can stop a token from working, and `fly tokens attenuate` refuses to add some of them.
-
-#### `BindToParentToken`
-
-Goes on a login token, which is the second token that some tokens need. The login token then works only with the token that asked for it, or with a more limited version of that token.
-
-The body is in base64, and is the start of a SHA-256 hash of the signature of the token that asked for the login token. If you add this caveat to a token yourself, the token stops working.
-
-<Accordion title="Example" id="bindtoparenttoken-example">
-  This example shows what the caveat looks like:
-
-  ```json
-  [
-    {
-      "type": "BindToParentToken",
-      "body": "q83vEjRWeJA="
-    }
-  ]
-  ```
-</Accordion>
-
-#### `FlyioUserID`
-
-Goes on a login token, which is the second token that some tokens need, and says which Fly.io user logged in.
-
-The body is the Fly.io user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
-
-<Accordion title="Example" id="flyiouserid-example">
-  This example shows what the caveat looks like:
-
-  ```json
-  [
-    {
-      "type": "FlyioUserID",
-      "body": 4321
-    }
-  ]
-  ```
-</Accordion>
-
-#### `GitHubUserID`
-
-Goes on a login token, which is the second token that some tokens need, and says which GitHub user logged in.
-
-The body is the GitHub user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
-
-<Accordion title="Example" id="githubuserid-example">
-  This example shows what the caveat looks like:
-
-  ```json
-  [
-    {
-      "type": "GitHubUserID",
-      "body": 5432
-    }
-  ]
-  ```
-</Accordion>
-
-#### `GoogleUserID`
-
-Goes on a login token, which is the second token that some tokens need, and says which Google user logged in.
-
-The body is the Google user's ID number. You can't add this caveat yourself, because `fly tokens attenuate` refuses it.
-
-<Accordion title="Example" id="googleuserid-example">
-  This example shows what the caveat looks like:
-
-  ```json
-  [
-    {
-      "type": "GoogleUserID",
-      "body": 104729000000000000000
-    }
-  ]
-  ```
-</Accordion>
-
-#### `IsUser`
-
-Says which Fly.io user a token was issued to. This is for information only, and doesn't limit the token. Don't add this caveat to a token yourself: if the caveat names a different user from the one who logged in, some requests are refused.
-
-| Field | What it means |
-| --- | --- |
-| `uint64` | The user's ID number. |
-
-<Accordion title="Example" id="isuser-example">
-  This example shows what the caveat looks like for user `4321`:
-
-  ```json
-  [
-    {
-      "type": "IsUser",
-      "body": {
-        "uint64": 4321
-      }
     }
   ]
   ```
