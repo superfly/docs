@@ -684,11 +684,7 @@ Some Machines API requests can be refused too, even from the right Machine:
   ```
 </Accordion>
 
-### Login requirements
-
-Some tokens work only together with a second token, which you get by logging in. This page calls the second token a login token.
-
-#### `3P`
+### `3P`
 
 Makes a token work only together with a second token, called a discharge token, which comes from another service. 3P stands for third party, which is that service. This lets a token depend on something the service checks, such as whether someone has logged in.
 
@@ -698,7 +694,7 @@ Using a token with this caveat takes three steps:
 2. If the check passes, the service gives you a discharge token.
 3. Send both tokens with every request to Fly.io.
 
-Tokens from `fly tokens create` already have this caveat, and the service is Fly.io's own login. The command does the first two steps for you. It prints the token and its discharge token, which is a login token, with a comma between them. Keep the two together, because the first one doesn't work alone.
+Tokens from `fly tokens create` already have this caveat, and the service is Fly.io's own login. The command does the first two steps for you. It prints the token and its discharge token, with a comma between them. Keep the two together, because the first one doesn't work alone. This page calls a discharge token from Fly.io's login a login token.
 
 To learn more about how this works, see [the part about third-party caveats](https://fly.io/blog/macaroons-escalated-quickly/#4) in our blog post about macaroons.
 
