@@ -679,6 +679,8 @@ This example allows only the three mutations that `fly ssh` uses. The caveat is 
 ]
 ```
 
+If you use [token mode](/flyctl/cmd/fly_wireguard_token-mode) for WireGuard, `fly ssh` also needs a [`FeatureSet`](#featureset) caveat in the same `IfPresent`, with every action (`rwcdC`) on `wg`.
+
 ### `IsMember`
 
 Limits a token to what an ordinary [organization member](/security/org-roles-permissions) can do, even if an admin created it. There's nothing to set, so the body is always `{}`:
