@@ -175,11 +175,11 @@ Prisma is an open-source object-relational mapper (ORM) for Node.js and works wi
 
 
 <Accordion title="Set up Prisma in your project">
-Install the Prisma CLI and Prisma Client dependencies in your project
+Install the Prisma CLI and Prisma Client dependencies in your project. These steps use Prisma 6:
 
 ```
-npm i --save-dev prisma
-npm i @prisma/client
+npm i --save-dev prisma@6
+npm i @prisma/client@6
 ```
 
 Initialize Prisma in your project:
@@ -206,7 +206,7 @@ npx prisma db pull
 
 Assuming you have the following model in your `schema.prisma` file:
 
-Add a model to your `schema.prisma` file:
+Add a model to your `schema.prisma` file, and use this `generator` block (without an `output` line) so that the client can be imported from `@prisma/client`:
 
 ```groovy
 datasource db {
@@ -223,6 +223,12 @@ model Post {
   title    String
   content  String?
 }
+```
+
+Generate Prisma Client:
+
+```
+npx prisma generate
 ```
 
 You can query your database using Prisma as follows:
