@@ -72,12 +72,23 @@ Typically, 2xx HTTP status codes denote successful operations, 4xx codes imply f
 | 404 | The resource was not found. |
 | 408 | Request timed out. |
 | 422 | Validation failed (for example, an app name that is already taken). |
+| 429 | Too many requests. If the response includes `Retry-After`, wait at least that many seconds before retrying. |
 | 5xx | Indicates an error with Fly.io API servers. |
 
 ## Rate Limits
 
-Machines API rate limits apply _per-action_, _per-machine_ and are scoped per identifier. That might be Machine ID or App ID, depending on the type of request. The limit is 1 request, per second, per action (i.e. Create Machine, Start Machine etc.) — with a short-term burst limit up to 3 req/s, per action.
+Pace requests separately for each operation and Machine ID. For operations scoped to an app, such as creating a Machine, the limit applies per app ID.
 
-This applies to all actions except [Get Machine](/machines/api/machines-resource#get-a-machine) which is 5 req/s, with a short-term burst limit up to 10 req/s.
+| Operation | Requests per second | Burst capacity (requests) |
+| --- | ---: | ---: |
+| Default, including Start and Update | 1 | 3 |
+| [Get Machine](/machines/api/machines-resource#get-a-machine), Exec, List Machine Events, and Get Machine Memory | 5 | 10 |
+| Update Machine Metadata | 1 | 1 |
 
-Additionally, app deletions are limited to 100 per minute.
+Each operation has its own capacity. For example, after an idle period you can send up to 10 Exec requests in a burst. Capacity refills at 5 requests per second. This leaves the same Machine’s Get limit unchanged.
+
+If a request is refused with `429` and `Retry-After: 1`, wait at least one second and add a small random delay (jitter) before trying again. Other callers can use the available capacity during that time. If the header is absent, back off with jitter.
+
+A timeout can mean the operation ran but the response never arrived. Check the outcome before retrying, especially if running an Exec command twice could duplicate work.
+
+App deletions are limited to 100 per minute.
