@@ -726,6 +726,7 @@
                   "security/tls-termination",
                   "security/arcjet",
                   "security/tokens",
+                  "security/token-caveats",
                   "security/openid-connect",
                   "security/shared-responsibility",
                   "security/security-at-fly-io"

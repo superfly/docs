@@ -116,6 +116,20 @@ Create a read-only token based on an existing token:
 fly tokens create readonly --name <"my token name"> --expiry <duration> --from-existing -t <existing token starting with fm2_>
 ```
 
+### Limit an existing token
+
+To limit a token further than the `fly tokens create` commands can, add caveats to the token. A caveat is a limit on what a token can do, such as which apps the token can reach, which actions it can take or when it expires.
+
+Put the caveats in a file as JSON, then make a more limited copy of the token:
+
+```
+fly tokens attenuate -t "<token>" -f caveats.json
+```
+
+The original token keeps working, so share only the copy.
+
+For every type of caveat, with its options and an example, see [Token caveats](/security/token-caveats). To limit a token to one app, follow [this example](/security/token-caveats#example-limit-a-token-to-one-app).
+
 ### List or view tokens
 
 List all the tokens for current app, or use the `--app` option to specify an app:
