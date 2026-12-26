@@ -72,14 +72,14 @@ Typically, 2xx HTTP status codes denote successful operations, 4xx codes imply f
 | 404 | The resource was not found. |
 | 408 | Request timed out. |
 | 422 | Validation failed (for example, an app name that is already taken). |
-| 429 | Too many requests. If the response includes `Retry-After`, wait at least that many seconds before retrying. |
+| 429 | Too many requests. If `Retry-After` is present, wait the specified number of seconds or until the specified HTTP date before retrying. |
 | 5xx | Indicates an error with Fly.io API servers. |
 
 ## Rate Limits
 
 Pace requests separately for each operation and Machine ID. For operations scoped to an app, such as creating a Machine, the limit applies per app ID.
 
-| Operation | Requests per second | Burst capacity (requests) |
+| Operation | Refill rate (requests per second) | Burst capacity (requests) |
 | --- | ---: | ---: |
 | Default, including Start and Update | 1 | 3 |
 | [Get Machine](/machines/api/machines-resource#get-a-machine), Exec, List Machine Events, and Get Machine Memory | 5 | 10 |
