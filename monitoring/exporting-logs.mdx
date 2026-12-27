@@ -103,7 +103,7 @@ This `SUBJECT` says to grab logs from all instances of any applications hosted i
 
 ## Configuring Vector
 
-Based on your provider (or preferences), it may be necessary to customize the [Vector configuration](https://vector.dev/docs/reference/configuration/). This is done with a `vector.toml` configuration file and, thanks to [Machine files](/reference/configuration#the-files-section), it's as simple as copying the [source](https://github.com/superfly/fly-log-shipper/blob/3b780b3a3c68fdbbbb55430d7d9ff1eb377fdbf0/vector-configs/vector.toml) `vector.toml` to a local directory, modifying it according to your requirements, then saving it and redeploying:
+Based on your provider (or preferences), it may be necessary to customize the [Vector configuration](https://vector.dev/docs/reference/configuration/). This is done with a `vector.toml` configuration file and, thanks to [Machine files](/reference/configuration#the-files-section), it's as simple as copying the [source](https://github.com/superfly/fly-log-shipper/blob/main/vector-configs/vector.toml) `vector.toml` to a local directory, modifying it according to your requirements, then saving it and redeploying:
 
 ```sh
 fly deploy --file-local="/etc/vector/vector.toml=/path/to/local/vector.toml"
