@@ -34,9 +34,10 @@ Jobs run in complete isolation—no shared environment, no weird state carried o
 ### Setup
 
 1. Clone [cron-manager](https://github.com/fly-apps/cron-manager)
-1. Create a new Fly app and deploy it with `fly deploy`
-1. Set your `FLY_API_TOKEN` as a secret for the app
+1. Create a new Fly app for it, and set `app` in its `fly.toml` to the new name
+1. Set `FLY_API_TOKEN` as a secret for that app, using an [access token](/security/tokens) that can manage the apps your jobs run in
 1. Define your job schedules in `schedules.json`
+1. Deploy it with `fly deploy`
 
 Here’s a sample `schedules.json` with one job:
 
@@ -60,7 +61,7 @@ Here’s a sample `schedules.json` with one job:
 ]
 ```
 
-Keep `auto_destroy` set to `true`. Cron Manager marks a job as completed once its Machine is destroyed.
+Keep `auto_destroy` set to `true`. Cron Manager waits for the Machine to be destroyed, then reads its exit code to mark the job as completed or failed.
 
 ### Managing Jobs
 
@@ -139,7 +140,7 @@ supercronic /app/crontab &
 exec /app/bin/server
 ```
 
-Make the script executable, and make it your image's `CMD`. In `fly.toml`, mount the volume and keep the Machine running, because the schedule stops when the Machine does:
+Copy the script and the crontab into your image, make the script executable, and use it as the image's `CMD`. If your `fly.toml` has a `[processes]` section, use the script as the web command there and leave out the `cron` process. Then mount the volume and keep the Machine running, because the schedule stops when the Machine does:
 
 ```toml
 [http_service]
@@ -161,7 +162,8 @@ If you want your Machine to stop when it's idle, let the schedule live elsewhere
 Protect the endpoint with a secret, and have your app check it on every call:
 
 ```bash
-fly secrets set JOB_TOKEN=$(openssl rand -hex 32) -a my-app
+JOB_TOKEN=$(openssl rand -hex 32)
+fly secrets set JOB_TOKEN="$JOB_TOKEN" -a my-app
 ```
 
 Then add a job to the `schedules.json` file in [Cron Manager](#cron-manager):
@@ -173,11 +175,11 @@ Then add a job to the `schedules.json` file in [Cron Manager](#cron-manager):
     "app_name": "my-app",
     "schedule": "0 3 * * *",
     "region": "lhr",
-    "command": "sh -c 'curl --fail -X POST -H \"Authorization: Bearer $JOB_TOKEN\" https://my-app.fly.dev/jobs/daily'",
+    "command": "sh -c 'curl --fail -X POST -H \"Authorization: Bearer $JOB_TOKEN\" https://$FLY_APP_NAME.fly.dev/jobs/daily'",
     "command_timeout": 300,
     "enabled": true,
     "config": {
-      "image": "curlimages/curl",
+      "image": "curlimages/curl:8.24.0",
       "guest": { "cpu_kind": "shared", "cpus": 1, "memory_mb": 256 },
       "auto_destroy": true,
       "restart": { "policy": "no" }
@@ -186,18 +188,18 @@ Then add a job to the `schedules.json` file in [Cron Manager](#cron-manager):
 ]
 ```
 
-The job's Machine runs in the app named in `app_name`, so it gets that app's secrets, including `JOB_TOKEN`. The `sh -c` part matters: without a shell, `$JOB_TOKEN` is sent as plain text. With `--fail`, the job fails if your app answers with an error.
+The job's Machine runs in the app named in `app_name`, so it gets all of that app's secrets, including `JOB_TOKEN`. Only use an image you trust. The `sh -c` part matters: without a shell, `$JOB_TOKEN` and `$FLY_APP_NAME` aren't replaced with their values. With `--fail`, the job fails if your app answers with an error.
 
 In your app:
 
-- Set `auto_start_machines = true`, so Fly Proxy starts the Machine when the request arrives.
+- In `[http_service]`, set `auto_stop_machines = "stop"`, `auto_start_machines = true`, and `min_machines_running = 0`. Fly Proxy then stops the Machine when it's idle and starts it when the request arrives.
 - Finish the work before you answer. Once the request ends, Fly Proxy can stop the Machine.
 - For long jobs, raise `command_timeout` on the job, and [`idle_timeout`](/reference/configuration#http_service-http_options-idle_timeout) in your app's `fly.toml` so the connection stays open.
 - Make the job safe to run twice, for example by saving the date of the last reminder you sent.
 
 The request reaches one Machine. If you run several, each with its own volume, the job only sees the data on the Machine that answers.
 
-If you already use an external scheduler, it can send the same request. If “roughly once a day” is good enough, so can a [scheduled Machine](/machines/flyctl/fly-machine-run#start-a-machine-on-a-schedule) created in the same app.
+If you already use an external scheduler, it can send the same request. Save the token there too when you create it, because you can't read a secret's value back from Fly.io. If “roughly once a day” is good enough, so can a [scheduled Machine](/machines/flyctl/fly-machine-run#start-a-machine-on-a-schedule) created in the same app.
 
 ---
 

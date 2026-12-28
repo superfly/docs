@@ -52,6 +52,10 @@ After you put that in your Dockerfile, we're going to configure Fly to run only 
 
 ## Setup a web & cron process {#setup-a-web-amp-cron-process}
 
+<Note>
+The `cron` process runs on its own Machine, so it can't read a volume attached to your `web` Machine. If your jobs need SQLite or other files on a volume, see [When your data lives on a volume](/blueprints/task-scheduling#when-your-data-lives-on-a-volume).
+</Note>
+
 At the bottom of the `fly.toml` file, add the following:
 
 ```
@@ -85,10 +89,6 @@ Then we'll need to scale the processes so that we only run one virtual machine c
 ```
 $ fly scale count cron=1 web=
 ```
-
-<Note>
-The `cron` process runs on its own Machine, so it can't read a volume attached to your `web` Machine. If your jobs need SQLite or other files on a volume, see [When your data lives on a volume](/blueprints/task-scheduling#when-your-data-lives-on-a-volume).
-</Note>
 
 That's it! If all went well you now have cron running in a `cron` process in a Fly virtual machine. When you `fly deploy` it will get the latest code changes and reboot the virtual machines.
 
