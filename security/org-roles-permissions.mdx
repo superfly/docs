@@ -66,6 +66,8 @@ You don’t need to make those people Members. Instead, generate a read-only API
 
 This token can authenticate to Fly.io, but not make any changes. To use it properly, the user should be **logged out** (`fly auth logout`) and run commands with the token set via `FLY_API_TOKEN`. For maximum safety, don’t make these users Members of the org at all. If they are, they could still run `fly auth login` and get full access through their user account, bypassing the token’s restrictions. It’s a great way to integrate observability tools or give your team visibility without risk. You can read more about uses for `fly tokens create` on the [reference page](/flyctl/cmd/fly_tokens_create).
 
+A read-only token can also read the data in your Managed Postgres tables through the query API.
+
 ## Summing up
 
 Fly.io keeps roles simple on purpose, but you still have the tools to shape access around how your team actually works. Keep the number of Admins small, make sure Members have only the access they need, and lock down everything else by default.
