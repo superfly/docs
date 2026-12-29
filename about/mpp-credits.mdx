@@ -128,7 +128,7 @@ curl -s https://fly.io/api/v1/mpp/credits \
   -d '{"org_slug": "personal", "amount": "5"}' | jq -r .x402_url
 ```
 
-Then pay that URL with an x402 client, as a `POST` request. A request with no token gets only a price quote, with no `x402_url`.
+Then pay that URL with an x402 client, as a `POST` request. If the client uses `@x402/fetch`, set its `spendControls.maxAmountPerPayment` to at least the amount you buy, because it pays at most \$1 by default. A request with no token gets only a price quote, with no `x402_url`.
 
 ## Check the result
 
