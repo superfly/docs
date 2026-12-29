@@ -212,7 +212,7 @@
           "Apps"
         ],
         "summary": "Destroy App",
-        "description": "Delete an app by its name.\n",
+        "description": "Delete an app by its name.\n\nApp deletions share a limit of 100 per minute across an organization. On a\n429 from this limit, pause deletions across workers for that organization\nfor the number of seconds in `Retry-After`. Without the header, the reset\ntime is unknown. Before submitting another delete, check that the name\nstill identifies the intended app.\n",
         "operationId": "Apps_delete",
         "parameters": [
           {
@@ -229,6 +229,24 @@
           "202": {
             "description": "Accepted",
             "content": {}
+          },
+          "429": {
+            "description": "Organization app deletion limit reached",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the next deletion window, when available",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
