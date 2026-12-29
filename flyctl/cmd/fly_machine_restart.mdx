@@ -22,9 +22,9 @@ fly machine restart [<id>...] [flags]
   -a, --app string                        Application name
   -c, --config string                     Path to application configuration file
   -h, --help[=true|false]                 help for restart
-  -s, --signal string                     Signal to stop the machine with (default: SIGINT)
+  -s, --signal string                     Signal to stop the machine with (default: the machine's configured kill signal, or SIGINT)
       --skip-health-checks[=true|false]   Restarts app without waiting for health checks.
-      --time int                          Seconds to wait before killing the machine
+      --time int                          Seconds to wait before killing the machine (default: the machine's configured kill timeout)
 ```
 ## Global Options
 

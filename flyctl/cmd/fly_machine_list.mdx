@@ -6,7 +6,8 @@ source_url: https://docs.fly.io/flyctl/cmd/fly_machine_list
 List the Fly Machines of the app from `--app`, `FLY_APP` or `fly.toml`, with
 each machine's state, region, image, size, health checks, volume and process
 group. `--quiet` prints only machine IDs, and `--json` prints the full
-machine records.
+machine records. For explicitly pinned deploys, the requested tag stays in
+config.image and image_ref identifies the selected image by digest.
 
 Show one machine in detail with `fly machine status`.
 

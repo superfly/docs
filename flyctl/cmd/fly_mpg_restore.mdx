@@ -13,6 +13,10 @@ those from a backup instead. Find backup IDs with
 `fly mpg backup list`, adding --all for backups older than 24 hours. The command returns once the restore starts
 and prints the new cluster's ID; check on it with `fly mpg status`.
 
+For v2 clusters, use --region to choose where to restore. The API determines
+which regions are available and picks one if you omit --region. The command
+prints the new cluster's region. v1 clusters don't support --region.
+
 With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
 cluster from lists in a terminal; without a terminal, the cluster ID is
 required.
@@ -26,6 +30,7 @@ fly mpg restore <CLUSTER_ID> [flags]
 ```
   fly mpg restore <CLUSTER_ID> --backup-id <BACKUP_ID>
   fly mpg restore <CLUSTER_ID> --pitr-time <RFC3339_TIME> --name my-db-restored
+  fly mpg restore <CLUSTER_ID> --backup-id <BACKUP_ID> --region iad
 ```
 ## Options
 
@@ -34,6 +39,7 @@ fly mpg restore <CLUSTER_ID> [flags]
   -h, --help[=true|false]   help for restore
   -n, --name string         The name of the restored cluster (defaults to a generated name)
       --pitr-time string    Restore to a specific point in time (RFC3339, e.g. 2026-06-01T12:00:00Z). Requires the cluster's PITR recovery window to cover this time. Mutually exclusive with --backup-id.
+  -r, --region string       The target region (see 'flyctl platform regions')
 ```
 ## Global Options
 
