@@ -65,7 +65,9 @@ During the configuration update, your database nodes will restart. You may see a
 
 Your Managed Postgres Cluster is created with one admin user named `fly-user`. You can create additional database users and set their roles from your dashboard, through `flyctl`, or through the API.
 
-MPG supports the following roles for users. Schema Admin, Writer, and Reader users reach every database. Custom users start with no access, and can be limited to some databases. You can also create group roles. See [Users, roles, and database access](/postgres/users-and-permissions).
+Schema Admin, Writer, and Reader users can connect to every database. Custom users start with no access to data, and you can limit them to some databases. On v2 clusters, you can also create group roles. See [Users, roles, and database access](/postgres/users-and-permissions).
+
+MPG supports the following roles for users:
 
 ### Schema Admin
 
@@ -121,8 +123,8 @@ The Reader role provides read-only access to all data in the cluster. This role 
 Available on v2 clusters. A Custom user starts with no access to data. Give it access in the dashboard, with flyctl, with the API, or with SQL. Use it when Writer or Reader would give a user too much, for example an app that should only reach its own database.
 
 **What Custom users can do:**
-- Read, or read and write, the databases and schemas you give it access to
-- Use what the group roles it's in give it
+- Read, or read and write, the databases and schemas you give them access to
+- Use the access of the group roles they belong to
 - Connect to every database, or only the databases you pick
 
 **What Custom users cannot do:**
@@ -137,14 +139,15 @@ See [Users, roles, and database access](/postgres/users-and-permissions) for how
 ### Creating additional users
 
 To create additional users via the dashboard:
-1. Navigate to your MPG cluster's "Users" tab in the dashboard
-2. Pick a role and enter a name for your new user
-3. Click "Create user" and wait for the user to be created.
+1. Open your cluster's **Users** page in the dashboard
+2. On v2 clusters, click "Create user"
+3. Enter a username and pick a role
+4. Click "Create user" and wait for the user to be created.
 
 To create additional users via `flyctl`:
 1. Run `fly mpg users create` to create a new user for your MPG cluster
 
-Note: On v1 clusters created before July 2025, you'll need to opt in to the new Role system before you can add new users. This can be done on the Users tab of your dashboard.
+Note: If you have a v1 cluster created before July 2025, opt in to the role system on the cluster's **Users** page before you add users.
 
 ### Connecting as another user
 
@@ -154,12 +157,12 @@ Once the user has been created, you can generate a connection string for them fr
 
 Your Managed Postgres cluster is created with the default `fly-db` database. You can create additional databases from the dashboard or through `flyctl`.
 
-Admin users, writers, and readers reach every database. Custom users reach every database, or only the ones you pick.
+Schema Admin, Writer, and Reader users can connect to every database. Custom users can connect to every database, or only the ones you pick.
 
 ### Creating additional Databases
 
 To create additional databases via the dashboard:
-1. Navigate to your MPG cluster's "Databases" tab in the dashboard
+1. Open your cluster's **Databases** page in the dashboard
 2. Enter a name for your new database in the input field under the "Databases" section.
 3. Click "Create database" and wait for the database to be created.
 
