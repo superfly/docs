@@ -37,9 +37,9 @@ Many caveats list the actions they allow. Each action is one case-sensitive lett
 | --- | --- | --- |
 | `r` | Read | Read something, such as an app's details or a Machine's events. |
 | `w` | Write | Change something that exists, such as a Machine's settings or a volume's size. |
-| `c` | Create | Make something new, such as an app, a Machine or a volume. |
+| `c` | Create | Make something new, such as an app, a Machine, or a volume. |
 | `d` | Delete | Delete something. |
-| `C` | Control | Start, stop, restart or signal a Machine, or run a command on it. |
+| `C` | Control | Start, stop, restart, or signal a Machine, or run a command on it. |
 
 Concatenate letters to allow more than one action: `"rw"` is Read and Write. `"*"` allows every action, and `""` allows none.
 
@@ -114,7 +114,7 @@ This example starts with a token for a whole organization, from `fly tokens crea
     ]
     ```
 
-    - `Apps` allows every action on app `1234`, including its Machines, volumes and secrets. Every other app is blocked.
+    - `Apps` allows every action on app `1234`, including its Machines, volumes, and secrets. Every other app is blocked.
     - `FeatureSet` allows private networking (`wg`) and remote builders (`builder`), which `fly deploy` uses.
     - `else` allows only Read in requests that aren't about an app or an organization feature, such as looking up the organization.
     - `ValidityWindow` makes the token expire on January 1, 2030, at midnight UTC.
@@ -166,7 +166,7 @@ Managed Postgres has no caveat of its own. Requests about a cluster count as req
 
 #### `Apps`
 
-The apps a token can reach, and the actions allowed on each app, respectively. Access to an app includes its Machines, volumes and secrets.
+The apps a token can reach, and the actions allowed on each one. Access to an app includes its Machines, volumes, and secrets.
 
 | What to list in `apps` | What it means |
 | --- | --- |
@@ -195,7 +195,7 @@ On its own, this caveat blocks every request that isn't about an app. To allow o
 
 #### `Machines`
 
-The Machines a token can reach, and the actions allowed on each Machine, respectively.
+The Machines a token can reach, and the actions allowed on each one.
 
 | What to list in `machines` | What it means |
 | --- | --- |
@@ -209,7 +209,7 @@ A token limited to certain Machines can't manage the app's secrets, even if a [`
 On its own, this caveat blocks every request that isn't about a Machine. To allow other types of requests, put this caveat inside an [`IfPresent`](#ifpresent).
 
 <Accordion title="Example" id="machines-example">
-  This example allows Read and Control (`rC`) on one Machine. That's enough to start, stop and restart the Machine through the Machines API, but not for `fly machine restart`, which also needs Create and Delete:
+  This example allows Read and Control (`rC`) on one Machine. That's enough to start, stop, and restart the Machine through the Machines API, but not for `fly machine restart`, which also needs Create and Delete:
 
   ```json
   [
@@ -227,7 +227,7 @@ On its own, this caveat blocks every request that isn't about a Machine. To allo
 
 #### `Volumes`
 
-The volumes a token can reach, and the actions allowed on each volume, respectively.
+The volumes a token can reach, and the actions allowed on each one.
 
 | What to list in `volumes` | What it means |
 | --- | --- |
@@ -333,7 +333,7 @@ Parts of a Machine that can be allowed separately from the rest of the Machine.
 | What to list in `features` | What it means |
 | --- | --- |
 | `"metadata"` | The Machine's metadata: Read (`r`) to see it, Write (`w`) to change it. |
-| `"lifecycle"` | Control (`C`) to stop or suspend the Machine or change its memory limit, and Read (`r`) to wait for the Machine to change state. Starting, restarting or signaling a Machine isn't included. |
+| `"lifecycle"` | Control (`C`) to stop or suspend the Machine or change its memory limit, and Read (`r`) to wait for the Machine to change state. Starting, restarting, or signaling a Machine isn't included. |
 | `"oidc"` | Getting an [OpenID Connect token](/security/openid-connect) that proves which Machine is asking. Needs Read and Create (`rc`). |
 | `"kmstoken"` | Getting a token that lets the Machine use the app's encryption keys. Needs Read and Create (`rc`). |
 | `"secrets"` | All of an app's secrets, not just one Machine's. Only the app's own Machines can see the values of secrets. |
@@ -371,9 +371,9 @@ Holds several caveats, and applies each one only to requests about the kind of t
 | `ifs` | The caveats to check. If a request is about several of these things, such as an app and one of the app's Machines, the request has to pass the caveat for each. |
 | `else` | The [actions](#actions) allowed in requests that no caveat in `ifs` covers. However, an app that `Apps` doesn't list is still blocked, because a request for that app is about an app, for example. |
 
-In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations) and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
+In `ifs`, use only [`AppFeatureSet`](#appfeatureset), [`Apps`](#apps), [`Commands`](#commands), [`FeatureSet`](#featureset), [`MachineFeatureSet`](#machinefeatureset), [`Machines`](#machines), [`Mutations`](#mutations), and [`Volumes`](#volumes). Any other type in `ifs` applies to every request, so the actions in `else` would never be used.
 
-As a motivating example, don't put [`Apps`](#apps) and [`FeatureSet`](#featureset) side by side on a token. `Apps` blocks requests about organization features, and `FeatureSet` blocks requests about apps, so together they block every request. Put both in one `IfPresent` instead.
+Don't put [`Apps`](#apps) and [`FeatureSet`](#featureset) side by side on a token. `Apps` blocks requests about organization features, and `FeatureSet` blocks requests about apps, so together they block every request. Put both in one `IfPresent` instead.
 
 <Accordion title="Example" id="ifpresent-example">
   This example is what a deploy token has: full access to one app, remote builders and private networking, and Read (`r`) on the organization itself. A deploy token can't reach any other app.
@@ -416,7 +416,7 @@ To allow only one part of one app, such as its secrets, use two `IfPresent` cave
 A single `IfPresent` that holds both [`Apps`](#apps) and [`MachineFeatureSet`](#machinefeatureset) doesn't work. A request about the app itself has to pass only `Apps`, so the token can do anything that `Apps` allows, such as deleting the app's Machines.
 
 <Accordion title="Example" id="limit-a-token-to-one-part-of-one-app-example">
-  This example allows Read, Write, Create and Delete (`rwcd`) on the secrets of app `1234`, which covers `fly secrets set` and `fly secrets unset` with `--stage`. Everything else is read-only, and the token can't reach any other app:
+  This example allows Read, Write, Create, and Delete (`rwcd`) on the secrets of app `1234`, which covers `fly secrets set` and `fly secrets unset` with `--stage`. Everything else is read-only, and the token can't reach any other app:
 
   ```json
   [
@@ -456,9 +456,9 @@ A single `IfPresent` that holds both [`Apps`](#apps) and [`MachineFeatureSet`](#
   ```
 </Accordion>
 
-If you change the second `IfPresent`, make sure the first one allows the same actions on the app. For example, running commands, stopping Machines and using secret keys also need Control (`C`).
+If you change the second `IfPresent`, make sure the first one allows the same actions on the app. For example, running commands, stopping Machines, and using secret keys also need Control (`C`).
 
-### Actions, commands and roles
+### Actions, commands, and roles
 
 #### `Action`
 
@@ -535,7 +535,7 @@ This caveat can also block some Machines API requests, even inside an [`IfPresen
 
 - creating or deleting an app
 - creating or updating a Machine, unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`
-- creating, changing or deleting a [network policy](/machines/guides-examples/network-policies)
+- creating, changing, or deleting a [network policy](/machines/guides-examples/network-policies)
 
 This caveat applies to every app the token can reach. To limit the token to one app too, see [Limit a token to one part of one app](#limit-a-token-to-one-part-of-one-app). For `fly ssh`, the first `IfPresent` there has to allow every action (`rwcdC`) on the app, and also needs a [`FeatureSet`](#featureset) caveat that allows every action on `wg`.
 
@@ -629,7 +629,7 @@ date -u -j -f "%Y-%m-%d %H:%M:%S" "2030-01-01 00:00:00" +%s
 
 | Field | What it means |
 | --- | --- |
-| `not_before` | When the token starts working. Use `0` for straight away. |
+| `not_before` | When the token starts working. Use `0` for right away. |
 | `not_after` | When the token expires. Always set this: if you leave it out or use `0`, the token has already expired. |
 
 <Accordion title="Example" id="validitywindow-example">
@@ -666,7 +666,7 @@ Some Machines API requests can be refused too, even from the right Machine:
 - managing an app's IP addresses or certificates
 - creating a Machine or a volume
 - updating a Machine, unless the request sets `min_secrets_version`, or sets `skip_secrets` to `true`
-- creating, changing or deleting a [network policy](/machines/guides-examples/network-policies)
+- creating, changing, or deleting a [network policy](/machines/guides-examples/network-policies)
 - anything to do with Managed Postgres clusters
 
 <Accordion title="Example" id="frommachinesource-example">
@@ -694,7 +694,7 @@ Using a token with this caveat takes three steps:
 2. If the check passes, the service gives you a discharge token.
 3. Send both tokens with every request to Fly.io.
 
-Tokens from `fly tokens create` already have this caveat, and the service is Fly.io's own login. The command does the first two steps for you. It prints the token and its discharge token, with a comma between them. Keep the two together, because the first one doesn't work alone. A discharge token from Fly.io's login service is referred to in these docs as a "login token".
+Tokens from `fly tokens create` already have this caveat, and the service is Fly.io's own login. The command does the first two steps for you. It prints the token and its discharge token, with a comma between them. Keep the two together, because the first one doesn't work alone. These docs call a discharge token from Fly.io's login service a "login token".
 
 To learn more about how this works, see [the part about third-party caveats](https://fly.io/blog/macaroons-escalated-quickly/#4) in our blog post about macaroons.
 
