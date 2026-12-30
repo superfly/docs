@@ -730,3 +730,103 @@ The **Explore** tab's SQL console doesn't connect as one of your users. It runs 
 Settings for one user, such as a timeout, don't need support. See [Set a timeout for one user](#set-a-timeout-for-one-user).
 
 [Developer plan](/postgres/developer-plan#how-it-differs-from-other-plans) clusters have no direct support contact.
+
+## Short answers
+
+### Give access to a few tables
+
+Grant on [single tables](#single-tables-columns-and-sequences) with SQL.
+
+### Check what a user can reach
+
+For a Custom user, look at its access list: on the user's page in the dashboard, in the **ACCESS** column of `fly mpg users list`, or with the API. Then look at the access of its group roles. Plain grants on single tables don't show in these lists. Check one table with `\dp orders` in psql, or with Postgres's `has_table_privilege` function.
+
+### Move an app from Writer or Reader to Custom without an outage
+
+1. Create a new Custom user.
+2. Give it access.
+3. Test the app's queries as the new user.
+4. Switch the app's secret to the new user.
+
+### Remove access
+
+Remove it in the [dashboard](#give-and-remove-access), with `fly mpg users revoke` or `fly mpg roles revoke`, or with the API. Removing access to a whole database also removes what admin users granted there with SQL on tables and sequences that `schema_admin` owns. Access from group roles stays.
+
+To remove grants that you made with SQL only, which the access list doesn't show, remove access to the database with flyctl or the API.
+
+### Rotate a password
+
+Click **Change password** on the user's page, or run:
+
+```bash
+fly mpg users rotate-password $CLUSTER_ID --username <user>
+```
+
+Apps that use the old password can't open new connections, so update their secrets. Open sessions stay open unless you pass `--kill-sessions`.
+
+### Delete a user
+
+Use the **Delete user** card on the user's page, the API, or flyctl:
+
+```bash
+fly mpg users delete $CLUSTER_ID --username <user>
+```
+
+Deleting a user ends its open sessions. If the user owns objects, see [Delete a user that owns objects](#delete-a-user-that-owns-objects).
+
+### Set a timeout for one user
+
+Connect as that user and run:
+
+```sql
+ALTER ROLE reporting SET statement_timeout = '5s';
+```
+
+It counts from the next connection. An admin user can set it for itself:
+
+```sql
+BEGIN;
+SET LOCAL ROLE NONE;
+ALTER ROLE "fly-user" SET statement_timeout = '5s';
+COMMIT;
+```
+
+An admin user can't set it for another user.
+
+### Add a database
+
+Access is per database, so give it again in the new database. If the user is limited, add the database to its list first.
+
+### Reserved names
+
+Usernames and the names of new group roles use lowercase letters, digits, `-`, and `_`. They start and end with a letter or a digit, and have at most 63 characters. A user and a group role can't share a name.
+
+These names are reserved: `postgres`, `replicator`, `schema_admin`, `writer`, `reader`, `monitor`, `ccp_monitoring`, `fly-monitoring`, `fly-mpg-v2-migration`, `v2-replication`, and names that start with `pg_` or `mpg_`. A group role also can't be named `public` or `none`.
+
+### Common errors
+
+| Error | What to do |
+|------|------|
+| `relation "orders" does not exist`, or `permission denied for schema public` | The user can't use the schema. [Give it access](#give-access), or grant `USAGE` on the schema |
+| `permission denied for database "postgres"` | [Pick a database](#connect-with-gui-tools) the user can reach |
+| `user "reporting" is limited to databases; give it every database before changing its role` | Give the user every database, then change its role |
+| `user "reporting" has access to data in database "analytics"; remove its access before changing its role` | Remove the access, then change its role |
+| `user "reporting" can't connect to database "events"; add the database to the user first` | Add the database to the user's list |
+| `"reporting" already has access to all of database "analytics"` | Remove the database access before you give access to one schema |
+| `"reporting" has access to all of database "analytics"; remove that first` | Remove access to the whole database, not to one schema |
+| `something in database "analytics" is being changed by another session; try changing access again shortly` | Try again |
+| `too many tables and sequences in database "analytics" to change access in one call; change it one schema at a time` | Give or remove access one schema at a time |
+| `The change did not finish. Try again to finish it.` | The change applied but did not finish. Repeat the same request to finish it. After creating or deleting something, check the list first |
+| `Custom users and database limits are not available on this cluster yet`, `Roles are not available on this cluster yet`, or `Access management is not available on this cluster yet` | [Contact support](/about/support) |
+
+## What stays after a change
+
+| Change | Users, group roles, and members | Access and database limits | Passwords |
+|------|------|------|------|
+| Failover | Stay | Stay | Stay the same |
+| Restore to a new cluster | Stay | Stay | Every user gets a new one |
+| Fork | Stay | Stay | Stay the same |
+| Password rotation | Stay | Stay | The user gets a new one |
+| Role change | Stay, including the user's group memberships | A Custom user gives up its access and limits first | Stay the same |
+
+After a restore, get the new passwords from the new cluster and update your apps. See [Restore a Managed Postgres cluster](/postgres/restore).
