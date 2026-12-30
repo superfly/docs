@@ -38,7 +38,7 @@ If you like to do things in an orderly fashion, you might want the App to have p
 fly apps create --machines --name testrun
 fly ips allocate-v4 --shared -a testrun
 fly ips allocate-v6 -a testrun
-fly m run . -p 443:8080/tcp:tls:http -p 80:8080/tcp:http --region yyz -a testrun
+fly m run . -p 443:8080/tcp:tls:http -p 80:8080/tcp:http --region iad -a testrun
 ```
 
 The last command configures and deploys the VM. See the `.` in there? That, in this case, is the path to the Dockerfile. Such a diminutive, easy-to-miss representation of _everything you want to supply for the VM to run_. Don't leave it out.
@@ -48,7 +48,7 @@ Note the allocation of a [shared IPv4 address](/networking/services#shared-ipv4)
 If your app doesn't exist yet, `fly m run` will prompt you to create it, so you can actually do this instead:
 
 ```
-fly m run . -p 443:8080/tcp:tls:http -p 80:8080/tcp:http --region yyz -a testrun
+fly m run . -p 443:8080/tcp:tls:http -p 80:8080/tcp:http --region iad -a testrun
 fly ips allocate-v4 --shared -a testrun
 fly ips allocate-v6 -a testrun
 ```
@@ -79,7 +79,7 @@ And just try it out:
 fly apps create --machines --name testrun 
 fly ips allocate-v4 --shared -a testrun
 fly ips allocate-v6 -a testrun
-fly m run . -p 443:8080/tcp:tls:http -p 80:8080/tcp:http --region yyz -a testrun
+fly m run . -p 443:8080/tcp:tls:http -p 80:8080/tcp:http --region iad -a testrun
 ```
 
 Once I get a message like this:
@@ -119,7 +119,7 @@ App
   Platform = machines         
 
 ID              STATE   REGION  HEALTH CHECKS   IMAGE                                           CREATED                 UPDATED              
-21781160b41d89  started yyz                     testrun:deployment-01GMF1WS8C28CDDYAFBVHA8F0Q   2022-12-17T03:26:30Z    2022-12-17T03:26:32Z
+21781160b41d89  started iad                     testrun:deployment-01GMF1WS8C28CDDYAFBVHA8F0Q   2022-12-17T03:26:30Z    2022-12-17T03:26:32Z
 ```
 </CodeGroup>
 
@@ -141,7 +141,7 @@ VM
   Image         = testrun:deployment-01GMF1WS8C28CDDYAFBVHA8F0Q  
   Name          = lingering-shape-1541                           
   Private IP    = fdaa:0:3b99:a7b:aa4:3c65:c2cc:2                
-  Region        = yyz                                            
+  Region        = iad                                            
   Process Group =                                                
   Memory        = 256                                            
   CPUs          = 1                                              
@@ -290,7 +290,7 @@ to update every VM on the App to the new image.
 I can create another Machine with `fly m run` using the same image as the others are running, on the same App, but in a different region (use the correct port this time):
 
 ```bash
-fly m run registry.fly.io/testrun:v12 -p 443:4999/tcp:tls:http -p 80:4999/tcp:http --region syd -a testrun
+fly m run registry.fly.io/testrun:v12 -p 443:4999/tcp:tls:http -p 80:4999/tcp:http --region sin -a testrun
 ```
 
 ### By cloning a Machine
@@ -299,10 +299,10 @@ Or I can `fly m clone` an existing instance for the same effect (this command is
 
 <CodeGroup>
 ```bash cmd
-fly m clone 21781160b41d89 --region ord -a testrun
+fly m clone 21781160b41d89 --region sjc -a testrun
 ```
 ```out out
-Cloning machine 21781160b41d89 into region ord
+Cloning machine 21781160b41d89 into region sjc
 Provisioning a new machine with image registry.fly.io/testrun:v12...
   Machine 9080567add5087 has been created...
   Waiting for machine 9080567add5087 to start...
@@ -325,9 +325,9 @@ fly ssh console -s -a testrun
 ```
 ```out out
 ? Select VM:  [Use arrows to move, type to filter]
-> ord: 9080567add5087 fdaa:0:3b99:a7b:8ba9:46d4:87d6:2 polished-mountain-3926
-  yyz: 21781160b41d89 fdaa:0:3b99:a7b:aa4:3c65:c2cc:2 lingering-shape-1541
-  lax: 9185340f472683 fdaa:0:3b99:a7b:7d16:958:b788:2 white-shape-8276
+> sjc: 9080567add5087 fdaa:0:3b99:a7b:8ba9:46d4:87d6:2 polished-mountain-3926
+  iad: 21781160b41d89 fdaa:0:3b99:a7b:aa4:3c65:c2cc:2 lingering-shape-1541
+  lhr: 9185340f472683 fdaa:0:3b99:a7b:7d16:958:b788:2 white-shape-8276
 ```
 </CodeGroup>
 

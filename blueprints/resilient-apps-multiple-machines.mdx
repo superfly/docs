@@ -85,7 +85,7 @@ fly scale count 2
 Or deploy even more Machines in more than one region:
 
 ```
-fly scale count 20 --region ams,ewr,gig
+fly scale count 20 --region fra,iad,sjc
 ```
 
 Learn more about [scaling the number of Machines](/launch/scale-count).
@@ -121,10 +121,10 @@ Multi-region setups make sense when uptime really matters. That might mean produ
 You can place Machines in more than one region with a single command:
 
 ```
-fly scale count 6 --region ams,ewr,syd
+fly scale count 6 --region fra,iad,sin
 ```
 
-This example runs two Machines in Amsterdam, two in New Jersey, and two in Sydney. Fly Proxy will route users to the closest healthy region.
+This example runs two Machines in Frankfurt, two in Ashburn, and two in Singapore. Fly Proxy will route users to the closest healthy region.
 
 One important caveat: volumes do not replicate across regions. If your app writes data, you need to think carefully about where that data lives and how it syncs. A common approach is to keep one primary “write” region and treat others as read-only.
 

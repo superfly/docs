@@ -70,7 +70,7 @@ jobs:
         uses: superfly/fly-pr-review-apps@1.2.0
         id: deploy
         with:
-          region: waw
+          region: fra
           org: personal
 ```
 
@@ -128,7 +128,7 @@ environment:
 
 ```yaml
 with:
-  region: waw
+  region: fra
   org: personal
 ```
 
@@ -197,7 +197,7 @@ jobs:
         id: deploy
         with:
           postgres: pg-fly-pr-staging-preview  # ← Added
-          region: waw
+          region: fra
           org: personal
 ```
 
@@ -289,7 +289,7 @@ jobs:
         with:
           config: staging/fly_staging.toml  # ← Added
           postgres: pg-fly-pr-staging-preview
-          region: waw
+          region: fra
           org: personal
 ```
 

@@ -118,7 +118,7 @@ If true, include deleted Machines in the response.
 </ParamField>
 
 <ParamField query="region" type="String">
-Filter by region. For example, to return only Machines in the `yyz` region: `GET /v1/apps/my-app-name/machines?region=yyz`
+Filter by region. For example, to return only Machines in the `iad` region: `GET /v1/apps/my-app-name/machines?region=iad`
 </ParamField>
 
 <ParamField query="metadata.{key}" type="String">
@@ -137,7 +137,7 @@ curl -i -X GET \\
     "id": "a5c5de9ce64ca12",
     "name": "aged-wind-2649",
     "state": "started",
-    "region": "ord",
+    "region": "iad",
     "image_ref": {
       "registry": "registry-1.docker.io",
       "repository": "rebelthor/sleep",
@@ -168,7 +168,7 @@ curl -i -X GET \\
     "id": "9c487adb2596113",
     "name": "summer-sun-916",
     "state": "started",
-    "region": "ord",
+    "region": "iad",
     "image_ref": {
       "registry": "registry.fly.io",
       "repository": "teamcoco",
@@ -268,7 +268,7 @@ curl -i -X POST \\
   "id": "1857156b526dd8",
   "name": "aged-thunder-7371",
   "state": "created",
-  "region": "ord",
+  "region": "iad",
   "image_ref": {
     "registry": "registry-1.docker.io",
     "repository": "library/ubuntu",
@@ -416,7 +416,7 @@ curl -i -X POST \\
   "id": "1857156b526dd8",
   "name": "aged-thunder-7371",
   "state": "created",
-  "region": "ord",
+  "region": "iad",
   "image_ref": {
     "registry": "registry-1.docker.io",
     "repository": "library/ubuntu",
@@ -536,7 +536,7 @@ curl -i -X GET \\
     "id": "a5c5de9ce64ca12",
     "name": "aged-wind-2649",
     "state": "started",
-    "region": "ord",
+    "region": "iad",
     "image_ref": {
       "registry": "registry-1.docker.io",
       "repository": "rebelthor/sleep",
@@ -678,7 +678,7 @@ curl -i -X POST \\
   "id": "73d8d46dbee589",
   "name": "lingering-moon-48",
   "state": "starting",
-  "region": "cdg",
+  "region": "fra",
   "instance_id": "01G3SHPYE8XZ58GD4XRRF9CCKC",
   "private_ip": "fdaa:0:3ec2:a7b:5adc:6068:5b85:2",
   "config": {

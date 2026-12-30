@@ -40,10 +40,10 @@ Whenever `flyctl` is run, it will look for a `fly.toml` file in the current dire
 
 ## Primary region
 
-`fly deploy` uses the `primary_region` option to determine where to create new Machines, as well as to set the `PRIMARY_REGION` environment variable within the Machines it deploys. Replace `ord` with the three-letter code for your [Fly Region](/reference/regions) of choice.
+`fly deploy` uses the `primary_region` option to determine where to create new Machines, as well as to set the `PRIMARY_REGION` environment variable within the Machines it deploys. Replace `iad` with the three-letter code for your [Fly Region](/reference/regions) of choice.
 
 ```toml
-primary_region = "ord"
+primary_region = "iad"
 ```
 
 ## Runtime options
@@ -236,7 +236,7 @@ It is also possible to explicitly define the Machine size by setting `[deploy.re
 
 A non-zero exit status from this command will stop the deployment. `fly deploy` will display logs from the command. Logs are available via `fly logs` as well.
 
-To ensure the command runs in a specific region, such as `dfw`, set `PRIMARY_REGION = 'dfw'` in your application environment in `fly.toml` or with `fly deploy -e PRIMARY_REGION=dfw`. Setting `PRIMARY_REGION` is important if you're running [database replicas in multiple regions](/unmanaged-postgres/advanced-guides/high-availability-and-global-replication).
+To ensure the command runs in a specific region, such as `iad`, set `PRIMARY_REGION = 'iad'` in your application environment in `fly.toml` or with `fly deploy -e PRIMARY_REGION=iad`. Setting `PRIMARY_REGION` is important if you're running [database replicas in multiple regions](/unmanaged-postgres/advanced-guides/high-availability-and-global-replication).
 
 The environment variable `RELEASE_COMMAND=1` is set within the temporary release Machine. You can use this to define behavior in your Dockerfile's `ENTRYPOINT`  that's conditional on being run on a release Machine.
 

@@ -219,7 +219,7 @@ Backup Region:
 Adjust that to permit more regions. For our test database, we made a primary in `eu-west-1` (Ireland), and two read-only regions in `us-west-2` (US) and `ap-southeast-2` (Australia). Suitably distributed to test the latency. And so we'll adjust the regions our sample Fly app can run in to use roughly matching Fly regions:
 
 ```bash
-fly regions set lhr sea syd
+fly regions set lhr sjc sin
 ```
 
 Now we need to scale the app to put a vm in each of those regions:
@@ -235,12 +235,12 @@ Confirm the new vms have been placed by waiting a few moments and then running `
 ```
 Instances
 ID              PROCESS VERSION REGION  DESIRED STATUS  HEALTH CHECKS           RESTARTS        CREATED
-abcdefgh        app     2       syd     run     running 2 total, 2 passing      0               33s ago
-abcdefgh        app     2       sea     run     running 2 total, 2 passing      0               33s ago
+abcdefgh        app     2       sin     run     running 2 total, 2 passing      0               33s ago
+abcdefgh        app     2       sjc     run     running 2 total, 2 passing      0               33s ago
 abcdefgh        app     2       lhr     run     running 2 total, 2 passing      0               1m2s ago
 ```
 
-**Note:** You may want to run `fly logs`. If you have not edited our sample app to remove our debug logs, you should see each vm making a choice at run-time for which database it should connect to. For example for the vm launched in `sea` _we_ saw _... the closest available database should be this one: us-west.connect.psdb.cloud_. For the vm launched in `syd` we _instead_ saw: _...the closest available database should be this one: aws-ap-southeast-2.connect.psdb.cloud_. Perfect! Each of those vms connected to the _closest_ database. You may need to adjust your region preferences (please take a look at `database.js` to see how we picked them).
+**Note:** You may want to run `fly logs`. If you have not edited our sample app to remove our debug logs, you should see each vm making a choice at run-time for which database it should connect to. For example for the vm launched in `sjc` _we_ saw _... the closest available database should be this one: us-west.connect.psdb.cloud_. For the vm launched in `sin` we _instead_ saw: _...the closest available database should be this one: aws-ap-southeast-2.connect.psdb.cloud_. Perfect! Each of those vms connected to the _closest_ database. You may need to adjust your region preferences (please take a look at `database.js` to see how we picked them).
 
 Back to the test.
 
@@ -252,10 +252,10 @@ In our case, we want to make a request that will be served by the vm we have in 
 
 ```
 #curl https://app-name-here.fly.dev/read
-{"time":19,"usingFlyRegion":"sea","usingPrimaryRegion":false,"usingDatabaseHost":"us-west.connect.psdb.cloud","data":[{"id":9,"name":"lemon"},{"id":8,"name":"blueberry"},{"id":7,"name":"grape"}]}
+{"time":19,"usingFlyRegion":"sjc","usingPrimaryRegion":false,"usingDatabaseHost":"us-west.connect.psdb.cloud","data":[{"id":9,"name":"lemon"},{"id":8,"name":"blueberry"},{"id":7,"name":"grape"}]}
 ```
 
-Perfect! We can see from that response that this request worked. It was handled by the vm in `sea` (the closest vm _this_ app has to our simulated user in `sjc`). The response shows which database it fetched the data about our fruits from: the read-only region `us-west.connect.psdb.cloud`! This confirms it didn't need to connect to the primary database, far away in Europe. A fast, low-latency read.
+Perfect! We can see from that response that this request worked. It was handled by the vm in `sjc` (the closest vm _this_ app has to our simulated user in `sjc`). The response shows which database it fetched the data about our fruits from: the read-only region `us-west.connect.psdb.cloud`! This confirms it didn't need to connect to the primary database, far away in Europe. A fast, low-latency read.
 
 #### Write
 
@@ -264,10 +264,10 @@ Perfect! We can see from that response that this request worked. It was handled 
 #{"time":20,"usingFlyRegion":"lhr","usingPrimaryRegion":true,"usingDatabaseHost":"random.eu-west-3.psdb.cloud","data":"Added a row with ID 10"}
 ```
 
-Perfect! We can see from that response that this request worked. It was handled in our primary region (`lhr`). And so the write succeeded. Despite the closest database to `sea` actually being a read-only replica. But wait ... how does this work? Well, we can see by looking at the logs for this app:
+Perfect! We can see from that response that this request worked. It was handled in our primary region (`lhr`). And so the write succeeded. Despite the closest database to `sjc` actually being a read-only replica. But wait ... how does this work? Well, we can see by looking at the logs for this app:
 
 ```
-2022-05-19T19:09:42Z app[abcdefgh] sea [info]Replaying this attempt to write to a read replica (from Fly region: sea) in the primary Fly region: lhr
+2022-05-19T19:09:42Z app[abcdefgh] sjc [info]Replaying this attempt to write to a read replica (from Fly region: sjc) in the primary Fly region: lhr
 ```
 
 That line is logged by our app's custom error handler, in `server.js`. Initially the write request was received by the closest vm to the simulated user (in the US). And that vm connected to the _closest_ database (in the US). But ... that's a read-only replica. And so that write failed, throwing an error. That error was caught by the error handler, analysed and matched. And so the app used some Fly magic to _replay_ the HTTP request _in_ the primary region (in our case that's `lhr`). And a vm in that region connects to the primary database. Which _can_ of course be written to. And so the write worked.
@@ -282,7 +282,7 @@ If your app only uses a couple of regions, it would probably be simpler for you 
 
 ## Issues
 
-If you try deploying the app to Fly and that fails, the most _likely_ reason is your `DATABASE_URL` contains at least one invalid connection string. When each vm starts, the app tries to connect to the database. If it can't (such as the provided password is wrong) it will throw an error. You can confirm that is the case by running `fly logs` after a failed deploy. If you see a line such as `sea [info]Error: Access denied for user 'username-here'` please check all your connection strings are correct and there is no space between the commas.
+If you try deploying the app to Fly and that fails, the most _likely_ reason is your `DATABASE_URL` contains at least one invalid connection string. When each vm starts, the app tries to connect to the database. If it can't (such as the provided password is wrong) it will throw an error. You can confirm that is the case by running `fly logs` after a failed deploy. If you see a line such as `sjc [info]Error: Access denied for user 'username-here'` please check all your connection strings are correct and there is no space between the commas.
 
 ## Notes
 

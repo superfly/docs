@@ -51,7 +51,7 @@ Here's a full `fly.toml` for a Laravel app with a web server, the scheduler, a q
 
 ```toml
 app = "my-laravel-app"
-primary_region = "ord"
+primary_region = "iad"
 
 [build]
   # fly launch sets these from your project
@@ -94,9 +94,9 @@ primary_region = "ord"
 Create the databases and set their connection strings as secrets, then deploy:
 
 ```bash
-fly mpg create --name my-laravel-db --region ord
+fly mpg create --name my-laravel-db --region iad
 fly mpg attach <CLUSTER_ID> --variable-name DB_URL --app my-laravel-app
-fly redis create --name my-laravel-redis --region ord
+fly redis create --name my-laravel-redis --region iad
 fly secrets set REDIS_URL="<URL printed by fly redis create>" --app my-laravel-app
 fly deploy
 ```

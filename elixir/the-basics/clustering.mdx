@@ -112,7 +112,7 @@ fly status
 ...
 Machines
 PROCESS ID              VERSION REGION  STATE   CHECKS                  LAST UPDATED
-app     6e82dd00f75687  20      sea     started 1 total, 1 passing      2023-03-16T22:01:45Z
+app     6e82dd00f75687  20      sjc     started 1 total, 1 passing      2023-03-16T22:01:45Z
 ```
 </CodeGroup>
 
@@ -134,8 +134,8 @@ fly status
 ...
 Machines
 PROCESS ID              VERSION REGION  STATE   CHECKS                  LAST UPDATED
-app     5683d474b4658e  20      sea     started 1 total, 1 passing      2023-06-16T01:49:36Z
-app     6e82dd00f75687  20      sea     started 1 total, 1 passing      2023-03-16T22:01:45Z
+app     5683d474b4658e  20      sjc     started 1 total, 1 passing      2023-06-16T01:49:36Z
+app     6e82dd00f75687  20      sjc     started 1 total, 1 passing      2023-03-16T22:01:45Z
 ```
 </CodeGroup>
 
@@ -149,7 +149,7 @@ fly logs
 ```
 ```output output
 ...
-app[5683d474b4658e] sea [info] 21:50:21.924 [info] [libcluster:fly6pn] connected to :"fly-elixir@fdaa:0:1da8:a7b:ac2:f901:4bf7:2"
+app[5683d474b4658e] sjc [info] 21:50:21.924 [info] [libcluster:fly6pn] connected to :"fly-elixir@fdaa:0:1da8:a7b:ac2:f901:4bf7:2"
 ...
 ```
 </CodeGroup>
@@ -171,10 +171,10 @@ I included the IEx prompt because it shows the IP address of the node I'm connec
 
 Fly.io makes it super easy to run VMs of your applications physically closer to your users. Through the magic of DNS, users are directed to the nearest [region](/reference/regions) where your application is located.
 
-Starting back from our baseline of a single VM running in `sea` which is Seattle, Washington (US), I'll add the region `ewr` which is NJ (US). I can do this by cloning the existing Fly Machine into my desired region:
+Starting back from our baseline of a single VM running in `sjc` which is San Jose, California (US), I'll add the region `iad` which is Ashburn, Virginia (US). I can do this by cloning the existing Fly Machine into my desired region:
 
 ```bash
-fly machine clone 6e82dd00f75687 --region ewr
+fly machine clone 6e82dd00f75687 --region iad
 ```
 
 Now our status shows we have two Machines spread across 2 regions! This puts a VM on both coasts of the US.
@@ -187,8 +187,8 @@ fly status
 ...
 Machines
 PROCESS ID              VERSION REGION  STATE   CHECKS                  LAST UPDATED
-app     0e2869ea63d486  20      ewr     started 1 total, 1 passing      2023-06-16T01:56:19Z
-app     6e82dd00f75687  20      sea     started 1 total, 1 passing      2023-03-16T22:01:45Z
+app     0e2869ea63d486  20      iad     started 1 total, 1 passing      2023-06-16T01:56:19Z
+app     6e82dd00f75687  20      sjc     started 1 total, 1 passing      2023-03-16T22:01:45Z
 ```
 </CodeGroup>
 

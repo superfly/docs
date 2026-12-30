@@ -3,7 +3,7 @@ curl -i -X POST \\
     -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/d5683210c7968e" \\
   -d '{
-      "region": "ord",
+      "region": "iad",
       "config": {
         "image": "flyio/fastify-functions",
         "guest": {
@@ -20,7 +20,7 @@ curl -i -X POST \\
   "id": "d5683210c7968e",
   "name": "quirky-machine",
   "state": "starting",
-  "region": "cdg",
+  "region": "fra",
   "instance_id": "01G3GNAB3FY1FX7P5723XCHKT0",
   "private_ip": "fdaa:0:3ec2:a7b:5adc:c12d:84b0:2",
   "config": {

@@ -63,7 +63,7 @@ You can also configure a volume to extend automatically after a certain threshol
     Example output:
     ```out 
     ? Select VM:  [Use arrows to move, type to filter]
-    > yyz: 4d891de2f66587 fdaa:0:3b99:a7b:ef:8cc4:dc49:2 withered-shadow-4027           
+    > iad: 4d891de2f66587 fdaa:0:3b99:a7b:ef:8cc4:dc49:2 withered-shadow-4027           
     Connecting to fdaa:0:3b99:a7b:ef:8cc4:dc49:2... complete
     Filesystem     1K-blocks   Used Available Use% Mounted on
     devtmpfs          103068      0    103068   0% /dev
@@ -98,7 +98,7 @@ Create an exact copy of a volume, including its data. By default, we place the n
             ID: vol_grnoq5796wwj0dkv
             Name: my_volume_name
             App: my-app-name
-        Region: yyz
+        Region: iad
             Zone: 511d
         Size GB: 3
     Encrypted: true
@@ -136,7 +136,7 @@ For Machines that aren't managed with Fly Launch (`fly.toml` and `fly deploy`), 
     For example:
 
     ```bash
-    fly machine clone 148eddeef09789 --region yyz --attach-volume vol_8l524yj0ko347zmp:/data
+    fly machine clone 148eddeef09789 --region iad --attach-volume vol_8l524yj0ko347zmp:/data
     ```
 
 1. Repeat the preceding steps as needed to create more Machines with volumes.
@@ -243,11 +243,11 @@ You can restore data from a deleted volume using a volume snapshot. At this time
 
     Example output:  
     ```out
-    ? Select region: Sydney, Australia (syd)
+    ? Select region: Singapore, Singapore (sin)
             ID: vol_mjn924o9l3q403lq
           Name: pg_data
           App: my-app-name
-        Region: syd
+        Region: sin
           Zone: 180d
       Size GB: 3
     Encrypted: true
