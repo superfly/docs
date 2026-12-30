@@ -712,7 +712,9 @@ Inside a transaction, use `SET LOCAL` and `SET LOCAL ROLE` instead. They end wit
 
 ## The SQL console
 
-The **Explore** tab's SQL console doesn't connect as one of your users. It runs as a built-in read-only role that can read every table in your databases. Database limits and SQL grants don't apply to it. Anyone in your organization who can open the cluster in the dashboard can use it.
+<Warning>
+The **Explore** tab's SQL console doesn't connect as one of your users. It runs as a built-in read-only role that can read every table in your databases. Database limits, access, and SQL grants don't apply to it. Anyone in your organization who can open the cluster in the dashboard can use it.
+</Warning>
 
 ## Still done by support
 
