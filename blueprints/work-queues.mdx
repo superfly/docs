@@ -110,7 +110,7 @@ fly scale count worker=2
 ```
 
 <Info>
-**Region tip**: Put your Redis instance and workers in the same region (e.g. `ord`, `fra`) to avoid unnecessary latency and weird race conditions.
+**Region tip**: Put your Redis instance and workers in the same region (e.g. `iad`, `fra`) to avoid unnecessary latency and weird race conditions.
 </Info>
 
 ---
@@ -177,7 +177,7 @@ Adapt this `fly.toml` to your app. Keep any existing process groups you still ne
 
 ```toml
 app = "my-node-app"
-primary_region = "ord"
+primary_region = "iad"
 kill_signal = "SIGTERM"
 kill_timeout = 120
 
