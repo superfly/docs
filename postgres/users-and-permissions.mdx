@@ -66,20 +66,24 @@ A new group role has no access. [Give it access](#give-access), or grant what it
 
 ## Database access
 
-- Only Custom users can be limited to a list of databases.
+- A Custom user can connect to every database, or only to the ones you pick. Other users reach every database.
 - "All databases" includes databases created later. A list doesn't, so add new databases to it yourself.
-- Removing a database from a user ends that user's sessions in it right away.
-- A limited user keeps its role. To change its role, give it every database first.
-- In any database a limited user can reach, Custom users can't read query statistics. See [What every user can still see ↓](#what-every-user-can-still-see).
+- Custom users can't connect to the `postgres` or `template1` databases, whether or not they're limited.
+- Removing a database from a user ends that user's sessions in it, usually within seconds.
+- A limited user must be able to connect to a database before you can give it access there. Access from a group role doesn't open a database that the user can't connect to.
 
-### What every user can still see
+### Change a user's role
 
-Database limits keep a user out of other databases. They don't hide the cluster's layout:
+- A Custom user keeps the Custom role until you remove its access and give it every database.
+- Default privileges set with SQL that name the user also block the change. The error shows the `ALTER DEFAULT PRIVILEGES ... REVOKE` statements to run.
+- A user that becomes Custom loses what its old role gave it. It keeps access granted to it directly or through a group role.
+- A Schema Admin user that gets another role loses its open connections. So does a user that is given the role it already has, unless that role is Schema Admin. Other role changes keep connections open, except that a user that becomes Custom loses its sessions in `postgres` and `template1`.
 
-- Every user can see the names of all databases and roles.
-- Every user can see who is connected to which database. The text of other users' queries stays hidden.
-- Query statistics (`pg_stat_monitor`, and `pg_stat_statements` where it's installed) show other users' queries with their database and timings. `pg_stat_monitor` also shows their tables and application name. The query text stays hidden from other users, but admin users all run as `schema_admin`, so they see each other's.
-- In a database a limited user can reach, only admin users, writers, readers and users without a built-in role can read query statistics. Custom users can't, limited or not.
+### What limits don't hide
+
+Database limits keep a user out of other databases. They don't hide everything about them. Query statistics (`pg_stat_monitor`, and `pg_stat_statements` where it's installed) list the queries of every database. For other users' queries, `pg_stat_monitor` hides the text, but still shows their database, tables, application name, and timings.
+
+Limiting a Custom user turns query statistics off for every Custom user in the databases that user can reach. In other databases, a Custom user with access can read them, without the text of other users' queries.
 
 To keep two groups of users fully apart, put them on separate clusters.
 
