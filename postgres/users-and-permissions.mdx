@@ -9,7 +9,7 @@ Almost every user in a Managed Postgres cluster has one built-in role. The role 
 
 ## How access works
 
-Each user has one of these roles:
+These are the built-in roles:
 
 | Role | Name in flyctl and the API | Data | Databases |
 |------|------|------|------|
@@ -51,7 +51,7 @@ If an app runs its own migrations, give it [its own schema](#a-schema-for-an-app
 ## Database limits
 
 - A Custom user can connect to every database, or only to the ones you pick. Schema Admin, Writer, and Reader users can connect to every database.
-- "All databases" includes databases created later. A list doesn't, so add new databases to it yourself.
+- "All databases" includes databases created later. A list doesn't, so add new databases to it yourself. This page calls a user with a list a **limited user**.
 - Removing a database from a user ends that user's sessions in it, usually within seconds.
 - A limited user must be able to connect to a database before you can give it access there. Access from a group role doesn't open a database that the user can't connect to.
 
@@ -107,7 +107,7 @@ Access is per database. When you add a database, give Custom users and group rol
 
 Access covers the tables, views, materialized views, foreign tables, and sequences that `schema_admin` owns, including ones it creates later. Objects that admin users create belong to `schema_admin`.
 
-A view can show rows from schemas that the user or group role has no access to. See [Functions and views](#functions-and-views).
+A view can show rows from schemas that the user or group role has no access to.
 
 A table or sequence that another role owns is skipped without a message. Either [hand it over](#ownership) to `schema_admin` and give the access again, or connect as its owner and [grant on it with SQL](#grant-access-with-sql).
 
@@ -301,7 +301,7 @@ fly mpg users set-role $CLUSTER_ID --username reporting --role reader
 
 ## Manage users with the API
 
-You can manage users, group roles, and access with the API. The examples below show each request. The [API reference](/api/machines/postgres-clusters/list-users) covers listing, creating, changing, and deleting users. Each request needs an `Authorization: Bearer <token>` header.
+You can manage users, group roles, and access with the API. The examples below show the requests. The [API reference](/api/machines/postgres-clusters/list-users) covers listing, creating, changing, and deleting users. Each request needs an `Authorization: Bearer <token>` header.
 
 Set `CLUSTER_ID` as in the flyctl examples, and `FLY_API_TOKEN` to an organization token from [`fly tokens create org`](/flyctl/cmd/fly_tokens_create_org):
 
