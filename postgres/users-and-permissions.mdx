@@ -470,134 +470,125 @@ curl -X DELETE "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports" 
 
 ## Grant access with SQL
 
-Admin users (Schema Admin) grant access to Custom users with SQL. Admin users run as the `schema_admin` role, which owns what they create. In SQL they can:
+Use SQL for what [giving access](#give-access) doesn't do: single tables, columns, functions, views, sequences on their own, and schemas that an app owns.
 
-- `GRANT` and `REVOKE` on objects `schema_admin` owns.
+Use one way for each user or group role in a database. Giving or removing access there replaces or removes what you granted on its tables, sequences, and schemas with SQL.
+
+### Who can grant
+
+Admin users grant access with SQL. They run as the `schema_admin` role, which owns what they create. In SQL they can:
+
+- `GRANT` and `REVOKE` on objects that `schema_admin` owns.
 - Set default privileges for new objects with `ALTER DEFAULT PRIVILEGES`.
-- Add row-level security policies, and turn on `FORCE ROW LEVEL SECURITY`.
-- Take back `EXECUTE` on functions with `REVOKE EXECUTE ON FUNCTION ... FROM PUBLIC`.
-- Hand objects their own login owns to `schema_admin` with `ALTER ... OWNER TO schema_admin`. See [Ownership ↓](#ownership).
+- Create group roles, and add members to them.
+- Transfer objects owned by their own login to `schema_admin` with `REASSIGN OWNED`. See [Ownership](#ownership).
 
-Connect as an admin user to the database you want to change. For example:
+Connect as an admin user to the database you want to change:
 
 ```bash
-fly mpg connect $CLUSTER_ID -u fly-user --database analytics
+fly mpg connect $CLUSTER_ID --username fly-user --database analytics
 ```
 
-Grants only work on objects `schema_admin` owns. Before you start, check who owns your tables:
+Before you start, check who owns your tables:
 
 ```sql
 SELECT tablename, tableowner FROM pg_tables WHERE schemaname = 'public';
 ```
 
-### Read-only access to one database
+Views, sequences, and functions can have other owners too. If Postgres answers `WARNING: no privileges were granted for "<name>"`, `schema_admin` doesn't own that object. See [Ownership](#ownership).
 
-A Custom user that reads every table in `public` in the `analytics` database, and nothing else.
+The examples below use a Custom user, `reporting`.
 
-1. Create the user:
+### Single tables, columns, and sequences
 
-    ```bash
-    fly mpg users create $CLUSTER_ID -u reporting -r custom --database analytics
-    ```
+Let the user read one table:
 
-2. As an admin user, in `analytics`:
+```sql
+GRANT USAGE ON SCHEMA public TO reporting;
+GRANT SELECT ON orders TO reporting;
+```
 
-    ```sql
-    GRANT SELECT ON ALL TABLES IN SCHEMA public TO reporting;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO reporting;
-    ```
+Without the first line, the user gets `relation "orders" does not exist`.
 
-The second line covers tables admin users create later. Every user can already use the `public` schema. For another schema, also run `GRANT USAGE ON SCHEMA <schema> TO reporting;`.
+Let it read some columns only:
 
-If Postgres answers `WARNING: no privileges were granted for "<table>"`, that table belongs to another user, so `schema_admin` can't grant on it. See [Ownership ↓](#ownership) for the fix.
+```sql
+GRANT USAGE ON SCHEMA public TO reporting;
+GRANT SELECT (id, name) ON customers TO reporting;
+```
 
-### One app per database
+Let it insert into a table with a `serial` column:
 
-A Custom user for an app that reads and writes the `shop` database only.
+```sql
+GRANT USAGE ON SCHEMA public TO reporting;
+GRANT INSERT ON orders TO reporting;
+GRANT USAGE ON SEQUENCE orders_id_seq TO reporting;
+```
 
-1. Create the user:
+Without the last line, the insert fails with `permission denied for sequence orders_id_seq`.
 
-    ```bash
-    fly mpg users create $CLUSTER_ID -u shop_app -r custom --database shop
-    ```
+If you grant on all tables of `public` at once, Postgres warns `no privileges were granted for "pg_stat_monitor"`. You can ignore that warning.
 
-2. As an admin user, in `shop`:
+A user with access to one schema only can't use extension types and functions that live in `public`, until an admin user runs `GRANT USAGE ON SCHEMA public TO reporting;`.
 
-    ```sql
-    GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO shop_app;
-    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO shop_app;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public
-      GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO shop_app;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public
-      GRANT USAGE, SELECT ON SEQUENCES TO shop_app;
-    ```
+### Group roles in SQL
 
-Run migrations as an admin user, so the tables belong to `schema_admin`. If the app runs its own migrations, give it a schema named after it. Postgres's default `search_path` starts with a schema named after the user, so the app's new tables go there:
+```sql
+CREATE ROLE analysts;
+GRANT analysts TO reporting;
+```
+
+To remove a member, run `REVOKE analysts FROM reporting;`.
+
+If a guide says to run `CREATE ROLE x LOGIN PASSWORD`, create the user in the dashboard, with flyctl, or with the API instead. Then add it to a group role.
+
+### Functions and views
+
+Once a cluster has a Custom user, new functions that admin users create are closed to Custom users. An admin user has to grant `EXECUTE` first:
+
+```sql
+GRANT EXECUTE ON FUNCTION monthly_total() TO reporting;
+```
+
+The user also needs `USAGE` on the function's schema. Without `EXECUTE`, it gets `permission denied for function monthly_total`.
+
+Functions that were in a schema other than `public` before the first Custom user stay open to everyone who can use that schema.
+
+Revoke `EXECUTE` on functions with `REVOKE EXECUTE ON FUNCTION ... FROM PUBLIC`. For example, close a function in the `reports` schema, then grant it to the users who need it:
+
+```sql
+REVOKE EXECUTE ON FUNCTION reports.monthly_total() FROM PUBLIC;
+```
+
+A `SECURITY DEFINER` function that an admin user creates runs as `schema_admin`, which reads and writes everything. Anyone who can run it gets that access through it.
+
+A view runs with its owner's privileges. Granting `SELECT` on a view that an admin user created shows everything the view reads. To make a view check the caller's privileges instead, create it with `security_invoker`:
+
+```sql
+CREATE VIEW recent WITH (security_invoker = true) AS SELECT id FROM customers;
+GRANT SELECT ON recent TO reporting;
+```
+
+The user then also needs `SELECT` on `customers`.
+
+### A schema an app owns
+
+Run migrations as an admin user when you can, so the tables belong to `schema_admin`. If the app runs its own migrations, give it a schema named after its Custom user. Postgres's default `search_path` starts with a schema named after the user, so the app's new tables go there:
 
 ```sql
 CREATE SCHEMA shop_app;
 GRANT USAGE, CREATE ON SCHEMA shop_app TO shop_app;
 ```
 
-Tables the app creates belong to `shop_app`. See [Ownership ↓](#ownership) before you choose this.
+Tables the app creates belong to `shop_app`. Admin users can't grant on them, and [giving access](#give-access) skips them. To share them, run the grants as `shop_app`. For example, to let another user, `shop_reports`, read them:
 
-- Admin users can't grant on those tables. To share them, run the grants as `shop_app`. For example, to let another user on `shop`, `shop_reports`, read them:
-
-    ```sql
-    -- as an admin user
-    GRANT USAGE ON SCHEMA shop_app TO shop_reports;
-    -- as shop_app
-    GRANT SELECT ON ALL TABLES IN SCHEMA shop_app TO shop_reports;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA shop_app GRANT SELECT ON TABLES TO shop_reports;
-    ```
-
-- Tools that pin the schema need it set to `shop_app`. Prisma, for example, uses `public` unless the connection string sets `schema`.
-
-### A user that sees one schema
-
-A Custom user, limited to one database, that only reads the `reports` schema in it.
-
-1. Create the user, limited to that database:
-
-    ```bash
-    fly mpg users create $CLUSTER_ID -u partner -r custom --database analytics
-    ```
-
-2. As an admin user, in `analytics`:
-
-    ```sql
-    CREATE SCHEMA IF NOT EXISTS reports;
-    GRANT USAGE ON SCHEMA reports TO partner;
-    GRANT SELECT ON ALL TABLES IN SCHEMA reports TO partner;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA reports GRANT SELECT ON TABLES TO partner;
-    ```
-
-`partner` can see the names of tables in other schemas, but can't read them.
-
-### Functions and views
-
-- Every user can run a new function, Custom users included, since Postgres grants `EXECUTE` to `PUBLIC` by default.
-- A `SECURITY DEFINER` function an admin user creates runs as `schema_admin`, which reads and writes everything. Anyone who can run it gets that access through it.
-- Stop new functions from being executable by everyone, then grant `EXECUTE` to the users who need it:
-
-    ```sql
-    ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
-    ```
-
-- A view runs with its owner's privileges. Granting `SELECT` on a view an admin user created exposes everything the view reads.
-
-### What no user can do in SQL
-
-- Create login users or set passwords. Use the dashboard, flyctl or the API.
-- Change or drop the built-in and system roles, `_custom` included, add members to them, or grant them privileges.
-- Use `SUPERUSER`, `REPLICATION`, `BYPASSRLS` or `CREATEDB`.
-- Rename roles.
-
-These fail with errors such as:
-
-- `MPG system roles cannot be modified`
-- `role passwords can only be managed through flyctl or the fly dashboard`
-- `login users can only be created through flyctl or the fly dashboard`
+```sql
+-- as an admin user
+GRANT USAGE ON SCHEMA shop_app TO shop_reports;
+-- as shop_app
+GRANT SELECT ON ALL TABLES IN SCHEMA shop_app TO shop_reports;
+ALTER DEFAULT PRIVILEGES IN SCHEMA shop_app GRANT SELECT ON TABLES TO shop_reports;
+```
 
 ### Ownership
 
