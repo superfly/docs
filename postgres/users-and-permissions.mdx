@@ -592,22 +592,66 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA shop_app GRANT SELECT ON TABLES TO shop_repor
 
 ### Ownership
 
-- Objects admin users create belong to `schema_admin`. Every admin user can change them, and grant on them.
-- Tables can also belong to an admin user's own login, for example tables it created after `SET ROLE NONE`. Admin sessions start as `schema_admin`, which can't change objects the login owns. Switch to the login for one transaction and hand the objects over:
+- Objects that admin users create belong to `schema_admin`. Every admin user can change them, and grant on them.
+- An admin user can't hand over tables another user owns. Run the grants as the user that owns them, or ask support to give them to `schema_admin`. When a Custom user owns them, you can also [hand them over yourself](#hand-over-what-a-custom-user-owns).
+- A Custom user runs as itself, so objects it creates belong to it.
 
-    ```sql
-    BEGIN;
-    SET LOCAL ROLE NONE;
-    ALTER TABLE orders OWNER TO schema_admin;
-    COMMIT;
-    ```
+Objects can also belong to an admin user's own login, for example tables it created after `SET ROLE NONE`. To transfer them, connect as that user and run this in each database:
 
-    `SET LOCAL` ends with the transaction, so it's safe through PgBouncer in transaction mode. `schema_admin` also needs `CREATE` on the table's schema. If the login created that schema, hand it over first, in the same transaction: `ALTER SCHEMA <schema> OWNER TO schema_admin;`.
-- Tables another user owns can't be handed over by an admin user. Run the grants as the user that owns them, or ask support to give them to `schema_admin`.
-- Admin users all run as `schema_admin`, so `current_user` is `schema_admin` for each of them. In row-level security policies, use `session_user` to tell users apart.
-- `schema_admin` owns your tables, so admin users skip row-level security on them unless you run `ALTER TABLE ... FORCE ROW LEVEL SECURITY`.
-- Custom users run as themselves. Objects a Custom user creates belong to that user.
-- You can't delete a user that owns objects. Deleting it fails with a message like `user "shop_app" owns objects in database "shop"; reassign or drop them before dropping the user`. Drop those objects first. An admin user can drop a schema `schema_admin` owns, with everything in it, using `DROP SCHEMA ... CASCADE`.
+```sql
+BEGIN;
+SET LOCAL ROLE NONE;
+REASSIGN OWNED BY CURRENT_USER TO schema_admin;
+COMMIT;
+```
+
+`SET LOCAL` ends with the transaction, so it's safe through PgBouncer in transaction mode.
+
+### Hand over what a Custom user owns
+
+To hand over what a Custom user owns, make it an admin user for a short time. It reads and writes everything from step 4 to step 6.
+
+1. Write down the user's access and databases.
+2. Remove its access in every database. Also revoke any default privileges given to it with SQL, with `ALTER DEFAULT PRIVILEGES ... REVOKE`.
+3. Give it every database.
+4. Change its role to Schema Admin.
+5. Connect as the user, and run the `REASSIGN OWNED` transaction above in each database where it owns objects.
+6. Change its role back to Custom. Then give back its databases and access.
+
+The objects now belong to `schema_admin`, so access covers them.
+
+### Delete a user that owns objects
+
+You can't delete a user that owns objects. The deletion fails with a message like `user "shop_app" owns objects in database "shop"; reassign or drop them before dropping the user`.
+
+To keep the objects, [hand them over](#hand-over-what-a-custom-user-owns) first. That drops nothing. To remove them, drop them. An admin user can drop a schema that `schema_admin` owns, with everything in it, using `DROP SCHEMA ... CASCADE`.
+
+<Warning>
+`DROP SCHEMA ... CASCADE` deletes everything in the schema, including objects that other users own. You can't undo it.
+</Warning>
+
+### What no user can do in SQL
+
+- Create login users, set passwords, or rename roles.
+- Change or drop the built-in and system roles, add members to them, or grant them privileges.
+
+These statements fail, run as an admin user:
+
+| Statement | Error |
+|------|------|
+| `CREATE ROLE x LOGIN`, `CREATE USER x` | `login users can only be created through flyctl or the fly dashboard` |
+| `CREATE ROLE x LOGIN PASSWORD 'y'`, `ALTER ROLE x PASSWORD 'y'`, `ALTER ROLE x RENAME TO y` | `role passwords can only be managed through flyctl or the fly dashboard` |
+| `CREATE ROLE pg_x` | `role name "pg_x" is reserved` |
+| `GRANT analysts TO pg_monitor` | `roles starting with "pg_" cannot be made members of other roles` |
+| `GRANT reader TO reporting`, `GRANT analysts TO writer` | `MPG system roles cannot be modified` |
+| `GRANT pg_read_all_stats TO reporting` | `permission denied to grant role "pg_read_all_stats"` |
+| `CREATE ROLE x CREATEROLE` | `only MPG can give roles the CREATEROLE attribute` |
+| `CREATE ROLE x BYPASSRLS`, `CREATE ROLE x CREATEDB` | `permission denied to create role` |
+| `ALTER ROLE reporting CONNECTION LIMIT 5` | `permission denied to alter role` |
+| `DROP ROLE reporting`, where `reporting` is a user | `permission denied to drop role` |
+| `REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC` | `permission denied for function pgsm_create_14_view`. Nothing is revoked |
+
+`GRANT CREATE ON SCHEMA public` and `GRANT TEMPORARY ON DATABASE` to a Custom user only give a `WARNING: no privileges were granted`, and change nothing.
 
 ## Connect with GUI tools
 
