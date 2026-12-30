@@ -35,7 +35,7 @@ If you're already comfortable with queues, skip ahead. But if you’ve been stuf
 - **Responsiveness**: Return HTTP responses instantly. Let workers take their time.
 - **Scalability**: Scale web servers and workers independently. No need to waste compute on idle async calls.
 - **Retries**: Jobs can fail and retry cleanly, without blocking a request or annoying a user.
-- **Cost efficiency** depends on how you run the worker. An on-demand Machine can stop between jobs. A polling worker uses compute even when the queue is empty.
+- **Cost efficiency**: Depends on how you run the worker. An on-demand Machine can stop between jobs. A polling worker uses compute even when the queue is empty.
 - **Persistence**: Jobs don’t care if a user closes their browser tab. Work still gets done.
 
 ---
@@ -145,7 +145,16 @@ BullMQ plays nicely with TypeScript, has good docs, and integrates well with mod
 
 Provision Redis via Upstash or use `fly redis create`.
 
-In `worker.mjs`, pass your Redis connection options to BullMQ. Here, `connection` is the options object your app exports from `redis.mjs`. Point the producer and worker at the same queue.
+Set the `REDIS_URL` [app secret](/apps/secrets) to your private Upstash Redis URL. In `redis.mjs`, set `family: 6` so ioredis connects over [Fly's private IPv6 network](/getting-started/troubleshooting#redis-and-valkey).
+
+```javascript
+const url = process.env.REDIS_URL;
+if (!url) throw new Error("Set REDIS_URL");
+
+export const connection = { url, family: 6 };
+```
+
+Import `connection` in both your producer and `worker.mjs`. Use the same queue name in both.
 
 ```javascript
 import { Worker } from "bullmq";
@@ -162,7 +171,7 @@ process.once("SIGTERM", async () => {
 
 ### Run a Node.js worker alongside your web app
 
-Put `server.mjs`, `worker.mjs`, and their dependencies in the same image. Use two [process groups](/launch/processes) to run them on separate Machines. The web server listens on `0.0.0.0:8080`. The worker doesn't need an HTTP port.
+Put `server.mjs`, `worker.mjs`, `redis.mjs`, and their dependencies in the same image. Use two [process groups](/launch/processes) to run them on separate Machines. The web server listens on `0.0.0.0:8080`. The worker doesn't need an HTTP port.
 
 Adapt this `fly.toml` to your app. Keep any existing process groups you still need. Deploying removes the Machines for groups you leave out.
 
