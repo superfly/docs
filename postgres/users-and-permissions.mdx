@@ -77,7 +77,7 @@ A new group role has no access. [Give it access](#give-access), or grant what it
 - A Custom user keeps the Custom role until you remove its access and give it every database.
 - Default privileges set with SQL that name the user also block the change. The error shows the `ALTER DEFAULT PRIVILEGES ... REVOKE` statements to run.
 - A user that becomes Custom loses what its old role gave it. It keeps access granted to it directly or through a group role.
-- A Schema Admin user that gets another role loses its open connections. So does a user that is given the role it already has, unless that role is Schema Admin. Other role changes keep connections open, except that a user that becomes Custom loses its sessions in `postgres` and `template1`.
+- An admin user that gets another role loses its open connections. So does a user that is given the role it already has, unless that role is Schema Admin. Other role changes keep connections open, except that a user that becomes Custom loses its sessions in `postgres` and `template1`.
 
 ### What limits don't hide
 
