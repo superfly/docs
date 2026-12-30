@@ -416,7 +416,7 @@ curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles?limit=2" \
 }
 ```
 
-- Lists are sorted by name in byte order, so `Team B`, a role made with SQL, comes before `auditors`.
+- Lists are sorted by name in byte order. Here `Team B`, a group role created in SQL, comes before `auditors`.
 - To get the next page, pass `next_cursor` back as `cursor`, URL-encoded and otherwise exactly as you got it. You can use any `limit` from 1 to 1000. The last page has no `next_cursor`.
 - Cursors expire 30 minutes after the first page.
 - Without `limit`, you get every role in one response.
