@@ -87,6 +87,42 @@ Limiting a Custom user turns query statistics off for every Custom user in the d
 
 To keep two groups of users fully apart, put them on separate clusters.
 
+## Give access
+
+You can give access to a Custom user or a group role in the [dashboard](#manage-users-group-roles-and-access-in-the-dashboard), with [flyctl](#with-flyctl), or with the [API](#manage-users-with-the-api). The other built-in roles already come with their access.
+
+Access is read, or read and write, on a whole database or on one schema. For single tables, columns, or functions, [use SQL](#grant-access-with-sql).
+
+| Level | Name in flyctl and the API | What it allows |
+|------|------|------|
+| Read | `read` | `SELECT` on tables and sequences |
+| Read and write | `read_write` | `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables. `USAGE`, `SELECT`, and `UPDATE` on sequences |
+
+| Scope | What it covers |
+|------|------|
+| A whole database | The `public` schema, and every schema that `schema_admin` owns, including new ones |
+| One schema | That schema only. It must be `public` or owned by `schema_admin` |
+
+### What access covers
+
+Access covers the tables, views, materialized views, foreign tables, and sequences that `schema_admin` owns, including ones it creates later. Objects that admin users create belong to `schema_admin`.
+
+A view shows what it reads. Access to a view can also show rows from schemas that the user or group role has no access to.
+
+A table or sequence that another role owns is skipped without a message. Either [hand it over](#ownership) to `schema_admin` and give the access again, or connect as its owner and [grant on it with SQL](#grant-access-with-sql).
+
+Access also lets the user or group role call the functions that everyone may run in the schemas it covers, `SECURITY DEFINER` ones included. Functions that admin users created in `public`, and functions they create after the first Custom user, need `GRANT EXECUTE` first. See [Functions and views](#functions-and-views).
+
+A user has its own access, plus the access of its group roles.
+
+### What changes when you give or remove access
+
+- Giving or removing access replaces or removes the grants on tables, sequences, and schemas that admin users made with SQL on the same database or schema. That includes wider ones, such as `TRUNCATE`.
+- Giving access again with the other level replaces the level.
+- Access to a whole database replaces access to its single schemas. While a user or group role has the whole database, you can't give or remove access to one of its schemas. Remove the database access first.
+
+The access list shows access given in the dashboard, with flyctl, or with the API, and default privileges set with SQL. Plain grants on single tables don't show there.
+
 ## Manage users in the dashboard
 
 Open your cluster's **Users** tab.
