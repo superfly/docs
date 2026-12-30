@@ -197,7 +197,7 @@ In the container, run the commands above, leaving out `sudo` (you're root in the
 
 ### Run pg_repack
 
-Only a table's owner can repack it. The tables you create belong to the `schema_admin` role, so connect as a user with the [Schema Admin role](/postgres/cluster-configuration#schema-admin), such as `fly-user`. Writer and Reader users can't repack tables. Because you aren't a superuser, pass `-k` (`--no-superuser-check`).
+Only a table's owner can repack it. The tables you create belong to the `schema_admin` role, so connect as a user with the [Schema Admin role](/postgres/cluster-configuration#schema-admin), such as `fly-user`. Writer, Reader, and Custom users can't repack them. Because you aren't a superuser, pass `-k` (`--no-superuser-check`).
 
 Use your cluster's **direct** connection string, not the pooled one. In Transaction mode, PgBouncer can move you to a different server connection between transactions, which breaks pg_repack. A direct connection also makes pg_repack's sessions ordinary Postgres sessions that you can find and end if a run gets stuck. See [Create and connect](/postgres/create-and-connect#manually-connect-an-application-using-a-connection-string) for where to find the direct connection string, and [Setting up a Proxy Connection](/postgres/create-and-connect#setting-up-a-proxy-connection) to reach it from your machine with `fly mpg proxy`.
 
