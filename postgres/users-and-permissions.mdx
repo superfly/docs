@@ -653,6 +653,33 @@ These statements fail, run as an admin user:
 
 `GRANT CREATE ON SCHEMA public` and `GRANT TEMPORARY ON DATABASE` to a Custom user only give a `WARNING: no privileges were granted`, and change nothing.
 
+## Delete a group role
+
+Delete a group role in the dashboard, with flyctl, or with the API. It takes one step: the role's memberships and access go with it, in every database.
+
+A role that owns objects can't be deleted until they are reassigned or dropped. Deleting a group role is also refused while a row security policy names it. Drop or change the policy first.
+
+In SQL, `DROP ROLE` fails until the role's grants are revoked in each database. The error is `role "analysts" cannot be dropped because some objects depend on it`, with the list in its `DETAIL`. Remove the role's access first.
+
+A role that existed before the cluster's first Custom user, or before a database was added, also holds grants that Fly.io gave it. As an admin user, run this in each database:
+
+```sql
+DO $$
+DECLARE f regprocedure;
+BEGIN
+  FOR f IN
+    SELECT p.oid FROM pg_proc p, aclexplode(p.proacl) a
+    WHERE a.grantee = 'analysts'::regrole AND a.grantor = 'schema_admin'::regrole
+  LOOP
+    EXECUTE format('REVOKE EXECUTE ON ROUTINE %s FROM analysts', f);
+  END LOOP;
+END $$;
+REVOKE USAGE ON SCHEMA public FROM analysts;
+ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM analysts;
+```
+
+Then run `DROP ROLE analysts;`. If a grant stays, delete the role in the dashboard, with flyctl, or with the API.
+
 ## Connect with GUI tools
 
 GUI tools often connect to the `postgres` database by default, and Custom users can't connect to it:
