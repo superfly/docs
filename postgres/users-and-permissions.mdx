@@ -716,31 +716,17 @@ Inside a transaction, use `SET LOCAL` and `SET LOCAL ROLE` instead. They end wit
 The **Explore** tab's SQL console doesn't connect as one of your users. It runs as a built-in read-only role that can read every table in your databases. Database limits, access, and SQL grants don't apply to it. Anyone in your organization who can open the cluster in the dashboard can use it.
 </Warning>
 
-## Still done by support
+## What support handles {#still-done-by-support}
 
 [Contact support](/about/support) for:
 
-- creating roles, for example a role to group users;
-- adding or removing members of those roles;
-- `BYPASSRLS` or `CREATEDB` on a user;
-- superuser access for a migration;
-- Postgres's predefined roles, such as `pg_read_all_stats`;
-- replication users.
+- `BYPASSRLS` or `CREATEDB` on a user
+- A connection limit or an expiry date on a user
+- Superuser access for a migration
+- Postgres's predefined roles, such as `pg_read_all_stats`
+- Replication users
+- Changing or deleting some older group roles that support made, such as one with a grant on something you don't own, like an extension's function. These answer `role "x" is not managed by this cluster's admins`
 
-## Older clusters
+Settings for one user, such as a timeout, don't need support. See [Set a timeout for one user](#set-a-timeout-for-one-user).
 
-A cluster that hasn't had the update yet gives one of these messages:
-
-| Where | Message | What it means |
-|------|------|------|
-| Dashboard | Not available on this cluster yet. It arrives with a scheduled update in your maintenance window. | The cluster can't do this yet |
-| API (501) | `Custom users and database limits are not available on this cluster yet` | The same, for Custom users and database limits |
-| API (501) | `Customer roles are not available on this cluster yet` | The same, for the roles list |
-| flyctl | `It arrives with a scheduled update in the cluster's maintenance window.` | The same, from flyctl |
-| Dashboard, flyctl, API (400) | `this cluster needs a newer Postgres image` | The cluster's Postgres setup predates Custom users. [Contact support](/about/support) |
-
-For the "not available" messages, the update arrives in your cluster's [maintenance window](/postgres/maintenance-windows). To get it sooner, move the window earlier, or contact support.
-
-For `this cluster needs a newer Postgres image`, contact support. Some older clusters don't get it from a maintenance window.
-
-On clusters whose image predates admin grants, admin users' `GRANT`s on objects `schema_admin` owns fail with `MPG system roles cannot be modified`.
+[Developer plan](/postgres/developer-plan#how-it-differs-from-other-plans) clusters have no direct support contact.
