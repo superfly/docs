@@ -183,9 +183,11 @@ To delete a group role, open the role. In the **Delete role** card, click **Dele
 
 The **Databases** tab shows which users can connect to each database. A user without a built-in role gets its access from SQL grants, so the dashboard shows **Unknown** for its databases.
 
-## Manage users with flyctl
+## With flyctl
 
-These commands need the latest flyctl. Run `fly version upgrade` to update.
+These commands need the latest flyctl. Run [`fly version upgrade`](/flyctl/cmd/fly_version_upgrade) to update.
+
+In a terminal, flyctl asks for what you leave out, and asks you to confirm a change that takes access away. The exception is `--schema`: leave it out to mean the whole database. In a script, pass every value, plus `--yes` for a change that takes access away. Where a command has a default, it applies.
 
 The examples use `$CLUSTER_ID` for your cluster's ID. Find the ID in the dashboard or with `fly mpg list`, then set it:
 
@@ -193,27 +195,33 @@ The examples use `$CLUSTER_ID` for your cluster's ID. Find the ID in the dashboa
 export CLUSTER_ID="your-cluster-id"
 ```
 
+They also use a cluster with two databases, `analytics` and `events`. Run them from top to bottom.
+
+### Create a user and give it access
+
 Create a Custom user limited to the `analytics` database:
 
 ```bash
-fly mpg users create $CLUSTER_ID -u reporting -r custom --database analytics
+fly mpg users create $CLUSTER_ID --username reporting --role custom --database analytics
 ```
 
-Repeat `--database` for more databases. Leave it out to give the user every database. In an interactive terminal, flyctl asks instead.
+Repeat `--database` for more databases, or pass `--all-databases`. In a script, leaving both out gives the user every database.
 
-Change which databases a Custom user can reach:
+Let the user read everything in `analytics`:
 
 ```bash
-fly mpg users set-databases $CLUSTER_ID -u reporting --database analytics --database events
+fly mpg users grant $CLUSTER_ID --username reporting --database analytics --level read
 ```
 
-Use `--all-databases` instead to give the user every database again. Limiting a user asks for confirmation first, since it ends the user's sessions in the databases it loses. Pass `--yes` to skip the question.
+Add `--schema <schema>` to give access to one schema only.
 
-Change a user's role:
+Change which databases the user can connect to:
 
 ```bash
-fly mpg users set-role $CLUSTER_ID -u analyst -r reader
+fly mpg users set-databases $CLUSTER_ID --username reporting --database analytics --database events
 ```
+
+Limiting a user ends its sessions in the databases it loses.
 
 List users:
 
@@ -223,26 +231,66 @@ fly mpg users list $CLUSTER_ID
 
 The table has these columns:
 
+- **NAME**: the username.
 - **ROLE**: the built-in role, or `-` for a user without one.
-- **ROLES**: the roles made with SQL that the user is a direct member of, or `-` for none. It's blank on clusters that don't report roles yet, and flyctl adds this line on stderr: `This cluster doesn't report customer roles yet. It arrives with a scheduled update in the cluster's maintenance window.`
+- **ROLES**: the group roles that the user is a direct member of, or `-` for none.
 - **DATABASES**: `all`, the user's list, `none`, or `unknown` for a user without a built-in role.
+- **ACCESS**: what a Custom user was given, such as `analytics (read)`. Access from group roles is under `fly mpg roles list`.
 
 Add `--json` for machine-readable output.
 
-List the roles made with SQL, and the members of one:
+### Create a group role
+
+```bash
+fly mpg roles create $CLUSTER_ID --role analysts
+fly mpg roles grant $CLUSTER_ID --role analysts --database analytics --level read
+fly mpg roles add-member $CLUSTER_ID --role analysts --member reporting
+```
+
+List the group roles, and the members of one:
 
 ```bash
 fly mpg roles list $CLUSTER_ID
-fly mpg roles members $CLUSTER_ID -r analytics_team
+fly mpg roles members $CLUSTER_ID --role analysts
 ```
 
-Connect as a limited user. Always pass a database the user can reach. Without `--database`, flyctl asks you to pick from every database, or uses the cluster's default one:
+### Connect and attach
+
+Connect as the user:
 
 ```bash
-fly mpg connect $CLUSTER_ID -u reporting --database analytics
+fly mpg connect $CLUSTER_ID --username reporting --database analytics
 ```
 
-`fly mpg attach` doesn't offer the Custom role for new users, since a new Custom user can't read anything. When you attach with a limited user, it only accepts one of that user's databases.
+Without `--database`, flyctl asks in a terminal, and offers a limited user only its own databases. In a script, it uses the cluster's default database if the user can reach it, or else the user's only database. If the user has several, it stops and lists them.
+
+Attach an app with the user. Here the app is `my-app`:
+
+```bash
+fly mpg attach $CLUSTER_ID --app my-app --database analytics --username reporting
+```
+
+`fly mpg attach` doesn't offer the Custom role for new users, since a new Custom user can't read anything. Create the user and give it access first. With a limited user, `attach` only accepts one of that user's databases.
+
+### Undo each step
+
+Remove the member, the group role's access, and then the group role:
+
+```bash
+fly mpg roles remove-member $CLUSTER_ID --role analysts --member reporting
+fly mpg roles revoke $CLUSTER_ID --role analysts --database analytics
+fly mpg roles delete $CLUSTER_ID --role analysts
+```
+
+Deleting a group role also removes its memberships and access, so you don't need the first two commands before the third.
+
+A Custom user needs no access and every database before it can change role:
+
+```bash
+fly mpg users revoke $CLUSTER_ID --username reporting --database analytics
+fly mpg users set-databases $CLUSTER_ID --username reporting --all-databases
+fly mpg users set-role $CLUSTER_ID --username reporting --role reader
+```
 
 ## Use the API
 
