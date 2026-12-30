@@ -34,11 +34,11 @@ A group role holds access that several users share. No one can sign in as a grou
 
 When you delete a group role in the dashboard, with flyctl, or with the API, its memberships and access go with it, in every database.
 
-You can't delete a group role that owns objects. Reassign or drop the objects first. You also can't delete a group role that a row security policy names. Drop or change the policy first.
+You can't delete a group role that owns objects. Reassign or drop the objects first. You also can't delete a group role that a row security policy names. Drop or change the policy first. If the role added members to other group roles, revoke those memberships first. The error lists the statements to run.
 
 ### The public schema
 
-A Custom user can't use the `public` schema until it gets access. Neither can a group role created after the cluster's first Custom user. Users with another role, and group roles that existed before then, keep their use of it.
+A Custom user can't use the `public` schema until you give it access. The same is true for a group role that you create when the cluster already has a Custom user, in the databases that exist at that time. Schema Admin, Writer, and Reader users can always use it.
 
 ### What you can't give a Custom user
 
@@ -60,7 +60,7 @@ If an app runs its own migrations, give it [its own schema](#a-schema-for-an-app
 For the steps, see [Change a user](#change-a-user), or use `fly mpg users set-role`.
 
 - A Custom user keeps the Custom role until you remove its access and give it every database.
-- Default privileges set with SQL that name the user also block the change. The error shows the `ALTER DEFAULT PRIVILEGES ... REVOKE` statements to run.
+- Default privileges set with SQL that name the user also block the change. Removing access clears the ones that admin users set on tables, sequences, and schemas. For the others, the error shows the `ALTER DEFAULT PRIVILEGES ... REVOKE` statements to run.
 - The user keeps its password and its group roles.
 - A user that becomes Custom loses what its old role gave it. It keeps access granted to it directly or through a group role.
 - A role change closes connections in these cases:
@@ -124,11 +124,11 @@ When you give or remove access, the user or group role loses the grants that adm
 
 The access list shows access given in the dashboard, with flyctl, or with the API, and default privileges set with SQL. Plain grants on single tables don't show there.
 
-To remove grants that you made with SQL only, remove access to the database with flyctl or the API. Access from group roles stays.
+To remove SQL grants that the list doesn't show, remove access to the database with flyctl or the API, even if the list shows none. This removes grants on tables, sequences, and schemas. Grants on functions, and on objects that another role owns, stay. Revoke those with SQL. Access from group roles also stays.
 
 ## Manage users in the dashboard
 
-Open your cluster's **Users** page. It has three tabs: **Users**, **Roles**, and **Databases**.
+Open your cluster's **Users** page. It has three tabs: **Users**, **Roles**, and **Databases**. If you don't see **Roles**, [contact support](/about/support).
 
 ### Create a Custom user
 
@@ -148,7 +148,7 @@ To change a Custom user's databases:
 2. Pick **All databases (including new ones)** or **Only these databases**, and choose the databases.
 3. Click **Save**.
 
-To change a user's role:
+To change a user's role, follow these steps. A Custom user shows the **Change role** button only after you remove its access and give it every database.
 
 1. In the **Role** card, click **Change role**.
 2. Pick the role, and click **Save**.
@@ -190,7 +190,9 @@ The **Databases** tab shows which users can connect to each database. A user wit
 
 These commands need the latest flyctl. Run [`fly version upgrade`](/flyctl/cmd/fly_version_upgrade) to update.
 
-In a terminal, flyctl asks for what you leave out, and asks you to confirm a change that takes access away. The exception is `--schema`: leave it out to mean the whole database. In a script, pass every value that has no default, plus `--yes` for a change that takes access away.
+In a terminal, flyctl asks for any value you leave out, except `--schema`. Without `--schema`, the command applies to the whole database. In a script, flyctl can't ask, so pass every value.
+
+flyctl asks you to confirm when you delete a user or group role, remove access or a member, limit a user's databases, rotate a password, or change a user to Custom. It doesn't ask before `grant`, or before a change to another role. In a script, pass `--yes` to the commands that ask.
 
 The examples use `$CLUSTER_ID` for your cluster's ID. Find the ID in the dashboard or with `fly mpg list`, then set it:
 
@@ -210,7 +212,7 @@ fly mpg users create $CLUSTER_ID --username reporting --role custom --database a
 
 Repeat `--database` for more databases, or pass `--all-databases`. In a script, leaving both out gives the user every database.
 
-Let the user read everything in `analytics`:
+Let the user read the tables in `analytics` that `schema_admin` owns:
 
 ```bash
 fly mpg users grant $CLUSTER_ID --username reporting --database analytics --level read
@@ -224,7 +226,7 @@ Change which databases the user can connect to:
 fly mpg users set-databases $CLUSTER_ID --username reporting --database analytics --database events
 ```
 
-Limiting a user ends its sessions in the databases it loses.
+This replaces the list, so name every database that the user should keep. Limiting a user ends its sessions in the databases it loses.
 
 List users:
 
@@ -238,7 +240,7 @@ The table has these columns:
 - **ROLE**: the built-in role, or `-` for a user without one.
 - **ROLES**: the group roles that the user is a direct member of, or `-` for none.
 - **DATABASES**: `all`, the user's list, `none`, or `unknown` for a user without a built-in role.
-- **ACCESS**: what a Custom user was given, such as `analytics (read)`. Access from group roles is under `fly mpg roles list`.
+- **ACCESS**: what a Custom user was given, such as `analytics (read)`, `none` for a Custom user with no access, or `-` for other users. Access from group roles is under `fly mpg roles list`.
 
 Add `--json` for machine-readable output.
 
@@ -299,7 +301,7 @@ fly mpg users set-role $CLUSTER_ID --username reporting --role reader
 
 ## Manage users with the API
 
-The [Postgres Clusters API](/api/machines/postgres-clusters/list-users) manages users, group roles, and access. Each request needs an `Authorization: Bearer <token>` header.
+You can manage users, group roles, and access with the API. The examples below show each request. The [API reference](/api/machines/postgres-clusters/list-users) covers listing, creating, changing, and deleting users. Each request needs an `Authorization: Bearer <token>` header.
 
 Set `CLUSTER_ID` as in the flyctl examples, and `FLY_API_TOKEN` to an organization token from [`fly tokens create org`](/flyctl/cmd/fly_tokens_create_org):
 
@@ -339,7 +341,7 @@ curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports/credentials
   -H "Authorization: Bearer $FLY_API_TOKEN"
 ```
 
-List users. Each one has a `username`, `role`, `roles`, `databases_limited`, and `databases`:
+List users. Each one has a `username`, `role`, `roles`, `databases_limited`, and `databases`. The response also has `custom_users_supported`, which says whether the cluster supports Custom users and database limits:
 
 ```bash
 curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users" \
@@ -421,6 +423,7 @@ curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles?limit=2" \
 }
 ```
 
+- `role_creation_enabled` says whether you can create group roles on this cluster.
 - Lists are sorted by name in byte order. Here `Team B`, a group role created in SQL, comes before `auditors`.
 - To get the next page, pass `next_cursor` back as `cursor`, URL-encoded and otherwise exactly as you got it. You can use any `limit` from 1 to 1000. The last page has no `next_cursor`.
 - Cursors expire 30 minutes after the first page.
@@ -504,9 +507,9 @@ Before you start, check who owns your tables:
 SELECT tablename, tableowner FROM pg_tables WHERE schemaname = 'public';
 ```
 
-Views, sequences, and functions can have other owners too. If Postgres answers `WARNING: no privileges were granted for "<name>"`, `schema_admin` doesn't own that object. See [Ownership](#ownership).
+Views, sequences, and functions can have other owners too. If Postgres answers `WARNING: no privileges were granted for "orders"`, or `permission denied for function monthly_total`, `schema_admin` doesn't own that object. See [Ownership](#ownership).
 
-The examples below use a Custom user named `reporting` and the tables `orders` and `customers`.
+The examples below use a Custom user named `reporting` and the tables `orders` and `customers`. If you followed the flyctl examples, change `reporting` back to Custom first.
 
 ### Single tables, columns, and sequences
 
@@ -640,7 +643,7 @@ You can't delete a user that owns objects. The deletion fails with a message lik
 To keep the objects, [hand them over](#hand-over-what-a-custom-user-owns) first. To delete them, connect as their owner and drop them. An admin user can also drop a whole schema that `schema_admin` owns with `DROP SCHEMA ... CASCADE`.
 
 <Warning>
-`DROP SCHEMA ... CASCADE` deletes everything in the schema, including objects that other users own. You can't undo it.
+`DROP SCHEMA ... CASCADE` deletes everything in the schema, including objects that other users own. It also deletes anything in other schemas that depends on them, such as views. You can't undo it.
 </Warning>
 
 ### What no user can do in SQL
@@ -693,7 +696,7 @@ Inside a transaction, use `SET LOCAL` and `SET LOCAL ROLE` instead. They end wit
 
 ## Switch into a group role
 
-An app can switch into a group role for one transaction. Some tools, such as PostgREST, expect roles with set names, such as `anon` and `authenticated`. As an admin user, create the roles and add the app's Custom user, here `shop_app`:
+An app can switch into a group role for one transaction. Some tools, such as PostgREST, switch into a role for each request. This example uses the common names `anon` and `authenticated`. As an admin user, create the roles and add the app's Custom user, here `shop_app`:
 
 ```sql
 CREATE ROLE anon;
@@ -721,6 +724,7 @@ A new group role has no access. [Give it access](#give-access), or grant what it
 - Superuser access for a migration
 - Postgres's predefined roles, such as `pg_read_all_stats`
 - Replication users
+- Giving `schema_admin` the objects that another user owns
 - Changing or deleting a group role when you get `role "x" is not managed by this cluster's admins`
 
 Settings for one user, such as a timeout, don't need support. See [Set a timeout for one user](#set-a-timeout-for-one-user).
@@ -748,7 +752,7 @@ Click **Change password** on the user's page, or run:
 fly mpg users rotate-password $CLUSTER_ID --username reporting
 ```
 
-Apps that use the old password can't open new connections, so update their secrets. Open sessions stay open unless you pass `--kill-sessions`.
+Apps that use the old password can't open new connections, so update their secrets. Open sessions stay open unless you pass `--kill-sessions` to flyctl, or send `{"kill_sessions": true}` to the API.
 
 ### Delete a user
 
@@ -758,7 +762,9 @@ Use the **Delete user** card on the user's page, the API, or flyctl:
 fly mpg users delete $CLUSTER_ID --username reporting
 ```
 
-Deleting a user ends its open sessions. If the user owns objects, see [Delete a user that owns objects](#delete-a-user-that-owns-objects).
+Check your row security policies first: deleting a user changes or deletes the policies that name it. Deleting a user also ends its open sessions.
+
+If the user owns objects, see [Delete a user that owns objects](#delete-a-user-that-owns-objects). If the user added members to group roles, revoke those memberships first. The error lists the statements to run.
 
 ### Set a timeout for one user
 
@@ -768,7 +774,7 @@ Connect as that user and run:
 ALTER ROLE reporting SET statement_timeout = '5s';
 ```
 
-It counts from the next connection. An admin user can set it for itself, but not for another user:
+The setting applies to new Postgres connections. Through PgBouncer, that can take about 10 minutes or more, because PgBouncer reuses open connections. An admin user can set it for itself, but not for another user:
 
 ```sql
 BEGIN;
@@ -779,7 +785,7 @@ COMMIT;
 
 ## Name rules
 
-Usernames and the names of new group roles use lowercase letters, digits, `-`, and `_`. They start and end with a letter or a digit, and have at most 63 characters. A user and a group role can't share a name.
+Usernames, and the names of group roles that you create in the dashboard, with flyctl, or with the API, use lowercase letters, digits, `-`, and `_`. They start and end with a letter or a digit, and have at most 63 characters. A user and a group role can't share a name.
 
 Some names are reserved, such as `postgres`, `schema_admin`, `writer`, `reader`, and names that start with `pg_` or `mpg_`. A group role also can't be named `public` or `none`.
 
@@ -796,8 +802,8 @@ Some names are reserved, such as `postgres`, `schema_admin`, `writer`, `reader`,
 | `"reporting" has access to all of database "analytics"; remove that first` | Remove access to the whole database, not to one schema |
 | `something in database "analytics" is being changed by another session; try changing access again shortly` | Try again |
 | `too many tables and sequences in database "analytics" to change access in one call; change it one schema at a time` | Give or remove access one schema at a time |
-| `The change did not finish. Try again to finish it.` | The change applied but did not finish. Repeat the same request to finish it. After creating or deleting something, check the list first |
-| `Custom users and database limits are not available on this cluster yet`, `Roles are not available on this cluster yet`, or `Access management is not available on this cluster yet` | [Contact support](/about/support) |
+| `The change did not finish. Try again to finish it.` | The change may have been applied in part. Repeat the same request to finish it. After creating or deleting something, check the list first |
+| `Custom users and database limits are not available on this cluster yet`, `Roles are not available on this cluster yet`, or `Access management is not available on this cluster yet` | You get these from flyctl and the API when the cluster doesn't support the feature. [Contact support](/about/support) |
 
 ## What is kept after a failover, restore, or fork
 
