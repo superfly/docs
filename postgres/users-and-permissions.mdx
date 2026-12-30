@@ -689,31 +689,26 @@ GUI tools often connect to the `postgres` database by default, and Custom users 
 
 A Custom user then gets:
 
-```out
+```output
 FATAL: permission denied for database "postgres"
 DETAIL: User does not have CONNECT privilege.
 ```
 
 Set the database to one the user can reach:
 
-- **DBeaver:** set **Database** in the connection settings. Leave **Show all databases** off, the default. When it's on, DBeaver lists every database, including ones the user can't reach, and opening one fails with `permission denied for database`.
+- **DBeaver:** set **Database** in the connection settings. Leave **Show all databases** off (the default). When it's on, DBeaver lists every database, including ones the user can't reach, and opening one fails with `permission denied for database`.
 - **pgAdmin:** set **Maintenance database** in the server's connection settings.
-- **psql:** `psql` defaults the database to the user name, so always pass one. With flyctl, use `fly mpg connect $CLUSTER_ID -u <user> --database <database>`.
+- **psql:** `psql` defaults the database to the user name, so always pass one. With flyctl, use `fly mpg connect $CLUSTER_ID --username <user> --database <database>`.
 
 To reach the cluster from a local tool, see [Connecting from a local machine using flyctl](/postgres/create-and-connect#connecting-from-a-local-machine-using-flyctl).
 
 ## PgBouncer transaction mode
 
-In [transaction mode](/postgres/cluster-configuration#connection-pooling), clients logged in as the same user to the same database share server connections. PgBouncer doesn't reset a connection between clients. It only restores a few settings for each client, such as `TimeZone`, `client_encoding` and `application_name`. Any other `SET`, and any `SET ROLE`, run without `LOCAL` stays on the connection, and the next client to get that connection inherits it.
+[Developer plan](/postgres/developer-plan) clusters have no PgBouncer.
 
-Inside a transaction, use `SET LOCAL` and `SET LOCAL ROLE` instead. They end with the transaction:
+In [transaction mode](/postgres/cluster-configuration#connection-pooling), clients logged in as the same user to the same database share server connections. PgBouncer doesn't reset a connection between clients. It only restores a few settings for each client, such as `TimeZone`, `client_encoding`, and `application_name`. Any other `SET`, and any `SET ROLE`, run without `LOCAL` stays on the connection, and the next client to get that connection inherits it.
 
-```sql
-BEGIN;
-SET LOCAL ROLE analytics_team;
-SELECT count(*) FROM orders;
-COMMIT;
-```
+Inside a transaction, use `SET LOCAL` and `SET LOCAL ROLE` instead. They end with the transaction. See [Switch into a group role](#switch-into-a-group-role) for an example.
 
 ## The SQL console
 
