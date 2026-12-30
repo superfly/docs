@@ -1,9 +1,12 @@
 ---
 title: fly volumes snapshots list
-source_url: https://fly.io/docs/flyctl/volumes-snapshots-list/
+source_url: https://docs.fly.io/flyctl/cmd/fly_volumes_snapshots_list
 ---
 
-List snapshots associated with the specified volume.
+List the snapshots of a Fly Volume, oldest first, with each snapshot's ID,
+status, size and creation time. Unless `--app`, `FLY_APP` or fly.toml sets
+the app, it's looked up from the volume ID. Use a snapshot ID with
+`fly volumes create --snapshot-id` to restore it to a new volume.
 
 ## Usage
 ```
@@ -12,17 +15,17 @@ fly volumes snapshots list <volume id> [flags]
 ## Options
 
 ```
-  -a, --app string   Application name
-  -h, --help         help for list
-  -j, --json         JSON output
+  -a, --app string          Application name
+  -h, --help[=true|false]   help for list
+  -j, --json[=true|false]   JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly volumes snapshots](/flyctl/cmd/fly_volumes_snapshots)	 - Manage volume snapshots.
+* [fly volumes snapshots](/flyctl/cmd/fly_volumes_snapshots)	 - Manage volume snapshots

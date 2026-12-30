@@ -1,10 +1,12 @@
 ---
 title: fly storage status
-source_url: https://fly.io/docs/flyctl/storage-status/
+source_url: https://docs.fly.io/flyctl/cmd/fly_storage_status
 ---
 
-Show details about a Tigris storage bucket
-
+Show a Tigris bucket's name, status, whether it's public, and its shadow
+bucket settings. Name the bucket as an argument, or run the command in
+an app directory (or with `--app`) to use the app's bucket. When the
+bucket is found through an app, the app's name is shown too.
 
 ## Usage
 ```
@@ -13,17 +15,17 @@ fly storage status [name] [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for status
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for status
+  -y, --yes[=true|false]    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

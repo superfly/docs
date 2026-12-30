@@ -1,10 +1,34 @@
 ---
 title: fly postgres create
-source_url: https://fly.io/docs/flyctl/postgres-create/
+source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_create
 ---
 
-Create a new Postgres cluster
+Create an unmanaged Fly Postgres cluster: a new app in your organization
+running Postgres on Fly Machines with volumes, which you operate
+yourself. For Postgres that Fly.io operates for you, use
+`fly mpg create` instead.
 
+In a terminal, you're asked for anything you don't pass as a flag: the app
+name (--name or --generate-name), organization (--org or FLY_ORG), region
+(--region or FLY_REGION), and a preset configuration. Passing a sizing flag
+such as --vm-size, --initial-cluster-size or --volume-size skips the preset
+list; you're asked for the sizes you didn't pass. Choosing a single-node
+Flex preset on shared-cpu-1x also asks whether to scale it to zero after an
+hour, and no flag answers that.
+
+If no app in the organization uses the network you name with --network,
+you're asked to confirm in a terminal. Pass --yes to skip this check.
+
+Clusters are managed by repmgr (Flex) unless you pass --stolon. Use
+--fork-from to start from a copy of another Fly Postgres app's volume. A
+fork has one machine, runs in that volume's region, and keeps that cluster's
+manager unless you pass --stolon. A Flex fork keeps the source's private
+network and gets new Flycast addresses on the other networks in the same
+organization that can reach the source app. Pass --network to use only
+that network instead.
+
+The command prints the postgres user's password once; save it. Then give
+an app a connection string with `fly postgres attach`.
 
 ## Usage
 ```
@@ -13,36 +37,38 @@ fly postgres create [flags]
 ## Options
 
 ```
-      --autostart                   Automatically start a stopped Postgres app when a network request is received
-      --consul-url string           Opt into using an existing consul as the backend store by specifying the target consul url.
-      --detach                      Return immediately instead of monitoring deployment progress
-      --enable-backups              Create a new tigris bucket and enable WAL-based backups
-      --flex                        Create a postgres cluster that's managed by Repmgr (default true)
-      --fork-from string            Specify a source Postgres application to fork from. Format: <app-name> or <app-name>:<volume-id>
-      --generate-name               Generate an app name
-  -h, --help                        help for create
-      --host-dedication-id string   The dedication id of the reserved hosts for your organization (if any)
-      --image-ref string            Specify a non-default base image for the Postgres app
-      --initial-cluster-size int    Initial cluster size
-  -n, --name string                 The name of your Postgres app
-  -o, --org string                  The target Fly.io organization
-  -p, --password string             The superuser password. The password will be generated for you if you leave this blank
-  -r, --region string               The target region (see 'flyctl platform regions')
-      --snapshot-id string          Creates the volume with the contents of the snapshot
-      --stolon                      Create a postgres cluster that's managed by Stolon
-      --vm-cpu-kind string          The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
-      --vm-cpus int                 Number of CPUs (also --cpus)
-      --vm-memory string            Memory (in megabytes) to attribute to the VM (also --memory)
-      --vm-size string              The VM size to set machines to. See "fly platform vm-sizes" for valid values
-      --volume-size int             The volume size in GB
+      --autostart[=true|false]        Automatically start a stopped Postgres app when a network request is received
+      --consul-url string             Opt into using an existing consul as the backend store by specifying the target consul url.
+      --detach[=true|false]           Return immediately instead of monitoring deployment progress
+      --enable-backups[=true|false]   Create a new tigris bucket and enable WAL-based backups
+      --flex[=true|false]             Create a postgres cluster that's managed by Repmgr (default true)
+      --fork-from string              Specify a source Postgres application to fork from. Format: <app-name> or <app-name>:<volume-id>
+      --generate-name[=true|false]    Generate an app name
+  -h, --help[=true|false]             help for create
+      --host-dedication-id string     The dedication id of the reserved hosts for your organization (if any)
+      --image-ref string              Specify a non-default base image for the Postgres app
+      --initial-cluster-size int      Initial cluster size
+  -n, --name string                   The name of your Postgres app
+      --network string                Name of the custom private network to create the cluster on. A network that doesn't exist yet is created.
+  -o, --org string                    The target Fly.io organization
+  -p, --password string               The superuser password. The password will be generated for you if you leave this blank
+  -r, --region string                 The target region (see 'flyctl platform regions')
+      --snapshot-id string            Creates the volume with the contents of the snapshot
+      --stolon[=true|false]           Create a postgres cluster that's managed by Stolon
+      --vm-cpu-kind string            The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
+      --vm-cpus int                   Number of CPUs (also --cpus)
+      --vm-memory string              Memory (in megabytes) to attribute to the VM (also --memory)
+      --vm-size string                The VM size to set machines to. See "fly platform vm-sizes" for valid values
+      --volume-size int               The volume size in GB
+  -y, --yes[=true|false]              Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

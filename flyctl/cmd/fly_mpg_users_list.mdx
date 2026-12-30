@@ -1,27 +1,38 @@
 ---
 title: fly mpg users list
-source_url: https://fly.io/docs/flyctl/mpg-users-list/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_users_list
 ---
 
-List users in a Managed Postgres cluster.
+List the database users in a Managed Postgres cluster with each user's
+role.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required.
 
 ## Usage
 ```
 fly mpg users list <CLUSTER_ID> [flags]
 ```
+## Examples
+
+```
+  fly mpg users list <CLUSTER_ID>
+  fly mpg users list <CLUSTER_ID> --json
+```
 ## Options
 
 ```
-  -h, --help   help for list
-  -j, --json   JSON output
+  -h, --help[=true|false]   help for list
+  -j, --json[=true|false]   JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg users](/flyctl/cmd/fly_mpg_users)	 - Manage users in a managed postgres cluster
+* [fly mpg users](/flyctl/cmd/fly_mpg_users)	 - Manage users in a Managed Postgres cluster

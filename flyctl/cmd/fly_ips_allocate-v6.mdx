@@ -1,9 +1,13 @@
 ---
 title: fly ips allocate-v6
-source_url: https://fly.io/docs/flyctl/ips-allocate-v6/
+source_url: https://docs.fly.io/flyctl/cmd/fly_ips_allocate-v6
 ---
 
-Allocates an IPv6 address to the application
+Allocate a dedicated public IPv6 address to the app, without a prompt.
+
+With `--private`, allocate a private Flycast IPv6 address instead, for
+traffic from inside Fly's private network; `--org` (or `FLY_ORG`) and
+`--network` apply only to these. See the result with `fly ips list`.
 
 ## Usage
 ```
@@ -12,20 +16,20 @@ fly ips allocate-v6 [flags]
 ## Options
 
 ```
-  -a, --app string       Application name
-  -c, --config string    Path to application configuration file
-  -h, --help             help for allocate-v6
-      --network string   Target network name for a Flycast private IPv6 address
-  -o, --org string       The target Fly.io organization
-      --private          Allocate a private IPv6 address
-  -r, --region string    The target region (see 'flyctl platform regions')
+  -a, --app string             Application name
+  -c, --config string          Path to application configuration file
+  -h, --help[=true|false]      help for allocate-v6
+      --network string         Target network name for a Flycast private IPv6 address
+  -o, --org string             The target Fly.io organization
+      --private[=true|false]   Allocate a private IPv6 address
+  -r, --region string          The target region (see 'flyctl platform regions')
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

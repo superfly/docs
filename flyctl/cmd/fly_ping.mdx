@@ -1,20 +1,22 @@
 ---
 title: fly ping
 sidebarTitle: "Ping your App (ping)"
-source_url: https://fly.io/docs/flyctl/ping/
+source_url: https://docs.fly.io/flyctl/cmd/fly_ping
 ---
 
-Test connectivity with ICMP ping messages.
+Send ICMP ping messages over WireGuard to a host in an organization's
+private network, and print each reply with its round-trip time.
 
-This runs over WireGuard; tell us which WireGuard tunnel to use by
-running from within an app directory (with a 'fly.toml'), passing the
-'-a' flag with an app name, or the '-o' flag with an org name.
+The target can be a .internal DNS name (such as my-app.internal), a 6PN
+address starting with fdaa:, or "gateway". A name is pinged at every
+address it resolves to. With no target, it pings the WireGuard gateway, the
+first hop into the network, which checks that your WireGuard connection
+works.
 
-With no arguments, test connectivity to your gateway, the first hop
-in our network, to see if your WireGuard connection is working.
-
-The target argument can be either a ".internal" DNS name in our network
-(the name of your application) or "gateway".
+The organization is the one set with `-o` or `FLY_ORG`, or else the
+organization of the app from `-a`, `FLY_APP` or fly.toml; without any of
+these, the command fails. Pings run until you press Ctrl+C unless you set
+`--count`.
 
 ## Usage
 ```
@@ -23,20 +25,20 @@ fly ping [hostname] [flags]
 ## Options
 
 ```
-  -a, --app string        Application name
-  -c, --config string     Path to application configuration file
-  -n, --count int         Number of probes to send (0=indefinite)
-  -h, --help              help for ping
-  -i, --interval string   Interval between ping probes (default "1s")
-  -o, --org string        The target Fly.io organization
-  -s, --size int          Size of probe to send (not including headers) (default 12)
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -n, --count int           Number of probes to send (0=indefinite)
+  -h, --help[=true|false]   help for ping
+  -i, --interval string     Interval between ping probes (default "1s")
+  -o, --org string          The target Fly.io organization
+  -s, --size int            Size of probe to send (not including headers) (default 12)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

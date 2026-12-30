@@ -1,9 +1,13 @@
 ---
 title: fly sftp put
-source_url: https://fly.io/docs/flyctl/sftp-put/
+source_url: https://docs.fly.io/flyctl/cmd/fly_sftp_put
 ---
 
-The SFTP PUT uploads a file to a remote VM.
+Upload a local file to one of the app's Machines. The remote path defaults
+to the local file's name. Existing remote files are never overwritten; the
+command fails instead. New files get mode 0644 unless you set `--mode`.
+Uploading a directory needs `--recursive`, and the remote directory
+must not exist yet.
 
 ## Usage
 ```
@@ -12,31 +16,27 @@ fly sftp put <local-path> [remote-path] [flags]
 ## Options
 
 ```
-  -A, --address string         Address of VM to connect to
-  -a, --app string             Application name
-  -C, --command string         command to run on SSH session
-  -c, --config string          Path to application configuration file
-      --container string       Container to connect to
-  -h, --help                   help for put
-      --machine string         Run the console in the existing machine with the specified ID
-  -m, --mode string            File mode/permissions for the uploaded file (default: 0644) (default "0644")
-      --no-container           Connect to the machine itself rather than to one of its containers
-  -o, --org string             The target Fly.io organization
-  -g, --process-group string   The target process group (also --group)
-      --pty                    Allocate a pseudo-terminal (default: on when no command is provided)
-  -q, --quiet                  Don't print progress indicators for WireGuard
-  -R, --recursive              Upload directories recursively
-  -r, --region string          The target region (see 'flyctl platform regions')
-  -s, --select                 select available instances
-  -u, --user string            Unix username to connect as (default "root")
+  -A, --address string              Address of VM to connect to
+  -a, --app string                  Application name
+  -c, --config string               Path to application configuration file
+      --container string            Container to connect to
+  -h, --help[=true|false]           help for put
+      --machine string              Run the console in the existing machine with the specified ID
+  -m, --mode string                 File mode/permissions for the uploaded file (default: 0644) (default "0644")
+      --no-container[=true|false]   Connect to the machine itself rather than to one of its containers
+  -g, --process-group string        The target process group (also --group)
+  -q, --quiet[=true|false]          Don't print progress indicators for WireGuard
+  -R, --recursive[=true|false]      Upload directories recursively
+  -r, --region string               The target region (see 'flyctl platform regions')
+  -s, --select[=true|false]         select available instances
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly sftp](/flyctl/cmd/fly_sftp)	 - Get or put files from a remote VM.
+* [fly sftp](/flyctl/cmd/fly_sftp)	 - Transfer files to and from a Machine over SFTP

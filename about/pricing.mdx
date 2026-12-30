@@ -8,7 +8,7 @@ import { RegionPricingSelector } from "/snippets/RegionPricingSelector.jsx"
 
   <img src="/images/pricing.png" alt="Illustration by Annie Ruygt of Frankie the hot air balloon demonstrating a pricing chart on a whiteboard" />
 
-**Fly.io bills for the resources you use, with no monthly platform fee. The smallest always-on app costs \$2.19 per 30 days. A small web app with a Managed Postgres database costs about \$44 a month. The table below lists what we charge for, followed by a few examples of what real-ish apps cost.**
+**Fly.io bills for the resources you use, with no monthly platform fee. The smallest always-on app costs \$2.19 per 30 days. A small web app with a Managed Postgres database costs about \$9 a month. The table below lists what we charge for, followed by a few examples of what real-ish apps cost.**
 
 ## Everything we bill for
 
@@ -30,15 +30,31 @@ Monthly Machine prices assume 30 days of continuous runtime. Machines are billed
 | Volume snapshots | \$0.08/GB/month | First 10GB free each month. Based on data stored, not provisioned volume size |
 | Dedicated IPv4 address | \$2/month | Optional. Apps get a shared IPv4 address and IPv6 addresses at no charge |
 | Static egress IP | \$0.005/hour (~\$3.60/month) | Optional |
-| SSL certificates | \$0.10/month per single hostname; \$1/month per wildcard | First 10 single-hostname certificates are free |
-| Outbound data to the internet | \$0.02/GB in North America and Europe<br/>\$0.04/GB in Asia Pacific, Oceania, and South America<br/>\$0.12/GB in Africa and India | Inbound data is free |
+| SSL certificates | \$0.10/month per single hostname; \$1/month per wildcard | First 10 single-hostname certificates are free. Not prorated: you pay the full monthly price for a certificate that exists at any point in the month |
+| Outbound data to the internet | \$0.02/GB in North America and Europe<br/>\$0.04/GB in Asia Pacific, Oceania, and South America<br/>\$0.12/GB in Africa and India | Inbound data is free. Pulling images from the Fly.io registry is free |
 | Private network data between regions | \$0.006/GB in North America and Europe<br/>\$0.015/GB in Asia Pacific, Oceania, and South America<br/>\$0.050/GB in Africa and India | Data transfer within a region is free. Different rates apply to some older organizations; see [data transfer pricing](#data-transfer-pricing) |
-| Managed Postgres | \$38/month (Basic) to \$1,922/month (Performance) | Storage is \$0.28/GB/month based on usage. See [Managed Postgres pricing](/postgres#pricing) |
+| Managed Postgres | \$4/month (Developer) to \$1,922/month (Performance) | The Developer Postgres plan includes storage. On other plans, storage is \$0.28/GB/month based on usage. See [Managed Postgres pricing](/postgres#pricing) |
 | Support | \$29/month Standard; \$199/month Premium; Enterprise starts at \$2,500/month | Optional. Community support is free |
 | Extensions such as Tigris and Upstash | Provider's list price | Pricing is set by the extension provider and charges appear on your Fly.io invoice |
-| App builders and registry image storage | No charge | Building images with Depot or Fly builders, and storing images in the Fly.io registry, are currently free. See [App builders](#app-builders) |
+| App builders and the Fly.io registry | No charge | Building images with Depot or Fly builders, and storing, pushing and pulling images in the Fly.io registry from anywhere, are currently free. See [App builders](#app-builders) |
 
-New organizations use Pay As You Go pricing. There's no monthly platform fee; you pay for the resources and services you use.
+Your personal organization can use the [Free plan](/about/free-plan), with \$5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.
+
+## Plans
+
+Every organization is on a plan. Free and Developer have no monthly fee. On Free, your first \$5 of usage each month is covered; on Developer, you pay for the resources you use at the prices on this page. The Team plan adds a monthly fee that includes usage, higher limits, and paid support.
+
+| Plan | Monthly fee | Included usage | Key limits | Support |
+| --- | --- | --- | --- | --- |
+| [Free](/about/free-plan) | \$0 | \$5 of usage (with a card) | Personal org only: up to 3 Machines (no performance Machines), 3 Sprites, 5GB volumes, 1 member, Managed Postgres Developer plan only | Community |
+| Developer | \$0 | None | 100 active Sprites | Community; paid [support plans](/about/support) available as add-ons |
+| Team | \$250 | \$150 of usage | 2,500 Machines, 2,500 active Sprites | Standard, included |
+
+- **Free** is for your personal organization. If you use more than the month's \$5, it moves to Developer automatically. See [Free Plan](/about/free-plan) for the full details.
+- **Developer** has no monthly fee: you pay for the resources and services you use at the prices on this page. Organizations other than your personal Free organization use Developer unless they move to Team.
+- **Team** is \$250 a month and includes \$150 of monthly usage credit. The credit covers resource usage such as Machines (including performance), GPUs, Managed Postgres, Sprites, and extensions like Tigris and Upstash. It doesn't cover the plan fee, support, compliance, or Sprites subscriptions. Usage above \$150 is billed at the standard rates on this page. Team includes Standard support and compliance, and raises your limits to 2,500 Machines and 2,500 active Sprites. You can move straight from Free to Team.
+
+You choose or change your plan on the **Billing** page in the [dashboard](https://fly.io/dashboard).
 
 ## What does a typical app cost?
 
@@ -52,15 +68,14 @@ If your Machines [auto-stop](/launch/autostop-autostart) when they're idle, your
 | --- | ---: |
 | One `shared-cpu-1x` 512MB Machine, running continuously | \$3.69 |
 | 10GB volume | \$1.50 |
-| Managed Postgres, Basic plan | \$38.00 |
-| 1GB of Managed Postgres storage (assumed) | \$0.28 |
+| Managed Postgres, Developer plan, storage included | \$4.00 |
 | Volume snapshots, within the 10GB free allowance (assumed) | \$0.00 |
 | 10GB outbound data to the internet from North America (assumed) | \$0.20 |
-| **Total** | **\$43.67** |
+| **Total** | **\$9.39** |
 
 The app and database run in the same region, so data transfer between them is free. The app also uses a shared IPv4 address, which is free.
 
-In this example, Managed Postgres accounts for most of the bill. The app Machine and its 10GB volume cost \$5.19 per month.
+The [Developer Postgres plan](/postgres/developer-plan) runs a two-node cluster with up to 5GB of storage and 20 connections, and pauses only when it has no client connections, so it stays awake while the app keeps a connection open. Pick the Basic plan when the app needs more storage or connections, connection pooling, a database that never pauses, or backups kept for 10 days. Basic costs \$38 a month plus \$0.28 per GB of storage, which brings this example to about \$44 a month. See [Managed Postgres pricing](/postgres#pricing).
 
 ### A Discord bot or background worker running 24/7
 
@@ -89,19 +104,17 @@ Suppose an app runs one 1GB Machine each in Ashburn (`iad`), Frankfurt (`fra`), 
 
 Machine prices vary by region, which accounts for the different compute costs above.
 
-Cross-region private network traffic is billed in both directions. The request is billed at the rate for the region it leaves, and the response at the rate for the region it leaves. So if a small request returns a large response, most of the cost is at the responding region's rate.
+Cross-region private network traffic between Machines is billed in both directions. The request is billed at the rate for the region it leaves, and the response at the rate for the region it leaves. So if a small request returns a large response, most of the cost is at the responding region's rate. Traffic between an edge server and a Machine in another region is the exception: both directions are billed at the rate for the edge server's region.
 
 This example uses granular data transfer pricing. Organizations created before July 18, 2024 that haven't switched to granular pricing pay the public internet rate for cross-region traffic instead. See [data transfer pricing](#data-transfer-pricing).
 
 ## Is there a free tier?
 
-No. New organizations don't have a free tier or a monthly free usage allowance.
-
-New accounts do get a [free trial](/about/free-trial): \$1 of credit for Machines, Sprites and Managed Postgres, which lasts for 7 days or until you use it up. You don't need a credit card to start the trial. After the trial ends, you'll need to add a credit card to keep using billable resources.
+Yes. Every new account starts on the [Free plan](/about/free-plan). You get \$1 of credit with no credit card, and \$5 of usage every month once you add a card, for Machines, volumes, data transfer, Sprites and the \$4 Managed Postgres Developer plan. The Free plan has limits, such as up to 3 Machines.
 
 The cheapest always-on app is a `shared-cpu-1x` Machine with 256MB of RAM in Ashburn (`iad`) or Secaucus (`ewr`). It costs \$2.19 per 30 days of continuous runtime, plus any outbound data transfer (\$0.02/GB in North America and Europe).
 
-Some resources and allowances are free even after the trial ends. These include the first 10GB of volume snapshot storage each month, the first 10 single-hostname SSL certificates, inbound data transfer, shared IPv4 addresses, and IPv6 addresses.
+Some resources and allowances are free on every plan. These include the first 10GB of volume snapshot storage each month, the first 10 single-hostname SSL certificates, inbound data transfer, shared IPv4 addresses, and IPv6 addresses.
 
 Organizations on plans discontinued in October 2024 keep the free allowances included with those plans. See [Discontinued Plans](/about/discontinued-plans).
 
@@ -113,7 +126,7 @@ Organizations are administrative entities on Fly.io that let you add members, sh
 
 Organizations may be subject to automated scaling limits to prevent abuse or to help with capacity planning. Email the address in the error message if you run into such a limit and it's getting in your way.
 
-All organizations (except for Linked Organizations) require a [credit card](/about/billing#payment-options) on file.
+You don't need a credit card to start. A new account gets \$1 of one-time credit that expires after 7 days. To keep going after that, and to get \$5 of usage every month on the [Free plan](/about/free-plan), add a [credit card](/about/billing#payment-options). Organizations on the [Agent Plan](/about/mpp-credits#the-agent-plan) run on prepaid credit and don't need a card, and [Linked Organizations](/about/billing#unified-billing) are billed to their Billing Organization.
 
 ## Compute
 
@@ -129,30 +142,76 @@ For stopped Machines we charge only for the root file system (rootfs) needed for
 
 ### Machine reservation blocks
 
-You'll get a 40% discount when you reserve a block of compute time, either for `performance` Machines or `shared` Machines, in a specific region.
-Reservations apply to any number of Machines of the specified CPU class, in the specified region, in any of your organization's apps.
+Reserve Machine CPU and RAM usage for 12 months to get a discount. There are two kinds of reservation block:
+
+| | [Regional](#regional-reservation-blocks) | [Global](#global-cpuram-reservations) |
+| --- | --- | --- |
+| Covers | One CPU class (`shared` or `performance`) in one region | Both CPU classes in every region |
+| Monthly credit | Fixed sizes, from \$5 to \$2,000 | Any whole-dollar amount from \$100 to \$50,000 |
+| Payment | Upfront | Upfront or monthly |
+| Discount | 30% | 20% upfront, 10% monthly |
+
+Both kinds of reservation block:
+
+* Are backdated to the first day of the month you buy them in, so you get that month's full credit.
+* Give you a credit each month that's only valid for that month. Unused credit doesn't roll over.
+* Cover only Machine CPU and additional RAM charges.
+* Are non-refundable.
+
+Regional reservation credits are always applied before global reservation credits, when one or more credit of each kind is applicable to a given charge. Usage beyond that covered by reservation credits is billed at the regular rates. Buying a global reservation doesn't change or replace any regional blocks you already have.
+
+You buy reservation blocks on your organization's Billing page in the [dashboard](https://fly.io/dashboard). Payments are charged to your organization's payment method, and each month's credit is added once its payment succeeds. Your credits appear under **Active Credits** on the Billing page. Only organization admins can buy reservations. For [Linked Organizations](/about/billing#unified-billing), buy them on the Billing Organization.
+
+#### Regional {#regional-reservation-blocks}
+
+A regional reservation block applies to any number of Machines of one CPU class, in one region, in any of your organization's apps. You pay for 12 months upfront and get a **30% discount**. There's no limit on the number or combinations of blocks that can be purchased.
 
 The available reservation sizes are:
 
 **Performance Machines**
 
-* \$144/year for \$20/month of usage
-* \$1,440/year for \$200/month of usage
-* \$14,400/year for \$2,000/month of usage
+* \$168/year for \$20/month of usage
+* \$1,680/year for \$200/month of usage
+* \$16,800/year for \$2,000/month of usage
 
 **Shared Machines**
 
-* \$36/year for \$5/month of usage
-* \$360/year for \$50/month of usage
-* \$3,600/year for \$500/month of usage
+* \$42/year for \$5/month of usage
+* \$420/year for \$50/month of usage
+* \$4,200/year for \$500/month of usage
 
-You pay the "per year" amount upfront, and each month receive a credit worth the "per month" amount. The credit does not rollover; it's only valid for the month in which it's granted. The credit applies only to CPU and additional RAM charges.
+You pay the "per year" amount upfront, and each month receive a credit worth the "per month" amount.
 
-There's no limit on the number or combinations of blocks that can be purchased. Reservations are backdated to the first day of the month in which they're purchased.
+For example, if you purchase a \$42/year `shared` Machines block in `cdg`, you'll pay \$42 upfront and receive \$5/month of credits applicable to `shared` Machines in `cdg` for 12 months, starting with the month of the purchase. Amortised over 12 months, the \$42 upfront cost is \$3.50/month, which is a 30% discount on the \$5/month of credits you receive.
 
-For example, if you purchase a \$36/year `shared` Machines block in `cdg`, you'll pay \$36 upfront and receive \$5/month of credits applicable to `shared` Machines in `cdg` for 12 months, starting with the month of the purchase. Amortised over 12 months, the \$36 upfront cost is \$3/month, which is a 40% discount on the \$5/month of credits you receive.
+To buy a regional block:
 
-You can set up reservations via self-service in the billing section of your Fly.io [dashboard](https://fly.io/dashboard). They apply to usage starting on the 1st, so setting up reservations any time in the month will give you the credits the entire month.
+1. On your organization's Billing page, select **Buy Reservations** and choose **Regional**.
+2. Choose a Machine class, a region and a monthly CPU/RAM credit.
+3. Review the reservation, then confirm. The payment is charged straight away.
+
+#### Global {#global-cpuram-reservations}
+
+A global reservation gives you a monthly credit for Machines in every region, both `shared` and `performance`. You commit to 12 months, and either pay upfront for a **20% discount** or pay monthly for a **10% discount**.
+
+You can choose any whole-dollar monthly credit from \$100 to \$50,000. For a larger reservation, email billing@fly.io, or your support email address if you have a support plan. Some examples:
+
+| Monthly CPU/RAM credit | Total value of credit | Upfront payment (20% discount) | Monthly payment for 12 months (10% discount) |
+| --- | --- | --- | --- |
+| \$100 | \$1,200 | \$960 | \$90 |
+| \$500 | \$6,000 | \$4,800 | \$450 |
+| \$1,000 | \$12,000 | \$9,600 | \$900 |
+
+How payment works:
+
+* **Pay upfront:** one payment for all 12 months, charged when you buy.
+* **Pay monthly:** the first month is charged when you buy, and each later month is billed on the 1st. All 12 monthly payments are due, even in a month where you use less than your credit.
+
+To buy a global reservation:
+
+1. On your organization's Billing page, select **Buy Reservations** and choose **Global**.
+2. Choose **Pay upfront** or **Pay monthly**, and enter a monthly CPU/RAM credit.
+3. Review the 12-month commitment, then confirm.
 
 ## Managed Postgres
 
@@ -197,12 +256,16 @@ Fly.io offers two builders for creating Docker images from your app's source cod
 
 **There's currently no charge for builders.** You aren't charged for build time, resources, or cache, whether a build succeeds, fails, or is canceled.
 
-**There's currently no charge for storing images in the Fly.io registry** or for data transfer when Machines pull images from the registry. Images used by existing Machines are retained. Images that aren't used by any existing Machines may be deleted.
+**There's currently no charge for the Fly.io registry.** You aren't charged for storing images or for any registry traffic, including pulls to your own computer or CI. Registry traffic doesn't count as outbound data transfer.
+
+Images used by existing Machines are retained. Images that aren't used by any existing Machines may be deleted.
+
+To check what's in an image without starting a Machine, see [Inspecting an image's files](/blueprints/using-the-fly-docker-registry#inspecting-an-images-files).
 
 To build an image without deploying your app, use `fly deploy --build-only`. To also push the image to the Fly.io registry, use `fly deploy --build-only --push`.
 
 <Info>
-We may start charging for builders or registry storage in the future. If we do, we'll give you advance notice before any charges apply.
+We may start charging for builders or the registry in the future. If we do, we'll give you advance notice before any charges apply.
 </Info>
 
 ## Network prices
@@ -222,12 +285,15 @@ We use Let's Encrypt to issue certificates, and donate half of our SSL fees to t
 
 Every organization's first 10 single hostname certificates are free.
 
+Certificate prices aren't prorated. You pay the full monthly price for each certificate that exists at any point during a month, even if you add the certificate on the last day of the month, or delete the certificate or its app on the first.
+
 ### Data transfer pricing
 
 We bill for data leaving your app destined for the public internet or for apps or Machines in other regions, including:
 
 * Data egress to the Internet, from Machine to edge server to Internet
-* Data transfer over private network between regions, from Machine to edge server and edge server to Machine
+* Data transfer over private network between Machines in different regions
+* Data transfer between an edge server and a Machine in a different region, in both directions. This happens when a user's request reaches an edge server outside the Machine's region.
 * Data transfer to some extensions like Upstash Redis
 
 The following types of traffic are free:
@@ -237,6 +303,8 @@ The following types of traffic are free:
 * Data transfer from apps without an assigned IP address (for organizations not using granular data transfer rates)
 
 Fly.io pricing is per region group for outbound data transfer. You'll see a more detailed breakdown of cost per region and per traffic type on your monthly invoice.
+
+Data transfer is billed at the rate for the region the data leaves, except for traffic between an edge server and a Machine in a different region. That traffic is billed at the rate for the edge server's region in both directions, including the Machine's response. For example, if a user near Singapore reaches your app through the edge server in Singapore (`sin`) and your only Machine is in Ashburn (`iad`), the request and the response between those regions are both billed at the Asia Pacific rate.
 
 <Info>
 **Important:** Organizations created after July 18 2024 are automatically opted-in to use the granular data transfer rates and are billed at a different rate for private network data transfer between regions, per the following table. Organizations not using granular data transfer rates are billed for all data transfer (excluding that listed as free above) at the "Egress to public internet" rate.
@@ -250,9 +318,9 @@ Fly.io pricing is per region group for outbound data transfer. You'll see a more
 
 To opt-in to granular bandwidth pricing, go to the [**Organizations** page](https://fly.io/organizations) in the dashboard, click the organization name to change, then click **Switch to granular bandwidth pricing**. You won't be able to return to using the non-granular data transfer rates once you opt in.
 
-### Static Egress IPs for Machines
+### Static Egress IPs
 
-Static egress IPs for Machines provide dedicated outbound IP addresses for your Machines. When you allocate a static egress IP, you'll get both an IPv4 and IPv6 address for this single price.
+Static egress IPs provide dedicated outbound IP addresses for your app's Machines in a region. When you allocate a static egress IP, you'll get both an IPv4 and IPv6 address for this single price.
 
 * \$0.005 per hour (~\$3.60/month)
 * Machines do not have a static IP by default
@@ -275,14 +343,6 @@ You will not be billed separately for:
 
 You **will** be billed separately for data transfer to these external third-party services, including Tigris Object Storage. See our [data transfer pricing](#data-transfer-pricing) for details.
 
-## Unsupported Products
-
-### Unmanaged Fly Postgres (Unsupported)
-
-[Fly Postgres](/unmanaged-postgres) is a PostgreSQL database that you create and then manage yourself. Fly Postgres clusters are Fly Apps that consist of Machines, volumes, and any configured extra memory.
-
-The [Machine price](#compute) and [volume price](#persistent-storage-volumes) for Fly Postgres are the same as any other Machine and volume you'd run on Fly.io. Assuming the Machines are running all the time, the cost for the preset configurations is about \$2/month for a single node cluster for dev projects and from about \$82 to \$164/month for a three-node production cluster. You don't need to keep the preset configurations, you can [scale your Fly Postgres Machines](/unmanaged-postgres/managing/scaling) to suit your workload at any time.
-
 ## Legacy plans
 
 On a legacy plan and wondering what that includes? Read more about [Discontinued Plans](/about/discontinued-plans).
@@ -291,6 +351,6 @@ On a legacy plan and wondering what that includes? Read more about [Discontinued
 
 - [Billing for Fly.io](/about/billing) How invoicing, payment methods, and usage tracking work.
 - [Cost Management](/about/cost-management) Best practices for estimating, monitoring, and controlling your spend.
-- [Free Trial](/about/free-trial) What the Fly.io Free trial gives you and when billing begins.
+- [Free Plan](/about/free-plan) What the Fly.io Free plan includes and when billing begins.
 - [Organization Roles & Permissions](/security/org-roles-permissions) How org structure, permissions and billing interplay.
 - [Optimize Compute Costs: Fine‑tune your app](/apps/fine-tune-apps) Tuning machine size, memory/CPU, and stop‑/start behavior to reduce waste.

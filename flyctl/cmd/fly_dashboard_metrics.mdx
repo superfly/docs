@@ -1,9 +1,14 @@
 ---
 title: fly dashboard metrics
-source_url: https://fly.io/docs/flyctl/dashboard-metrics/
+source_url: https://docs.fly.io/flyctl/cmd/fly_dashboard_metrics
 ---
 
-Open web browser on Fly Web UI for this application's metrics
+Open the app's metrics page in the Fly.io dashboard in your browser. With
+--grafana, open the app's dashboard on Fly.io's hosted Grafana
+(fly-metrics.net) instead. The app comes from --app, FLY_APP or fly.toml.
+
+To read the same metrics in the terminal, run `fly apps metrics`, or
+`fly apps metrics query` for your own PromQL.
 
 ## Usage
 ```
@@ -12,18 +17,18 @@ fly dashboard metrics [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -g, --grafana         Open Grafana metrics dashboard directly
-  -h, --help            help for metrics
+  -a, --app string             Application name
+  -c, --config string          Path to application configuration file
+  -g, --grafana[=true|false]   Open Grafana metrics dashboard directly
+  -h, --help[=true|false]      help for metrics
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly dashboard](/flyctl/cmd/fly_dashboard)	 - Open web browser on Fly Web UI for this app
+* [fly dashboard](/flyctl/cmd/fly_dashboard)	 - Open the app's dashboard in a browser

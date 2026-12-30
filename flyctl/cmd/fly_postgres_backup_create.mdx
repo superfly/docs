@@ -1,10 +1,15 @@
 ---
 title: fly postgres backup create
-source_url: https://fly.io/docs/flyctl/postgres-backup-create/
+source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_backup_create
 ---
 
-Create a backup
+Create a backup of a Fly Postgres cluster by running it on the primary. The
+Postgres app comes from --app, FLY_APP or fly.toml. The primary needs at
+least 512MB of memory. It works only on clusters managed by repmgr (Flex),
+the default for `fly postgres create`, and only after
+`fly postgres backup enable`.
 
+See existing backups with `fly postgres backup list`.
 
 ## Usage
 ```
@@ -13,19 +18,19 @@ fly postgres backup create [flags]
 ## Options
 
 ```
-  -a, --app string             Application name
-  -c, --config string          Path to application configuration file
-  -h, --help                   help for create
-  -i, --immediate-checkpoint   Forces Postgres to perform an immediate checkpoint
-  -n, --name string            Backup name
+  -a, --app string                          Application name
+  -c, --config string                       Path to application configuration file
+  -h, --help[=true|false]                   help for create
+  -i, --immediate-checkpoint[=true|false]   Forces Postgres to perform an immediate checkpoint
+  -n, --name string                         Backup name
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly postgres backup](/flyctl/cmd/fly_postgres_backup)	 - Backup commands
+* [fly postgres backup](/flyctl/cmd/fly_postgres_backup)	 - Manage Fly Postgres backups

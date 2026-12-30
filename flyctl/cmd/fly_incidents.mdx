@@ -1,29 +1,32 @@
 ---
 title: fly incidents
-source_url: https://fly.io/docs/flyctl/incidents/
+source_url: https://docs.fly.io/flyctl/cmd/fly_incidents
 ---
 
-Show incidents that may be affecting your organization.
+Check for problems that may affect your apps. `fly incidents list` shows
+unresolved incidents from the Fly.io status page, and
+`fly incidents hosts list` shows issues on the hosts that run an app's
+Machines.
 
 ## Usage
 ```
 fly incidents [command] [flags]
 ```
 ## Available Commands
-* [hosts](/flyctl/cmd/fly_incidents_hosts)	 - Show hosts' incidents
-* [list](/flyctl/cmd/fly_incidents_list)	 - List active incidents.
+* [hosts](/flyctl/cmd/fly_incidents_hosts)	 - Show host issues affecting an app
+* [list](/flyctl/cmd/fly_incidents_list)	 - List active Fly.io platform incidents
 
 ## Options
 
 ```
-  -h, --help   help for incidents
+  -h, --help[=true|false]   help for incidents
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

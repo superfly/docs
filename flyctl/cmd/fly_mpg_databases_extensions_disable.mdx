@@ -1,29 +1,44 @@
 ---
 title: fly mpg databases extensions disable
-source_url: https://fly.io/docs/flyctl/mpg-databases-extensions-disable/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_databases_extensions_disable
 ---
 
-Disable a Postgres extension on a database in a Managed Postgres cluster.
+Disable (drop) a Postgres extension in a Managed Postgres database. With
+--force, objects that depend on the extension are dropped too (CASCADE).
+There's no confirmation prompt.
+
+With no --cluster, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, --cluster is required.
+With no --database, the cluster's only database is used; if there are
+several, you pick one in a terminal, and without a terminal --database is
+required.
 
 ## Usage
 ```
 fly mpg databases extensions disable <EXTENSION> [flags]
 ```
+## Examples
+
+```
+  fly mpg databases extensions disable pg_trgm --cluster <CLUSTER_ID> --database app
+  # --force also drops every object that depends on the extension (CASCADE):
+  fly mpg databases extensions disable pg_trgm --cluster <CLUSTER_ID> --database app --force
+```
 ## Options
 
 ```
-  -c, --cluster string    Target cluster ID
-  -d, --database string   Target database within the cluster
-      --force             Drop dependent objects as well (CASCADE)
-  -h, --help              help for disable
+  -c, --cluster string       Target cluster ID
+  -d, --database string      Target database within the cluster
+      --force[=true|false]   Drop dependent objects as well (CASCADE)
+  -h, --help[=true|false]    help for disable
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg databases extensions](/flyctl/cmd/fly_mpg_databases_extensions)	 - Manage Postgres extensions in a managed postgres cluster database
+* [fly mpg databases extensions](/flyctl/cmd/fly_mpg_databases_extensions)	 - Manage Postgres extensions in a Managed Postgres database

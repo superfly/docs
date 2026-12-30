@@ -4,6 +4,8 @@ description: "Understand how Fly Proxy stops, suspends, and starts Machines on F
 source_url: https://fly.io/docs/reference/fly-proxy-autostop-autostart/
 ---
 
+import ReplicatedDbAutostopSnippet from '/snippets/docs/replicated-db-autostop.mdx';
+
   <img src="/images/docs-stop-start.webp" alt="" />
 
 With Fly Proxy autostop/autostart, you can scale your app for peak loads and run those Machines only when needed to save on resource costs; you [don't pay for Machine CPU and RAM](/about/pricing#stopped-fly-machines) when they're in a `stopped` or `suspended` state. Fly Proxy automatically stops (or suspends) and starts existing Machines based on incoming requests to your app, and you have the option to keep a minimum number of machines running at all times in your primary region.
@@ -13,6 +15,8 @@ Autostop/autostart works for Fly Apps with a service configured in the `fly.toml
 For apps that [shut down automatically when idle](/launch/autostop-autostart#apps-that-shut-down-when-idle) and don't need autostop, the Fly Proxy can still restart your app's Machines when there's traffic.
 
 Learn how to [configure autostop/autostart](/launch/autostop-autostart).
+
+<ReplicatedDbAutostopSnippet />
 
 ## How Fly Proxy autostop/autostart works {#how-fly-proxy-autostop-autostart-works}
 

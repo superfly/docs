@@ -1,11 +1,24 @@
 ---
 title: fly agent
-source_url: https://fly.io/docs/flyctl/agent/
+source_url: https://docs.fly.io/flyctl/cmd/fly_agent
 ---
 
-The Fly agent is a background process that manages wireguard connections started by flyctl.
-Commands such as 'fly ssh' and 'fly proxy' use this agent.
-Generally, the agent starts and stops automatically. These commands are useful for debugging.
+The Fly agent is a local background process that holds the WireGuard
+tunnels flyctl opens into your Fly.io private network. Commands such as
+`fly ssh console`, `fly proxy` and `fly ping` use it, and
+start it when it isn't running. It is unrelated to AI coding agents; for
+those, see `fly setup agent`.
+
+You don't normally need these commands. Use them for debugging:
+`fly agent ping` checks the running agent and `fly agent restart`
+replaces it.
+
+The background agent writes diagnostic logs to `~/.fly/agent-logs` by
+default. Each run keeps up to two 100 MiB files. You can safely delete
+old logs. If you delete the active log, the agent recreates it on its
+next write. If your system won't let you delete an open file, run
+`fly agent stop` first. Stopping the agent interrupts sessions
+using its tunnels.
 
 
 ## Usage
@@ -22,14 +35,14 @@ fly agent [command] [flags]
 ## Options
 
 ```
-  -h, --help   help for agent
+  -h, --help[=true|false]   help for agent
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

@@ -1,9 +1,15 @@
 ---
 title: fly extensions vector destroy
-source_url: https://fly.io/docs/flyctl/extensions-vector-destroy/
+source_url: https://docs.fly.io/flyctl/cmd/fly_extensions_vector_destroy
 ---
 
-Permanently destroy an Upstash Vector index
+Permanently destroy an Upstash Vector index. This can't be undone. Name
+the index as an argument, or run the command in an app directory (or
+with `--app`) to destroy the app's index.
+
+You're asked to confirm first. Pass `--yes` to skip the prompt; without
+a terminal, `--yes` is required. The index's secrets are not removed
+from the app; unset them with `fly secrets unset`.
 
 ## Usage
 ```
@@ -12,18 +18,18 @@ fly extensions vector destroy [name] [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for destroy
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for destroy
+  -y, --yes[=true|false]    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly extensions vector](/flyctl/cmd/fly_extensions_vector)	 - Provision and manage Upstash Vector index
+* [fly extensions vector](/flyctl/cmd/fly_extensions_vector)	 - Provision and manage Upstash Vector indexes

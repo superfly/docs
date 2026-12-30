@@ -1,9 +1,16 @@
 ---
 title: fly orgs cross-network-replays enable
-source_url: https://fly.io/docs/flyctl/orgs-cross-network-replays-enable/
+source_url: https://docs.fly.io/flyctl/cmd/fly_orgs_cross-network-replays_enable
 ---
 
-Enable cross-network replays for this organization. Apps will be able to replay requests to apps in different networks within the same org.
+Allow apps in an organization to replay requests to apps on different
+networks within the same organization.
+
+Choose the organization to change with `--org` (or `FLY_ORG`). Without it, a
+slug passed as an argument is used; with neither, you pick from the
+organizations you administer in a terminal, and without a terminal the
+organization is required. You're asked to confirm unless you pass `--yes`,
+which is required without a terminal.
 
 ## Usage
 ```
@@ -12,16 +19,16 @@ fly orgs cross-network-replays enable [flags]
 ## Options
 
 ```
-  -h, --help         help for enable
-  -o, --org string   The target Fly.io organization
-  -y, --yes          Accept all confirmations (also --auto-confirm)
+  -h, --help[=true|false]   help for enable
+  -o, --org string          The target Fly.io organization
+  -y, --yes[=true|false]    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

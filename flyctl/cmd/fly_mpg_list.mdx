@@ -1,30 +1,41 @@
 ---
 title: fly mpg list
-source_url: https://fly.io/docs/flyctl/mpg-list/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_list
 ---
 
-List MPG clusters owned by the specified organization.
-If no organization is specified, the user's personal organization is used.
+List the Managed Postgres clusters in an organization, with each
+cluster's ID, region, status, plan and attached apps.
+
+Pass the organization with --org or FLY_ORG. With neither, you pick one
+from a list in a terminal; without a terminal, one of them is required.
+Use --deleted to list deleted clusters instead of active ones.
 
 ## Usage
 ```
 fly mpg list [flags]
 ```
+## Examples
+
+```
+  fly mpg list --org my-org
+  fly mpg list --org my-org --json
+  fly mpg list --org my-org --deleted
+```
 ## Options
 
 ```
-      --deleted      Show deleted clusters instead of active clusters
-  -h, --help         help for list
-  -j, --json         JSON output
-  -o, --org string   The target Fly.io organization
+      --deleted[=true|false]   Show deleted clusters instead of active clusters
+  -h, --help[=true|false]      help for list
+  -j, --json[=true|false]      JSON output
+  -o, --org string             The target Fly.io organization
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters.
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

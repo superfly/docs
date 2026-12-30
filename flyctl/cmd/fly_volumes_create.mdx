@@ -1,9 +1,21 @@
 ---
 title: fly volumes create
-source_url: https://fly.io/docs/flyctl/volumes-create/
+source_url: https://docs.fly.io/flyctl/cmd/fly_volumes_create
 ---
 
-Create a new volume for an app. Volumes are persistent storage for Fly Machines. Learn how to add a volume to your app: https://fly.io/docs/launch/volume-storage/.
+Create a Fly Volume for the app from `--app`, `FLY_APP` or fly.toml. The
+volume name is required. The region comes from `--region` or `FLY_REGION`;
+with neither, you pick one in a terminal, and without a terminal a region is
+required. By default the volume is 1GB, encrypted, and keeps snapshots for 5
+days.
+
+If the app has no other volume with this name, fly warns that each volume
+lives on a single host and asks you to confirm. Pass `--yes` to skip
+the prompt; it's required without a terminal. `--count` creates
+several volumes with the same name, without the prompt.
+
+Learn how to add a volume to your app:
+https://docs.fly.io/launch/volume-storage
 
 ## Usage
 ```
@@ -12,33 +24,33 @@ fly volumes create <volume name> [flags]
 ## Options
 
 ```
-  -a, --app string                  Application name
-  -c, --config string               Path to application configuration file
-  -n, --count int                   The number of volumes to create (default 1)
-  -h, --help                        help for create
-      --host-dedication-id string   The dedication id of the reserved hosts for your organization (if any)
-  -j, --json                        JSON output
-      --no-encryption               Do not encrypt the volume contents. Volume contents are encrypted by default.
-  -r, --region string               The target region (see 'flyctl platform regions')
-      --require-unique-zone         Place the volume in a separate hardware zone from existing volumes to help ensure availability (default true)
-      --scheduled-snapshots         Enable scheduled automatic snapshots (default true)
-  -s, --size int                    The size of volume in gigabytes (default 1)
-      --snapshot-id string          Create the volume from the specified snapshot
-      --snapshot-retention int      Snapshot retention in days (default 5)
-      --unique-zone-app-wide        Checks all volumes in app for unique zone handling, instead of only volumes with the same name (which is the default)
-      --vm-cpu-kind string          The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
-      --vm-cpus int                 Number of CPUs (also --cpus)
-      --vm-memory string            Memory (in megabytes) to attribute to the VM (also --memory)
-      --vm-size string              The VM size to set machines to. See "fly platform vm-sizes" for valid values
-  -y, --yes                         Accept all confirmations (also --auto-confirm)
+  -a, --app string                          Application name
+  -c, --config string                       Path to application configuration file
+  -n, --count int                           The number of volumes to create (default 1)
+  -h, --help[=true|false]                   help for create
+      --host-dedication-id string           The dedication id of the reserved hosts for your organization (if any)
+  -j, --json[=true|false]                   JSON output
+      --no-encryption[=true|false]          Do not encrypt the volume contents. Volume contents are encrypted by default.
+  -r, --region string                       The target region (see 'flyctl platform regions')
+      --require-unique-zone[=true|false]    Place the volume in a separate hardware zone from existing volumes to help ensure availability (default true)
+      --scheduled-snapshots[=true|false]    Enable scheduled automatic snapshots (default true)
+  -s, --size int                            The size of volume in gigabytes (default 1)
+      --snapshot-id string                  Create the volume from the specified snapshot
+      --snapshot-retention int              Snapshot retention in days (default 5)
+      --unique-zone-app-wide[=true|false]   Checks all volumes in app for unique zone handling, instead of only volumes with the same name (which is the default)
+      --vm-cpu-kind string                  The kind of CPU to use ('shared' or 'performance') (also --vm-cpukind)
+      --vm-cpus int                         Number of CPUs (also --cpus)
+      --vm-memory string                    Memory (in megabytes) to attribute to the VM (also --memory)
+      --vm-size string                      The VM size to set machines to. See "fly platform vm-sizes" for valid values
+  -y, --yes[=true|false]                    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes.
+* [fly volumes](/flyctl/cmd/fly_volumes)	 - Manage Fly Volumes

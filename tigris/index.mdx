@@ -38,6 +38,22 @@ Running the following command in a Fly.io app context -- inside an app directory
 
 To view or create new keys for an existing bucket, open the Tigris web console with `fly storage dashboard <bucket-name>` and manage keys there. For Tigris CLI use, the [Tigris CLI](#tigris-cli) sidesteps raw keys via `tigris login`.
 
+A failed `fly storage create` can leave an active access key. To review keys even if the bucket doesn't exist, run `fly storage dashboard --org <org-name>` and open **Access Keys**.
+
+Multiple keys can have the same name. Compare the key ID in the console with `AWS_ACCESS_KEY_ID` in each app or service's configuration.
+
+For a Fly app, use [`fly ssh console -a <app-name> --select`](/flyctl/cmd/fly_ssh_console) to open a shell on a running Machine. Replace `tid_example` with the key ID and run this check in that shell.
+
+```sh
+if [ "${AWS_ACCESS_KEY_ID:-}" = "tid_example" ]; then
+  echo "Key configured on this Machine"
+else
+  echo "No match on this Machine"
+fi
+```
+
+This checks only one Machine's environment. Check other Machines, deployment settings, and CI jobs too. If you find a match or can't confirm the key is unused, keep it.
+
 ### The Tigris web console
 
 The [Tigris web console](https://console.storage.dev) at `console.storage.dev` is a visual interface for managing buckets, objects, access keys, and usage. From a Fly account, open it either way:
@@ -71,6 +87,8 @@ tigris buckets list
 ```
 
 ### Delete a Tigris bucket
+
+The [access key](#access-keys) from `fly storage create` can stay active after you delete the bucket.
 
 Deleting a bucket permanently deletes the bucket and all of its objects. This can't be undone. `fly storage destroy` asks for confirmation; use `--yes` to skip the prompt in automation.
 

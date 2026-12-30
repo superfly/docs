@@ -1,34 +1,69 @@
 ---
 title: fly mpg create
-source_url: https://fly.io/docs/flyctl/mpg-create/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_create
 ---
 
-Create a new Managed Postgres cluster
+Create a Managed Postgres cluster and wait until it's ready, then print
+its connection string, including the password. The plan sets the
+cluster's CPU, memory and monthly price.
 
+The name, organization, region and plan come from --name, --org (or
+FLY_ORG), --region and --plan, or you're asked for them in a terminal. If
+your only organization is your personal one, it's used without asking.
+Without a terminal, --name and --region are required, so is --org unless
+FLY_ORG is set or you only have a personal organization, and the plan
+defaults to Basic if the organization can use it, otherwise to the cheapest
+plan the organization can use (for example, Developer for Free organizations).
+If flyctl can't fetch the organization's plans, it defaults to Basic.
+`fly mpg plans` lists the plans; `fly platform regions` marks the regions
+where Managed Postgres is available (mpg_available in --json).
+
+The connection string reaches the cluster only over your organization's
+private network, from its apps. To connect from this machine, run
+`fly mpg proxy` and use the cluster through localhost.
+
+With --json, progress goes to stderr and stdout gets one JSON object once
+the cluster is ready, with the keys id, name, organization, region, plan,
+volume_size_gb, postgis, connection_string (private network only),
+proxy_command, proxy_connection_string and dashboard_url. The
+proxy_connection_string works while proxy_command runs; both use local port
+16380, so change the port in both if it's taken.
+
+You can stop waiting with Ctrl+C; the cluster keeps provisioning. Then use
+`fly mpg status` to check on it and `fly mpg attach` to connect an app.
 
 ## Usage
 ```
 fly mpg create [flags]
 ```
+## Examples
+
+```
+  fly mpg create --name my-db --org my-org --region iad
+  fly mpg create --name my-db --org my-org --region iad --plan Launch --volume-size 50
+  fly mpg create --name my-db --org my-org --region iad --json
+```
 ## Options
 
 ```
-      --enable-postgis-support   Enable PostGIS for the Postgres cluster
-  -h, --help                     help for create
-  -n, --name string              The name of your Postgres cluster
-  -o, --org string               The target Fly.io organization
-      --pg-major-version int     The major version of Postgres to use for the Postgres cluster. Supported versions are 16 and 17. (default 16)
-      --plan string              The plan to use for the Postgres cluster: Basic, Starter, Launch, Scale, Performance
-  -r, --region string            The target region (see 'flyctl platform regions')
-      --volume-size int          Initial volume size in GB (default 10)
+      --enable-postgis-support[=true|false]   Enable PostGIS for the Postgres cluster
+  -h, --help[=true|false]                     help for create
+  -j, --json[=true|false]                     JSON output
+  -n, --name string                           The name of your Postgres cluster
+  -o, --org string                            The target Fly.io organization
+      --pg-major-version int                  The major version of Postgres to use for the Postgres cluster. Supported versions are 16, 17 and 18. (default 17)
+      --plan string                           The plan to use for the Postgres cluster: Dev-256, Basic, Starter, Launch, Scale, Performance (fly mpg plans lists them)
+  -r, --region string                         The target region (see 'flyctl platform regions')
+      --volume-size int                       Initial volume size in GB. Defaults to the plan's size.
+  -y, --yes[=true|false]                      Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters.
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

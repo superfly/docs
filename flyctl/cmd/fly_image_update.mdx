@@ -1,10 +1,24 @@
 ---
 title: fly image update
-source_url: https://fly.io/docs/flyctl/image-update/
+source_url: https://docs.fly.io/flyctl/cmd/fly_image_update
 ---
 
-Update the app's image to the latest available version.
-The update will perform a rolling restart against each Machine, which may result in a brief service disruption.
+Update each of the app's Machines to the newest version of the image it
+runs, or to the image given with --image. Each Machine restarts as it's
+updated, which can briefly interrupt service. Only images whose versions
+Fly.io tracks, such as Fly Postgres, have newer versions to move to.
+
+When a Machine's image would change, you see the config change and confirm
+it. Pass --yes to skip the prompts. It's required without a terminal.
+With --yes, fly skips Machines already on the target digest unless you
+specify a different registry, repository or tag. If you pass --image
+without a digest, fly still updates each Machine because tags can move.
+
+For Postgres apps, you confirm once, Machines already on the target image
+are skipped, and replicas are updated before the primary. Machines not
+running the official Postgres image are skipped too, and so are those whose
+role check is missing or not passing, though the command still reports that
+the cluster was updated. Check the result with `fly image show`.
 
 ## Usage
 ```
@@ -13,20 +27,20 @@ fly image update [flags]
 ## Options
 
 ```
-  -a, --app string           Application name
-  -c, --config string        Path to application configuration file
-  -h, --help                 help for update
-      --image string         Target a specific image
-      --skip-health-checks   Skip waiting for health checks between VM updates.
-  -y, --yes                  Accept all confirmations (also --auto-confirm)
+  -a, --app string                        Application name
+  -c, --config string                     Path to application configuration file
+  -h, --help[=true|false]                 help for update
+      --image string                      Target a specific image
+      --skip-health-checks[=true|false]   Skip waiting for health checks between VM updates.
+  -y, --yes[=true|false]                  Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly image](/flyctl/cmd/fly_image)	 - Manage app image
+* [fly image](/flyctl/cmd/fly_image)	 - Show and update the image an app's Machines run

@@ -1,10 +1,16 @@
 ---
 title: fly machine restart
-source_url: https://fly.io/docs/flyctl/machine-restart/
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_restart
 ---
 
-Restart one or more Fly machines
+Restart one or more Fly Machines, one at a time. Pass machine IDs as
+arguments; the app is looked up from the first ID unless `--app`, `FLY_APP`
+or `fly.toml` sets it. With no IDs, you pick machines of the app from a list
+in a terminal; without a terminal, IDs are required.
 
+For each machine, the command waits up to five minutes for it to start and
+then waits for its health checks to pass, unless you pass
+`--skip-health-checks`. It stops at the first machine that fails.
 
 ## Usage
 ```
@@ -13,21 +19,20 @@ fly machine restart [<id>...] [flags]
 ## Options
 
 ```
-  -a, --app string           Application name
-  -c, --config string        Path to application configuration file
-      --force                Force stop the machine(s)
-  -h, --help                 help for restart
-  -s, --signal string        Signal to stop the machine with (default: SIGINT)
-      --skip-health-checks   Restarts app without waiting for health checks.
-      --time int             Seconds to wait before killing the machine
+  -a, --app string                        Application name
+  -c, --config string                     Path to application configuration file
+  -h, --help[=true|false]                 help for restart
+  -s, --signal string                     Signal to stop the machine with (default: the machine's configured kill signal, or SIGINT)
+      --skip-health-checks[=true|false]   Restarts app without waiting for health checks.
+      --time int                          Seconds to wait before killing the machine (default: the machine's configured kill timeout)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

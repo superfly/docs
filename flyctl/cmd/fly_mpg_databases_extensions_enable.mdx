@@ -1,30 +1,47 @@
 ---
 title: fly mpg databases extensions enable
-source_url: https://fly.io/docs/flyctl/mpg-databases-extensions-enable/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_databases_extensions_enable
 ---
 
-Enable a Postgres extension on a database in a Managed Postgres cluster.
+Enable (install) a Postgres extension in a Managed Postgres database. The
+extension goes in the schema given by --schema; add --create-schema if
+that schema doesn't exist yet. For postgis_topology with no --schema, the
+topology schema is used and created if needed.
+
+With no --cluster, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, --cluster is required.
+With no --database, the cluster's only database is used; if there are
+several, you pick one in a terminal, and without a terminal --database is
+required.
+
+See available extensions with `fly mpg databases extensions list`.
 
 ## Usage
 ```
 fly mpg databases extensions enable <EXTENSION> [flags]
 ```
+## Examples
+
+```
+  fly mpg databases extensions enable pg_trgm --cluster <CLUSTER_ID> --database app
+  fly mpg databases extensions enable pg_stat_statements --cluster <CLUSTER_ID> --schema extensions --create-schema
+```
 ## Options
 
 ```
-  -c, --cluster string    Target cluster ID
-      --create-schema     Create the schema if it does not exist
-  -d, --database string   Target database within the cluster
-  -h, --help              help for enable
-      --schema string     Schema in which to create the extension (default: public)
+  -c, --cluster string               Target cluster ID
+      --create-schema[=true|false]   Create the schema if it does not exist
+  -d, --database string              Target database within the cluster
+  -h, --help[=true|false]            help for enable
+      --schema string                Schema in which to create the extension (defaults to the extension's default schema on v2, or public on v1)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg databases extensions](/flyctl/cmd/fly_mpg_databases_extensions)	 - Manage Postgres extensions in a managed postgres cluster database
+* [fly mpg databases extensions](/flyctl/cmd/fly_mpg_databases_extensions)	 - Manage Postgres extensions in a Managed Postgres database

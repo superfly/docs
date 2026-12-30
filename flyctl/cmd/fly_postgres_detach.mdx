@@ -1,10 +1,17 @@
 ---
 title: fly postgres detach
-source_url: https://fly.io/docs/flyctl/postgres-detach/
+source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_detach
 ---
 
-Detach a postgres cluster from an app
+Detach a Fly Postgres cluster from an app. Pass the Postgres app's name as
+the argument; the consuming app comes from --app, FLY_APP or fly.toml.
 
+You pick which attachment to remove from a list, so this needs a terminal.
+The attachment's database user is deleted from the cluster and its
+connection string secret is removed from the app. The app isn't redeployed,
+so its running Machines keep a connection string for the deleted user; run
+`fly secrets deploy` or `fly deploy` to remove it from them. The database
+itself and its data are kept.
 
 ## Usage
 ```
@@ -13,17 +20,18 @@ fly postgres detach <POSTGRES APP> [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for detach
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for detach
+  -y, --yes[=true|false]    Accepted for consistency; this command has no confirmation to skip
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

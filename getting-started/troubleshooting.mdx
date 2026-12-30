@@ -488,6 +488,7 @@ MPG clusters run on Fly's private network and aren't accessible over the public 
 **To connect from your local machine::**
 
 - Interactive psql: `fly mpg connect`
+- SQL without a session: `fly mpg connect <CLUSTER_ID> -c 'select 1'` or `fly mpg connect <CLUSTER_ID> -f script.sql`
 - Proxy to localhost: `fly mpg proxy` — forwards a local port to your database
 - WireGuard: connect to your org's private network, then use the `.flympg.net` connection string directly. Read more in this [reference guide](/blueprints/connect-private-network-wireguard).
 
@@ -547,7 +548,7 @@ Token management bugs occasionally appear in specific flyctl versions. Update fl
 
 ## Regional issues
 
-Fly runs on bare metal in [17 regions](/reference/regions). Individual hosts or regions can have issues independent of the rest.
+Fly runs on bare metal in [regions around the world](/reference/regions). Individual hosts or regions can have issues independent of the rest.
 
 **Check status first:** [status.flyio.net](https://status.flyio.net)
 
@@ -562,15 +563,15 @@ Check which region your Machines are in and whether they're healthy.
 **Mitigation: deploy to multiple regions.** If all your Machines are in `iad` and `iad` has problems, your app is down. Spread across regions:
 
 ```
-fly scale count 2 --region iad,ord
+fly scale count 2 --region iad,sjc
 ```
 
-For databases, keep read replicas in a second region. For apps where latency matters, pick regions close to your users — `lhr` and `ams` for Western Europe, `nrt` and `sin` for Asia-Pacific.
+For databases, keep read replicas in a second region. For apps where latency matters, pick regions close to your users: `lhr` and `fra` for Europe, `nrt` and `sin` for Asia-Pacific.
 
 If a region is down and you need to deploy urgently, scale into a healthy region:
 
 ```
-fly scale count 1 --region ord
+fly scale count 1 --region sjc
 ```
 
 ---

@@ -1,10 +1,11 @@
 ---
 title: fly checks
 sidebarTitle: "Manage health checks (checks)"
-source_url: https://fly.io/docs/flyctl/checks/
+source_url: https://docs.fly.io/flyctl/cmd/fly_checks
 ---
 
-Manage health checks
+View the health checks running on an app's Machines. Run `fly checks list`
+to see each check's latest status and output.
 
 ## Usage
 ```
@@ -16,16 +17,16 @@ fly checks [command] [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for checks
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for checks
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

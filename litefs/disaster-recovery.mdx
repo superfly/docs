@@ -45,8 +45,8 @@ You'll see something like this:
 ```
 Machines
 PROCESS	ID            	VERSION	REGION	STATE  	ROLE   	CHECKS	LAST UPDATED
-app    	784e900c2de378	1      	ams   	started	primary	      	2023-07-10T13:05:40Z
-app    	e784e471b39208	1      	ord   	started	replica	      	2023-07-10T13:01:16Z
+app    	784e900c2de378	1      	fra   	started	primary	      	2023-07-10T13:05:40Z
+app    	e784e471b39208	1      	iad   	started	replica	      	2023-07-10T13:01:16Z
 ```
 
 Then destroy each machine that's marked `replica`:
@@ -111,7 +111,7 @@ If you're running on the Fly Platform (or you're using Consul for lease manageme
 elsewhere), you may see the following errors in your logs:
 
 ```
-2023-07-10T13:30:25Z app[784e900c2de378] ams [info]level=INFO msg="cannot connect, \"consul\" lease already initialized with different ID: LFSCA5E3680C1C2FCFFE"
+2023-07-10T13:30:25Z app[784e900c2de378] fra [info]level=INFO msg="cannot connect, \"consul\" lease already initialized with different ID: LFSCA5E3680C1C2FCFFE"
 ```
 
 You have two options to resolve this:
@@ -196,9 +196,9 @@ fly app restart
 Once your primary node is connected to LiteFS Cloud again and your data has
 been recovered, you should go ahead and scale back up.
 
-If you're using the Fly Platform, that probably looks something like this (replacing `ord`
+If you're using the Fly Platform, that probably looks something like this (replacing `iad`
 with the region you'd like to run your new replica in):
 
 ```sh
-fly machines clone --select --region ord
+fly machines clone --select --region iad
 ```

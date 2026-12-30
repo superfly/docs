@@ -18,7 +18,7 @@ You can set up your own Redis Fly App either through Fly.io's Redis Docker Image
     mkdir fly-redis
     cd fly-redis
 
-    fly launch --image flyio/redis:6.2.6 --name fly-redis --region ams --no-deploy
+    fly launch --image flyio/redis:6.2.6 --name fly-redis --region fra --no-deploy
     ```
     - Pull the **flyio/redis:6.2.6** image from the Docker repository through `--image` argument.
     - You can specify your Redis Fly App name through the `--name` argument
@@ -38,7 +38,7 @@ You can set up your own Redis Fly App either through Fly.io's Redis Docker Image
     ```toml
     app = "fly-redis"
     # Your primary region may differ
-    primary_region = "ams"
+    primary_region = "fra"
 
     [build]
       image = "flyio/redis:6.2.6"
@@ -70,7 +70,7 @@ If you would like to use [Redis' official docker image](https://hub.docker.com/_
     mkdir off-redis
     cd off-redis
 
-    fly launch --image redis --name off-redis --region ams --no-deploy
+    fly launch --image redis --name off-redis --region fra --no-deploy
     ```
     - Pull the **redis** image from the Docker repository through the `--image` argument.
 
@@ -153,6 +153,8 @@ The simplest way to connect your local Laravel application to a Redis Fly App is
 ## _Laravel with Upstash Managed Redis Fly App_
 
 Want a fully-managed Redis Fly App? Try [Upstash Redis](https://upstash.com/)! To set up, you can follow our-in-depth guide [here](/upstash/redis) 
+
+`fly redis create` provisions an [Upstash Redis](/upstash/redis) database in your Fly.io organization. Its usage is billed on your Fly.io bill, so you don't need a separate Redis provider.
 
 Once you've configured the necessary details through the flyctl prompts, and the app deployment completes, you should get a summary of the Redis cluster you've just deployed, like so:
 ```output

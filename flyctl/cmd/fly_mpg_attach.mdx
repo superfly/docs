@@ -1,32 +1,55 @@
 ---
 title: fly mpg attach
-source_url: https://fly.io/docs/flyctl/mpg-attach/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_attach
 ---
 
-Attach a managed Postgres cluster to an app. This command will add a secret to the specified app
- containing the connection string for the database.
+Attach a Managed Postgres cluster to an app by setting a secret on the app
+(DATABASE_URL unless --variable-name says otherwise) that holds the
+cluster's connection string. The app and the cluster must be in the same
+organization, and the command fails if the app already has a secret with
+that name. The connection string, including the password, is printed
+unless you pass --hide-connection-string, which prints only the secret's
+name.
+
+With no cluster ID, you pick one from the app's organization in a
+terminal; without a terminal, the cluster ID is required. In a terminal,
+you're also asked which user and database to use, with the option to
+create new ones, unless you pass --username and --database. Without a
+terminal and without those flags, the cluster's default credentials and
+database are used.
+
+Remove the link with `fly mpg detach`.
 
 ## Usage
 ```
 fly mpg attach <CLUSTER ID> [flags]
 ```
+## Examples
+
+```
+  fly mpg attach <CLUSTER_ID> --app my-app
+  fly mpg attach <CLUSTER_ID> --app my-app --database app --username reporting
+  fly mpg attach <CLUSTER_ID> --app my-app --username reporting --variable-name REPORTING_DATABASE_URL
+  fly mpg attach <CLUSTER_ID> --app my-app --hide-connection-string
+```
 ## Options
 
 ```
-  -a, --app string             Application name
-  -c, --config string          Path to application configuration file
-  -d, --database string        The database to connect to
-  -h, --help                   help for attach
-  -u, --username string        The username to connect as
-      --variable-name string   The name of the environment variable that will be added to the attached app (default "DATABASE_URL")
+  -a, --app string                            Application name
+  -c, --config string                         Path to application configuration file
+  -d, --database string                       The database to connect to
+  -h, --help[=true|false]                     help for attach
+      --hide-connection-string[=true|false]   Print only the name of the secret, not the connection string and its password
+  -u, --username string                       The username to connect as
+      --variable-name string                  The name of the environment variable that will be added to the attached app (default "DATABASE_URL")
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters.
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

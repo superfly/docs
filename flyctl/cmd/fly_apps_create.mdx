@@ -1,11 +1,22 @@
 ---
 title: fly apps create
-source_url: https://fly.io/docs/flyctl/apps-create/
+source_url: https://docs.fly.io/flyctl/cmd/fly_apps_create
 ---
 
-Create a new application on the Fly platform.
-This command won't generate a fly.toml configuration file, but you can
-fetch one with 'fly config save -a \<app_name>'.
+Create a new Fly app without deploying anything. Pass the name as an
+argument or with --name, or use --generate-name. In a terminal with no name,
+you're asked for one (leave it blank to get a generated name); without a
+terminal, a name is required.
+
+The app goes in the organization given with --org or FLY_ORG. Otherwise you
+pick one from a list, unless your personal organization is your only one;
+without a terminal, --org is required.
+
+No fly.toml is written unless --save is set, which writes one containing
+only the app name to the working directory, asking first if one exists
+(--yes overwrites it). To build a full configuration and deploy, use
+`fly launch` instead, or fetch an existing app's configuration with
+`fly config save`.
 
 ## Usage
 ```
@@ -14,22 +25,22 @@ fly apps create <app name> [flags]
 ## Options
 
 ```
-      --generate-name    Generate an app name
-  -h, --help             help for create
-  -j, --json             JSON output
-      --name string      The app name to use
-      --network string   Specify custom network id
-  -o, --org string       The target Fly.io organization
-      --save             Save the app name to the config file
-  -y, --yes              Accept all confirmations (also --auto-confirm)
+      --generate-name[=true|false]   Generate an app name
+  -h, --help[=true|false]            help for create
+  -j, --json[=true|false]            JSON output
+      --name string                  The app name to use
+      --network string               Name of the custom private network to create the app on. A network that doesn't exist yet is created.
+  -o, --org string                   The target Fly.io organization
+      --save[=true|false]            Save the app name to the config file
+  -y, --yes[=true|false]             Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly apps](/flyctl/cmd/fly_apps)	 - Manage apps.
+* [fly apps](/flyctl/cmd/fly_apps)	 - Manage Fly apps

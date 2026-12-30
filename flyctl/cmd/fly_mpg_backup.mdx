@@ -1,31 +1,31 @@
 ---
 title: fly mpg backup
-source_url: https://fly.io/docs/flyctl/mpg-backup/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_backup
 ---
 
-Backup commands
-
+List and create backups of a Managed Postgres cluster. To restore a
+backup into a new cluster, use `fly mpg restore`.
 
 ## Usage
 ```
 fly mpg backup [command] [flags]
 ```
 ## Available Commands
-* [create](/flyctl/cmd/fly_mpg_backup_create)	 - Create MPG cluster backup.
-* [list](/flyctl/cmd/fly_mpg_backup_list)	 - List MPG cluster backups.
+* [create](/flyctl/cmd/fly_mpg_backup_create)	 - Create a backup of a Managed Postgres cluster
+* [list](/flyctl/cmd/fly_mpg_backup_list)	 - List backups of a Managed Postgres cluster
 
 ## Options
 
 ```
-  -h, --help   help for backup
+  -h, --help[=true|false]   help for backup
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters.
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

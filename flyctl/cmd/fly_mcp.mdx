@@ -1,9 +1,15 @@
 ---
 title: fly mcp
-source_url: https://fly.io/docs/flyctl/mcp/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mcp
 ---
 
-flyctl Model Context Protocol.
+Experimental commands for Model Context Protocol (MCP) servers, which AI
+clients such as Claude, Cursor and VS Code use to call tools.
+
+Use `fly setup agent` to connect coding agents to the hosted Fly MCP server.
+Run `fly mcp migrate` to move an existing local flyctl server to hosted MCP.
+`fly mcp add`, `fly mcp remove` and `fly mcp list` manage entries in
+local MCP client config files.
 
 
 ## Usage
@@ -11,28 +17,26 @@ flyctl Model Context Protocol.
 fly mcp [command] [flags]
 ```
 ## Available Commands
-* [add](/flyctl/cmd/fly_mcp_add)	 - [experimental] Add MCP proxy client to a MCP client configuration
+* [add](/flyctl/cmd/fly_mcp_add)	 - [experimental] Add an app's MCP server to MCP client configs
 * [destroy](/flyctl/cmd/fly_mcp_destroy)	 - [experimental] Destroy an MCP stdio server
-* [inspect](/flyctl/cmd/fly_mcp_inspect)	 - [experimental] Inspect a MCP stdio server
-* [launch](/flyctl/cmd/fly_mcp_launch)	 - [experimental] Launch an MCP stdio server
+* [inspect](/flyctl/cmd/fly_mcp_inspect)	 - [experimental] Inspect an MCP server with the MCP Inspector
 * [list](/flyctl/cmd/fly_mcp_list)	 - [experimental] List MCP servers
-* [logs](/flyctl/cmd/fly_mcp_logs)	 - [experimental] Show log for an MCP server
+* [logs](/flyctl/cmd/fly_mcp_logs)	 - [experimental] Show logs for an MCP server
+* [migrate](/flyctl/cmd/fly_mcp_migrate)	 - Move local flyctl MCP connections to hosted Fly MCP
 * [proxy](/flyctl/cmd/fly_mcp_proxy)	 - [experimental] Start an MCP proxy client
-* [remove](/flyctl/cmd/fly_mcp_remove)	 - [experimental] Remove MCP proxy client from a MCP client configuration
-* [server](/flyctl/cmd/fly_mcp_server)	 - [experimental] Start a flyctl MCP server
-* [wrap](/flyctl/cmd/fly_mcp_wrap)	 - [experimental] Wrap an MCP stdio program
+* [remove](/flyctl/cmd/fly_mcp_remove)	 - [experimental] Remove an MCP server from an MCP client config
 
 ## Options
 
 ```
-  -h, --help   help for mcp
+  -h, --help[=true|false]   help for mcp
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

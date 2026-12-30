@@ -1,10 +1,21 @@
 ---
 title: fly machine wait
-source_url: https://fly.io/docs/flyctl/machine-wait/
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_wait
 ---
 
-Wait for a machine to reach a state
+Block until a Fly Machine reaches the state given by `--state`. With the
+default state, "settled", the command prints the state the machine ended up
+in.
 
+A single attempt waits at most 60 seconds, or `--wait-timeout` (five minutes
+by default) if that's shorter. Transient API and network errors are retried,
+for up to three attempts within `--wait-timeout`. The command exits with an
+error if the machine hasn't reached the state by then, which can be well
+before `--wait-timeout` runs out; run it again to keep waiting.
+
+Pass a machine ID; the app is looked up from it unless `--app`, `FLY_APP` or
+`fly.toml` sets it. With no ID, you pick a machine of the app from a list in
+a terminal; without a terminal, the ID is required.
 
 ## Usage
 ```
@@ -15,17 +26,17 @@ fly machine wait [id] [flags]
 ```
   -a, --app string              Application name
   -c, --config string           Path to application configuration file
-  -h, --help                    help for wait
+  -h, --help[=true|false]       help for wait
       --state string            Machine state to wait for (default "settled")
   -w, --wait-timeout duration   Time duration to wait for the machine to reach the requested state. (default 5m0s)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

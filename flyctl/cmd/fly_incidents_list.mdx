@@ -1,9 +1,12 @@
 ---
 title: fly incidents list
-source_url: https://fly.io/docs/flyctl/incidents-list/
+source_url: https://docs.fly.io/flyctl/cmd/fly_incidents_list
 ---
 
-List the active incidents that may be affecting your apps or deployments.
+List unresolved incidents posted on the Fly.io status page, with each one's
+status, affected components, and start and update times. The list is
+platform-wide: --app and --org don't filter it. To open the status page
+itself, run `fly platform status`.
 
 ## Usage
 ```
@@ -12,19 +15,19 @@ fly incidents list [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for list
-  -j, --json            JSON output
-  -o, --org string      The target Fly.io organization
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for list
+  -j, --json[=true|false]   JSON output
+  -o, --org string          The target Fly.io organization
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly incidents](/flyctl/cmd/fly_incidents)	 - Show incidents
+* [fly incidents](/flyctl/cmd/fly_incidents)	 - Show Fly.io incidents that may affect your apps

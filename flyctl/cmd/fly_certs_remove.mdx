@@ -1,13 +1,15 @@
 ---
 title: fly certs remove
-source_url: https://fly.io/docs/flyctl/certs-remove/
+source_url: https://docs.fly.io/flyctl/cmd/fly_certs_remove
 ---
 
-Removes a certificate from an application. Takes hostname
-as a parameter to locate the certificate.
+Remove the certificates for a hostname from the app. Pass
+`--custom` to remove only an imported certificate and keep the
+Fly-managed (ACME) one, or `--acme` to stop ACME issuance and keep the
+custom one.
 
-Use --custom to remove only the custom certificate while keeping ACME certificates.
-Use --acme to stop ACME certificate issuance while keeping custom certificates.
+fly asks you to confirm. Pass `--yes` to skip the prompt; it's required
+without a terminal.
 
 ## Usage
 ```
@@ -16,19 +18,19 @@ fly certs remove <hostname> [flags]
 ## Options
 
 ```
-      --acme            Stop ACME certificate issuance, keeping custom certificates
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-      --custom          Remove only the custom certificate, keeping ACME certificates
-  -h, --help            help for remove
-  -y, --yes             Accept all confirmations (also --auto-confirm)
+      --acme[=true|false]     Stop ACME certificate issuance, keeping custom certificates
+  -a, --app string            Application name
+  -c, --config string         Path to application configuration file
+      --custom[=true|false]   Remove only the custom certificate, keeping ACME certificates
+  -h, --help[=true|false]     help for remove
+  -y, --yes[=true|false]      Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

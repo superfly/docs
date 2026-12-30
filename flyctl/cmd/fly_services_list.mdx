@@ -1,9 +1,13 @@
 ---
 title: fly services list
-source_url: https://fly.io/docs/flyctl/services-list/
+source_url: https://docs.fly.io/flyctl/cmd/fly_services_list
 ---
 
-List the services that are associated with an app
+List the services configured on the app's active Machines. Each row shows
+the protocol, external and internal ports, handlers, whether HTTPS is
+forced, and the process groups, regions and number of Machines that have the
+service. The app comes from --app, FLY_APP or fly.toml. With --json, it prints
+the same fields as a JSON array.
 
 ## Usage
 ```
@@ -12,17 +16,18 @@ fly services list [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for list
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for list
+  -j, --json[=true|false]   JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly services](/flyctl/cmd/fly_services)	 - Show the application's services
+* [fly services](/flyctl/cmd/fly_services)	 - Show an app's services

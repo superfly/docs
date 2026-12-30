@@ -1,9 +1,10 @@
 ---
 title: fly ssh sftp find
-source_url: https://fly.io/docs/flyctl/ssh-sftp-find/
+source_url: https://docs.fly.io/flyctl/cmd/fly_ssh_sftp_find
 ---
 
-The SFTP FIND command lists files (from an optional root directory) on a remote VM.
+Print the path of every file and directory under a path on one of the
+app's Machines, recursively. With no path, it starts at /.
 
 ## Usage
 ```
@@ -12,29 +13,25 @@ fly ssh sftp find [path] [flags]
 ## Options
 
 ```
-  -A, --address string         Address of VM to connect to
-  -a, --app string             Application name
-  -C, --command string         command to run on SSH session
-  -c, --config string          Path to application configuration file
-      --container string       Container to connect to
-  -h, --help                   help for find
-      --machine string         Run the console in the existing machine with the specified ID
-      --no-container           Connect to the machine itself rather than to one of its containers
-  -o, --org string             The target Fly.io organization
-  -g, --process-group string   The target process group (also --group)
-      --pty                    Allocate a pseudo-terminal (default: on when no command is provided)
-  -q, --quiet                  Don't print progress indicators for WireGuard
-  -r, --region string          The target region (see 'flyctl platform regions')
-  -s, --select                 select available instances
-  -u, --user string            Unix username to connect as (default "root")
+  -A, --address string              Address of VM to connect to
+  -a, --app string                  Application name
+  -c, --config string               Path to application configuration file
+      --container string            Container to connect to
+  -h, --help[=true|false]           help for find
+      --machine string              Run the console in the existing machine with the specified ID
+      --no-container[=true|false]   Connect to the machine itself rather than to one of its containers
+  -g, --process-group string        The target process group (also --group)
+  -q, --quiet[=true|false]          Don't print progress indicators for WireGuard
+  -r, --region string               The target region (see 'flyctl platform regions')
+  -s, --select[=true|false]         select available instances
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly ssh sftp](/flyctl/cmd/fly_ssh_sftp)	 - Get or put files from a remote VM.
+* [fly ssh sftp](/flyctl/cmd/fly_ssh_sftp)	 - Transfer files to and from a Machine over SFTP

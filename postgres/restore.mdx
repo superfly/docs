@@ -1,0 +1,53 @@
+---
+title: Restore a Managed Postgres cluster
+description: Restore a backup or recover to a point in time in the same region or another available Managed Postgres region.
+---
+
+A restore creates a new, separately billed cluster in the same organization. Your apps stay connected to the original cluster. Writes to the original after the restore point won't appear in the new cluster.
+
+## Restore from the dashboard
+
+1. Open your source cluster in the [Fly.io dashboard](https://fly.io/dashboard/) and select **Backups**.
+2. Click **Restore** next to a backup. To recover to a specific time instead, pick a time within the recovery window under **Point-in-Time Recovery** and click **Restore to new cluster**.
+3. For a v1 backup, choose **Managed Postgres v2** if that option appears. Only restores to v2 let you choose a region.
+4. Select a **Region** if prompted. Check the restore point, destination, and new cluster name, then confirm the restore.
+
+## Restore with flyctl
+
+Use flyctl v0.5.44 or later. To update, run [`fly version upgrade`](/flyctl/cmd/fly_version_upgrade). On a v2 cluster, use `--region` with [fly mpg restore](/flyctl/cmd/fly_mpg_restore) to choose a destination. The dashboard shows the regions available for that restore. If you omit `--region`, Fly.io chooses a region, usually the source region. If you specify an unavailable region, the restore fails.
+
+Find the source cluster ID with [fly mpg list](/flyctl/cmd/fly_mpg_list) and check the organization. Choose one of the following methods. Both examples restore a v2 cluster to Ashburn, Virginia (`iad`).
+
+### From a backup
+
+List the source cluster's backups. Include `--all` to see backups older than 24 hours.
+
+```bash
+fly mpg backup list <CLUSTER_ID> --all
+```
+
+Check the backup time and status, then use the ID of a completed backup. For a v1 source, omit `--region`.
+
+```bash
+fly mpg restore <CLUSTER_ID> --backup-id <BACKUP_ID> --region iad
+```
+
+### To a point in time
+
+On v2 clusters with point-in-time recovery, use `--pitr-time` instead of `--backup-id`. Pick a time within the recovery window shown on **Backups**. Use an RFC 3339 timestamp with a time zone, such as `2026-12-01T14:30:00Z` for 14:30 UTC. The [Developer plan](/postgres/developer-plan#backups) only supports restores from backups.
+
+```bash
+fly mpg restore <CLUSTER_ID> --pitr-time <RFC3339_TIME> --region iad
+```
+
+## Check the new cluster
+
+When the restore starts, flyctl prints the new cluster ID. For v2, it also prints the destination region. Use the **new** ID to check progress. On v2, wait for **Status** to show `ready`.
+
+```bash
+fly mpg status <NEW_CLUSTER_ID>
+```
+
+If `fly mpg restore` fails or stops before you get a cluster ID, check the dashboard before retrying. The restore may have started, and retrying can create another billable cluster.
+
+[Connect to the new cluster](/postgres/create-and-connect#connecting-from-a-local-machine-using-flyctl) and verify the data before pointing any apps at it.

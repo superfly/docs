@@ -1,28 +1,40 @@
 ---
 title: fly mpg users delete
-source_url: https://fly.io/docs/flyctl/mpg-users-delete/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_users_delete
 ---
 
-Delete a user from a Managed Postgres cluster.
+Delete a database user from a Managed Postgres cluster. This can't be
+undone. Pass --username, or pick the user from a list in a terminal.
+You're asked to confirm unless you pass --yes; without a terminal,
+--username and --yes are required.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required.
 
 ## Usage
 ```
 fly mpg users delete <CLUSTER_ID> [flags]
 ```
+## Examples
+
+```
+  fly mpg users delete <CLUSTER_ID> --username reporting --yes
+```
 ## Options
 
 ```
-  -h, --help              help for delete
-  -u, --username string   The username to delete
-  -y, --yes               Accept all confirmations (also --auto-confirm)
+  -h, --help[=true|false]   help for delete
+  -u, --username string     The username to delete
+  -y, --yes[=true|false]    Accept all confirmations (also --auto-confirm)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg users](/flyctl/cmd/fly_mpg_users)	 - Manage users in a managed postgres cluster
+* [fly mpg users](/flyctl/cmd/fly_mpg_users)	 - Manage users in a Managed Postgres cluster

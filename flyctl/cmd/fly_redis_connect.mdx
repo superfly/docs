@@ -1,28 +1,35 @@
 ---
 title: fly redis connect
-source_url: https://fly.io/docs/flyctl/redis-connect/
+source_url: https://docs.fly.io/flyctl/cmd/fly_redis_connect
 ---
 
-Connect to a Redis database using redis-cli
+Open a redis-cli session to an Upstash Redis database. Give the database's
+name as the argument, or leave it out to pick from a list, which needs a
+terminal; pass `--org` or set `FLY_ORG` to list only one organization's
+databases.
+
+The database is proxied to local port 16379 over your organization's
+private network, and redis-cli connects to it with the database password
+already set. redis-cli must be on your PATH. To use another client, run
+`fly redis proxy` instead.
 
 ## Usage
 ```
-fly redis connect [flags]
+fly redis connect [name] [flags]
 ```
 ## Options
 
 ```
-  -h, --help            help for connect
-  -o, --org string      The target Fly.io organization
-  -r, --region string   The target region (see 'flyctl platform regions')
+  -h, --help[=true|false]   help for connect
+  -o, --org string          The target Fly.io organization
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

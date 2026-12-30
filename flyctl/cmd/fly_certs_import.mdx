@@ -1,12 +1,14 @@
 ---
 title: fly certs import
-source_url: https://fly.io/docs/flyctl/certs-import/
+source_url: https://docs.fly.io/flyctl/cmd/fly_certs_import
 ---
 
-Import a custom TLS certificate for a hostname.
+Upload your own TLS certificate for a hostname. Pass the certificate chain and private key as PEM files
+with `--fullchain` and `--private-key`.
 
-Upload your own certificate and private key in PEM format. Requires domain
-ownership verification via DNS before the certificate becomes active.
+If fly still needs proof that you own the domain, it prints the DNS record
+to add; add it, then run `fly certs check`. Remove only the
+custom certificate later with `fly certs remove --custom`.
 
 ## Usage
 ```
@@ -18,16 +20,16 @@ fly certs import <hostname> [flags]
   -a, --app string           Application name
   -c, --config string        Path to application configuration file
       --fullchain string     Path to certificate chain file (PEM format)
-  -h, --help                 help for import
-  -j, --json                 JSON output
+  -h, --help[=true|false]    help for import
+  -j, --json[=true|false]    JSON output
       --private-key string   Path to private key file (PEM format)
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

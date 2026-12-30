@@ -1,0 +1,164 @@
+---
+title: Buy Fly.io Credit with MPP
+sidebarTitle: Buy Credit with MPP
+description: "Let an AI agent add prepaid credit to your Fly.io organization with the Machine Payments Protocol (MPP), paying with Link, or with USDC on Base or Tempo."
+---
+
+**An AI agent can add prepaid credit to your Fly.io organization by paying over HTTP with the [Machine Payments Protocol](https://mpp.dev) (MPP). It pays with Link, and you approve each payment in the Link app, or with USDC on Base or Tempo from its own wallet. This page explains how it works and how to set your agent up.**
+
+## How it works
+
+1. Your agent sends a request to the Fly.io credits endpoint with a Fly.io API token and the amount.
+1. Fly.io answers with an HTTP `402 Payment Required` challenge for that amount.
+1. The agent pays the challenge with [Link](https://link.com), Stripe's wallet, after you approve it in the Link app, or from its own wallet with [USDC on Tempo](#pay-with-usdc-on-tempo) or [USDC on Base](#pay-with-usdc-on-base).
+1. Fly.io adds the credit to your organization.
+
+The credit works like credit you buy from the dashboard. On Developer, we draw down your credit first and bill any remaining usage on your monthly invoice. Organizations without a card on file run on prepaid credit alone, on the [Agent Plan](#the-agent-plan).
+
+## Before you start
+
+- **A Fly.io organization.** You can buy credit with MPP if:
+  - Your organization is on Developer and has a credit card or Link as its payment method.
+  - Your organization, whether personal or shared, has no payment method on file and either hasn't bought credit before or is already on the [Agent Plan](#the-agent-plan). Organizations that Fly.io bills by invoice or that are switching to Free must add a card before buying credit with MPP.
+
+  Organizations billed through a [Billing Organization](/about/billing#unified-billing) can't buy credit this way.
+- **A Link account**, so you can approve payments.
+- **Link CLI** (`@stripe/link-cli`) where your agent runs. Link CLI pays the MPP challenge for the agent. Connect it to your Link account once with `link-cli auth login`.
+- **Or, to pay with USDC on Tempo:** a Tempo wallet and an MPP client instead of the Link account and Link CLI. See [Pay with USDC on Tempo](#pay-with-usdc-on-tempo).
+- **Or, to pay with USDC on Base:** a wallet that holds USDC on Base and an x402 client, such as Coinbase Wallet MCP, instead of the Link account and Link CLI. See [Pay with USDC on Base](#pay-with-usdc-on-base).
+- **A Fly.io API token** for the organization. A short-lived organization token is best:
+
+  ```bash
+  fly tokens create org -o <org-slug> --expiry 1h
+  ```
+
+  See [Access tokens](/security/tokens) for more about tokens.
+
+<Note>
+On the [Free plan](/about/free-plan) with a card, buying credit doesn't increase your \$5 monthly usage allowance.
+</Note>
+
+## The Agent Plan
+
+If your organization has no card on file, your first MPP credit purchase moves it to the Agent Plan. Here's how the plan works:
+
+- **Organizations per card:** you can use the same card to fund up to 3 Agent Plan organizations through Link.
+- **Limits:** the [Free plan limits](/about/free-plan#free-plan-limits): up to 3 Machines, 3 Sprites, volumes up to 5GB, and no performance Machines. There's no app limit. Dedicated IPv4 addresses, static egress IP addresses and extensions need a card.
+- **When your credit runs low:** We stop your Machines and Sprites before you run out of credit. We reserve the greater of \$1 or 3 hours of usage, plus enough to cover 7 days of Managed Postgres. Your Managed Postgres clusters keep running, and we email your organization's admins.
+- **Top up:** another purchase lifts the stop, and the organization's Machines and Sprites can run again.
+- **Add a card:** the organization leaves the Agent Plan and pays by card as usual.
+
+## Buy credit
+
+Send a `POST` request to `https://fly.io/api/v1/mpp/credits` with a JSON body:
+
+- `org_slug`: the organization that gets the credit. Use `personal` for your personal organization, or another organization's slug as [`fly orgs list`](/flyctl/cmd/fly_orgs_list) shows it.
+- `amount`: the credit in US dollars, as a string. One of `"5"`, `"10"`, `"25"`, `"50"` or `"100"`. The default is `"10"`.
+
+Send your Fly.io token in the `Authorization` header with every request. Without a token, the `402` is only a price quote, and paying it fails. The one exception is the [`x402_url`](#pay-with-usdc-on-base), which needs no token.
+
+With Link CLI, the agent runs one command:
+
+```bash
+link-cli mpp pay https://fly.io/api/v1/mpp/credits \
+  --data '{"org_slug": "personal", "amount": "25"}' \
+  --header "Authorization: $FLY_API_TOKEN" \
+  --context "Add \$25 of prepaid credit to my Fly.io personal organization. One-time charge of 25 USD, requested by the user in this session."
+```
+
+`$FLY_API_TOKEN` holds the full token, including the `FlyV1 ` prefix. `--data` sends the request as a `POST` with a JSON body. The context must be at least 100 characters.
+
+Link CLI reads Fly.io's `402` challenge and creates a spend request for that amount. It returns `pending_approval`, an `approval_url`, and a `_next.pay_command` to run next.
+
+You approve the request in the Link app, within 30 minutes. The agent then runs the pay command, which sends the payment in the `Payment-Authorization` header and keeps your token in `Authorization`.
+
+A successful purchase returns `200`:
+
+```json
+{"credit": {"amount_cents": 2500, "currency": "usd", "payment_intent": "pi_...", "status": "added"}}
+```
+
+The `status` is `added` when the credit is on your balance. You can see it on the **Billing** page in the dashboard.
+
+## Pay with USDC on Tempo
+
+Any organization with a card or Link on file, or one that has already bought prepaid credit with Link, can pay with USDC on [Tempo](https://tempo.xyz). An organization with neither makes its first purchase with Link.
+
+Your agent needs:
+
+- **A wallet on Tempo mainnet** (chain 4217) that holds USDC.e, token `0x20c000000000000000000000b9537d11c60e8b50`. To make one, run `npx mppx account create --network mainnet`, then send USDC.e to its address. Network fees are a fraction of a cent, paid in a stablecoin.
+- **An MPP client** such as `mppx`.
+
+Tempo Wallet sells OpenUSD (OUSD), not USDC.e. If your wallet holds OUSD, swap it for USDC.e on Tempo's Stablecoin DEX first, or have mppx swap it during the payment with `--auto-swap --pay-with 0x20c0000000000000000000006a37da5c996874be` (the OUSD token address).
+
+To buy credit with mppx:
+
+```bash
+npx mppx https://fly.io/api/v1/mpp/credits \
+  --network mainnet \
+  --currency 0x20c000000000000000000000b9537d11c60e8b50 \
+  -H "Authorization: $(fly tokens create org -o personal --expiry 1h)" \
+  -J '{"org_slug": "personal", "amount": "25"}' -i
+```
+
+`--currency` tells mppx to pay the Tempo challenge. Without it, mppx picks the Link challenge and stops. If the wallet holds OUSD, add the two swap flags above.
+
+Fly.io responds with `200` and `"status": "pending"` while Stripe confirms the transfer onchain. Fly.io checks again after about 10 minutes, and the credit usually appears then. Don't pay again.
+
+## Pay with USDC on Base
+
+An organization that meets the requirements in [Before you start](#before-you-start) can also pay with USDC on [Base](https://base.org) over [x402](https://x402.org), if it has a card or Link on file or is already on the [Agent Plan](#the-agent-plan). An organization with neither makes its first purchase with Link.
+
+The first request is the same `POST` as in [Buy credit](#buy-credit), with your Fly.io token in `Authorization`. The `402` then also has:
+
+- A `PAYMENT-REQUIRED` header with the x402 v2 offer: scheme `exact`, network Base mainnet (`eip155:8453`), paid in USDC.
+- An `x402_url` in the body, a link that takes the same payment without a token, and `expires_in`, the seconds until the link expires.
+
+How the agent pays depends on its x402 client:
+
+- **The client can send your token:** it repeats the request with the token in `Authorization` and the signed payment in `PAYMENT-SIGNATURE`.
+- **The client can't send an `Authorization` header**, such as Coinbase Wallet MCP: it pays the `x402_url` instead, with no token. The link works for 10 minutes, and only for that organization and amount.
+
+To get the link for \$5 of credit:
+
+```bash
+curl -s https://fly.io/api/v1/mpp/credits \
+  -H "Authorization: $FLY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"org_slug": "personal", "amount": "5"}' | jq -r .x402_url
+```
+
+Then pay that URL with an x402 client, as a `POST` request. If the client uses `@x402/fetch`, set its `spendControls.maxAmountPerPayment` to at least the amount you buy, because it pays at most \$1 by default. A request with no token gets only a price quote, with no `x402_url`.
+
+## Check the result
+
+Link CLI exits with status `0` even when Fly.io doesn't return `200`, so check the HTTP status and `credit.status` in the response.
+
+| Response | What it means |
+| --- | --- |
+| `200` with `"status": "added"` | The credit is on your balance. |
+| `200` with `"status": "pending"` | The payment is still settling. Fly.io checks again after about 10 minutes, so the credit usually follows within 15 minutes. For USDC on Base, it checks after about 30 seconds, then every minute. A bank payment through Link can take a few days. Don't pay again. |
+| `400` | `org_slug` is missing, or `amount` isn't one of the allowed amounts. |
+| `401` | The Fly.io token is missing or has expired. Send a valid token in `Authorization`. Short-lived tokens, such as one created with `--expiry 1h`, expire quickly. If you paid an `x402_url`, the link has expired or isn't valid: request a new one with your token. |
+| `402` | The payment challenge. Without a token, it's only a price quote. |
+| `403` | Your organization can't buy credit this way, and we haven't charged you. If your organization has no card on file, the card in your Link wallet may already fund 3 Agent Plan organizations, or new Agent Plan sign-ups may be paused. Add a payment method on your organization's **Billing** page, then try again. |
+| `404` | No organization with that slug for this token. |
+| `429` | Too many requests. Wait for the number of seconds in `Retry-After`, then try again. Don't pay again. |
+| `500` | Fly.io couldn't confirm the payment. Don't pay again. |
+
+A declined payment uses up its spend request. To try again, run `link-cli mpp pay` again to create a new one.
+
+## Prompt for your agent
+
+You can give your agent a prompt like this one:
+
+> Add \$25 of Fly.io credit to my personal organization with my Link wallet. `POST https://fly.io/api/v1/mpp/credits` with `{"org_slug": "personal", "amount": "25"}`, and pay the 402 with `link-cli mpp pay`. Check that the response is a 200 and that `credit.status` is `added` or `pending`.
+
+The full API description is at [https://fly.io/api/v1/mpp/openapi.json](https://fly.io/api/v1/mpp/openapi.json).
+
+## Related reading
+
+- [How Billing Works](/about/billing)
+- [Fly.io Resource Pricing](/about/pricing)
+- [Access tokens](/security/tokens)
+- [Link Agent Payments](https://docs.fly.io/sprites/concepts/link-agent-payments), for agents in Sprites that pay other merchants with a single-use Link card

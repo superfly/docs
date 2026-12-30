@@ -1,11 +1,15 @@
 ---
 title: fly tokens 3p add
-source_url: https://fly.io/docs/flyctl/tokens-3p-add/
+source_url: https://docs.fly.io/flyctl/cmd/fly_tokens_3p_add
 ---
 
-Add a caveat to the Fly.io token that requires a third-party service,
-identified by --location (a URL), to supply a discharge token in order to clear.
+Add a caveat to the current Fly.io API token that requires a discharge
+token from the third-party service identified by `--location` (a URL),
+and print the new token. Requires the shared secret.
 
+Get the caveat's ticket with `fly tokens 3p ticket`.
+
+The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
 ## Usage
 ```
@@ -14,7 +18,7 @@ fly tokens 3p add [flags]
 ## Options
 
 ```
-  -h, --help                 help for add
+  -h, --help[=true|false]    help for add
   -l, --location string      URL identifying third-party service
   -S, --secret string        (insecure) base64 shared secret for third-party caveat
   -s, --secret-file string   file containing base64 shared secret for third-party caveat
@@ -22,9 +26,9 @@ fly tokens 3p add [flags]
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

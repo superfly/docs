@@ -1,10 +1,11 @@
 ---
 title: fly platform vm-sizes
-source_url: https://fly.io/docs/flyctl/platform-vm-sizes/
+source_url: https://docs.fly.io/flyctl/cmd/fly_platform_vm-sizes
 ---
 
-View a list of VM sizes which can be used with the FLYCTL SCALE VM command
-
+List the preset Machine sizes, with their CPU cores and memory, for shared
+and performance CPUs. The list is built into flyctl. Use a size name with
+`fly scale vm` or the --vm-size flag. --json prints the sizes as JSON.
 
 ## Usage
 ```
@@ -13,16 +14,16 @@ fly platform vm-sizes [flags]
 ## Options
 
 ```
-  -h, --help   help for vm-sizes
-  -j, --json   JSON output
+  -h, --help[=true|false]   help for vm-sizes
+  -j, --json[=true|false]   JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly platform](/flyctl/cmd/fly_platform)	 - Fly platform information
+* [fly platform](/flyctl/cmd/fly_platform)	 - Show Fly.io platform information

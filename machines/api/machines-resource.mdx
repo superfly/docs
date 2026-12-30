@@ -118,7 +118,7 @@ If true, include deleted Machines in the response.
 </ParamField>
 
 <ParamField query="region" type="String">
-Filter by region. For example, to return only Machines in the `yyz` region: `GET /v1/apps/my-app-name/machines?region=yyz`
+Filter by region. For example, to return only Machines in the `iad` region: `GET /v1/apps/my-app-name/machines?region=iad`
 </ParamField>
 
 <ParamField query="metadata.{key}" type="String">
@@ -137,7 +137,7 @@ curl -i -X GET \\
     "id": "a5c5de9ce64ca12",
     "name": "aged-wind-2649",
     "state": "started",
-    "region": "ord",
+    "region": "iad",
     "image_ref": {
       "registry": "registry-1.docker.io",
       "repository": "rebelthor/sleep",
@@ -168,7 +168,7 @@ curl -i -X GET \\
     "id": "9c487adb2596113",
     "name": "summer-sun-916",
     "state": "started",
-    "region": "ord",
+    "region": "iad",
     "image_ref": {
       "registry": "registry.fly.io",
       "repository": "teamcoco",
@@ -268,7 +268,7 @@ curl -i -X POST \\
   "id": "1857156b526dd8",
   "name": "aged-thunder-7371",
   "state": "created",
-  "region": "ord",
+  "region": "iad",
   "image_ref": {
     "registry": "registry-1.docker.io",
     "repository": "library/ubuntu",
@@ -416,7 +416,7 @@ curl -i -X POST \\
   "id": "1857156b526dd8",
   "name": "aged-thunder-7371",
   "state": "created",
-  "region": "ord",
+  "region": "iad",
   "image_ref": {
     "registry": "registry-1.docker.io",
     "repository": "library/ubuntu",
@@ -477,27 +477,35 @@ The ID of the Machine to wait for.
 
 #### Query parameters
 
+<ParamField query="version" type="string">
+An optional Machine version ID. Omit it to follow the Machine across updates, even when waiting for `stopped`.
+
+If you specify a version and wait only for `stopped`, the request also succeeds when a newer version replaces it. In that case, the response includes `"state": "replaced"`.
+</ParamField>
+
 <ParamField query="instance_id" type="string">
-Filter for a specific Machine `instance_id` (version). Required when waiting for Machine to be in `stopped` state.
+Deprecated alias for `version`. The API uses it only when `version` is missing or empty.
 </ParamField>
 
 <ParamField query="timeout" type="integer">
-The time, in seconds, to wait for the Machine to enter the specified state. Default is 60.
+The time, in seconds, to wait for the Machine to enter the specified state: a whole number from 1 to 60. Default is 60.
 </ParamField>
 
 <ParamField query="state" type="string enum">
-The Machine state to wait for. Values are: `started`, `stopped`, `suspended`, or `destroyed`. Default is `started`.
+The Machine state to wait for. Values are: `started`, `stopped`, `suspended`, `destroyed`, `failed`, `archived`, or `settled`. `settled` matches any of the other states; use it to wait for the end of an update. Default is `started`.
 </ParamField>
 
 ```sh title="GET/v1/apps/{app_name}/machines/{machine_id}/wait"
-curl -i -X GET \\
-    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \\
-    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/73d8d46dbee589/wait?state=stopped&instance_id=01HMVXC16ED6SHK9452AF029Y7"
+curl -i -X GET \
+    -H "Authorization: Bearer ${FLY_API_TOKEN}" -H "Content-Type: application/json" \
+    "${FLY_API_HOSTNAME}/v1/apps/my-app-name/machines/73d8d46dbee589/wait?state=stopped"
 ```
 
 ```json title="Status: 200 OK - Example response"
 {
-  "ok": true
+  "ok": true,
+  "state": "stopped",
+  "version": "01HMVXC16ED6SHK9452AF029Y7"
 }
 ```
 
@@ -528,7 +536,7 @@ curl -i -X GET \\
     "id": "a5c5de9ce64ca12",
     "name": "aged-wind-2649",
     "state": "started",
-    "region": "ord",
+    "region": "iad",
     "image_ref": {
       "registry": "registry-1.docker.io",
       "repository": "rebelthor/sleep",
@@ -561,7 +569,7 @@ curl -i -X GET \\
 
 `POST /v1/apps/{app_name}/machines/{machine_id}`
 
-Given the name of a Fly App and a Fly Machine ID, update the configuration of the Machine. If the Machine is running and the request is successful, it will reboot; if the Machine isn’t running, and you don’t want it to start up, set `skip_launch`.
+Given the name of a Fly App and a Fly Machine ID, update the configuration of the Machine. If the Machine is running and the request is successful, it will reboot, or stop if you set `skip_launch`. A stopped Machine stays stopped; [start it](#start-a-machine) after the update to run the new version.
 
 This is, in particular, how you would update the running image of a Machine (when you need to deploy new code), or roll back to a previous Machine release. It’s also how you’d vertically scale an application.
 
@@ -670,7 +678,7 @@ curl -i -X POST \\
   "id": "73d8d46dbee589",
   "name": "lingering-moon-48",
   "state": "starting",
-  "region": "cdg",
+  "region": "fra",
   "instance_id": "01G3SHPYE8XZ58GD4XRRF9CCKC",
   "private_ip": "fdaa:0:3ec2:a7b:5adc:6068:5b85:2",
   "config": {

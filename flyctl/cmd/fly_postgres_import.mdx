@@ -1,10 +1,26 @@
 ---
 title: fly postgres import
-source_url: https://fly.io/docs/flyctl/postgres-import/
+source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_import
 ---
 
-Imports database from a specified Postgres URI
+Copy a database from another Postgres server, given as a connection URI,
+into a Fly Postgres cluster. The target Postgres app comes from --app,
+FLY_APP or fly.toml.
 
+This starts a temporary machine in the target app that dumps the source and
+restores it into the cluster, and destroys the machine when it's done. The
+region comes from --region or FLY_REGION, and the size from --vm-size; pick
+the ones you don't set in a terminal.
+
+The source URI is stored on the target app as the SOURCE_DATABASE_URI secret
+and removed after a successful import. If the import fails, the secret
+stays; remove it with `fly secrets unset SOURCE_DATABASE_URI`.
+
+With --clean, what's being imported is dropped from the cluster before it's
+recreated. Because --create is on by default, that drops and recreates the
+whole database that has the source database's name, including tables that
+aren't in the source. Pass --create=false to drop only the objects being
+imported.
 
 ## Usage
 ```
@@ -13,24 +29,24 @@ fly postgres import <source-uri> [flags]
 ## Options
 
 ```
-  -a, --app string       Application name
-      --clean            Drop database objects prior to creating them.
-  -c, --config string    Path to application configuration file
-      --create           Begin by creating the database itself and reconnecting to it. If --clean is also specified, the script drops and recreates the target database before reconnecting to it. (default true)
-      --data-only        Dump only the data, not the schema (data definitions).
-  -h, --help             help for import
-      --image string     Path to public image containing custom migration process
-      --no-owner         Do not set ownership of objects to match the original database. Makes dump restorable by any user. (default true)
-      --region string    Region to provision migration machine
-      --vm-size string   the size of the VM
+  -a, --app string               Application name
+      --clean[=true|false]       Drop database objects prior to creating them.
+  -c, --config string            Path to application configuration file
+      --create[=true|false]      Begin by creating the database itself and reconnecting to it. If --clean is also specified, the script drops and recreates the target database before reconnecting to it. (default true)
+      --data-only[=true|false]   Dump only the data, not the schema (data definitions).
+  -h, --help[=true|false]        help for import
+      --image string             Path to public image containing custom migration process
+      --no-owner[=true|false]    Do not set ownership of objects to match the original database. Makes dump restorable by any user. (default true)
+  -r, --region string            Region to provision migration machine
+      --vm-size string           the size of the VM
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly postgres](/flyctl/cmd/fly_postgres)	 - Unmanaged Postgres cluster commands
+* [fly postgres](/flyctl/cmd/fly_postgres)	 - Manage unmanaged Fly Postgres clusters

@@ -1,9 +1,11 @@
 ---
 title: fly redis dashboard
-source_url: https://fly.io/docs/flyctl/redis-dashboard/
+source_url: https://docs.fly.io/flyctl/cmd/fly_redis_dashboard
 ---
 
-View your Upstash Redis databases on the Upstash web console
+Open the Upstash web console for an organization's Redis databases in
+your browser, using a sign-in link from Fly.io. Pass the organization
+slug as the argument; find it with `fly orgs list`.
 
 ## Usage
 ```
@@ -12,15 +14,15 @@ fly redis dashboard <org_slug> [flags]
 ## Options
 
 ```
-  -h, --help   help for dashboard
+  -h, --help[=true|false]   help for dashboard
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

@@ -67,6 +67,13 @@
       }
     ]
   },
+  "markdown": {
+    "instructions": [
+      "To set someone up on Fly.io from scratch, read https://fly.io/agents.md and follow it.",
+      "To connect a coding agent to Fly.io, run `fly setup agent`. It installs the Fly agent skills and the hosted Fly MCP server at https://mcp.fly.io (covering Fly apps, Managed Postgres, and Sprites). See https://docs.fly.io/model-context-protocol/setup-agent.md and https://mcp.fly.io/guide.md.",
+      "For plans, the Free plan ($1 of credit to start, $5 of usage a month once you add a card), and $4 Managed Postgres Developer plan, see https://fly.io/pricing.md and https://docs.fly.io/about/free-plan.md."
+    ]
+  },
   "navigation": {
     "tabs": [
       {
@@ -79,6 +86,7 @@
                 "group": "Getting Started",
                 "pages": [
                   "getting-started/sign-up-sign-in",
+                  "getting-started/agent-sign-up",
                   "getting-started/launch",
                   "getting-started/launch-demo",
                   {
@@ -356,8 +364,7 @@
                         "root": "rails/getting-started/index",
                         "pages": [
                           "rails/getting-started/existing",
-                          "rails/getting-started/dockerfiles",
-                          "rails/getting-started/fly-rails"
+                          "rails/getting-started/dockerfiles"
                         ]
                       },
                       {
@@ -380,7 +387,6 @@
                           "rails/advanced-guides/anycable",
                           "rails/advanced-guides/multiple-applications",
                           "rails/advanced-guides/litefs",
-                          "rails/advanced-guides/machine",
                           "rails/advanced-guides/multi-region",
                           "rails/advanced-guides/sqlite3",
                           "rails/advanced-guides/phusion-passenger"
@@ -630,6 +636,7 @@
                     "group": "Getting Started",
                     "pages": [
                       "postgres/create-and-connect",
+                      "postgres/developer-plan",
                       "postgres/client-configuration",
                       "postgres/cluster-configuration",
                       "postgres/users-and-permissions"
@@ -646,6 +653,7 @@
                     "pages": [
                       "postgres/metrics",
                       "postgres/maintenance-windows",
+                      "postgres/restore",
                       "postgres/import",
                       "postgres/extensions"
                     ]
@@ -720,6 +728,7 @@
                   "security/tls-termination",
                   "security/arcjet",
                   "security/tokens",
+                  "security/token-caveats",
                   "security/openid-connect",
                   "security/shared-responsibility",
                   "security/security-at-fly-io"
@@ -762,6 +771,14 @@
                               "flyctl/cmd/fly_apps_destroy",
                               "flyctl/cmd/fly_apps_errors",
                               "flyctl/cmd/fly_apps_list",
+                              {
+                                "group": "fly apps metrics",
+                                "root": "flyctl/cmd/fly_apps_metrics",
+                                "pages": [
+                                  "flyctl/cmd/fly_apps_metrics_query",
+                                  "flyctl/cmd/fly_apps_metrics_show"
+                                ]
+                              },
                               "flyctl/cmd/fly_apps_move",
                               "flyctl/cmd/fly_apps_open",
                               "flyctl/cmd/fly_apps_releases",
@@ -780,6 +797,29 @@
                             ]
                           },
                           {
+                            "group": "fly billing",
+                            "root": "flyctl/cmd/fly_billing",
+                            "pages": [
+                              {
+                                "group": "fly billing alert",
+                                "root": "flyctl/cmd/fly_billing_alert",
+                                "pages": [
+                                  "flyctl/cmd/fly_billing_alert_clear",
+                                  "flyctl/cmd/fly_billing_alert_set"
+                                ]
+                              },
+                              {
+                                "group": "fly billing credits",
+                                "root": "flyctl/cmd/fly_billing_credits",
+                                "pages": [
+                                  "flyctl/cmd/fly_billing_credits_buy"
+                                ]
+                              },
+                              "flyctl/cmd/fly_billing_show",
+                              "flyctl/cmd/fly_billing_usage"
+                            ]
+                          },
+                          {
                             "group": "fly certs",
                             "root": "flyctl/cmd/fly_certs",
                             "pages": [
@@ -788,7 +828,8 @@
                               "flyctl/cmd/fly_certs_import",
                               "flyctl/cmd/fly_certs_list",
                               "flyctl/cmd/fly_certs_remove",
-                              "flyctl/cmd/fly_certs_setup"
+                              "flyctl/cmd/fly_certs_setup",
+                              "flyctl/cmd/fly_certs_update"
                             ]
                           },
                           {
@@ -825,6 +866,27 @@
                             ]
                           },
                           "flyctl/cmd/fly_deploy",
+                          {
+                            "group": "fly deployments",
+                            "root": "flyctl/cmd/fly_deployments",
+                            "pages": [
+                              "flyctl/cmd/fly_deployments_cancel",
+                              "flyctl/cmd/fly_deployments_create",
+                              "flyctl/cmd/fly_deployments_diagnose",
+                              "flyctl/cmd/fly_deployments_list",
+                              "flyctl/cmd/fly_deployments_logs",
+                              "flyctl/cmd/fly_deployments_retry",
+                              "flyctl/cmd/fly_deployments_show",
+                              {
+                                "group": "fly deployments source",
+                                "root": "flyctl/cmd/fly_deployments_source",
+                                "pages": [
+                                  "flyctl/cmd/fly_deployments_source_show",
+                                  "flyctl/cmd/fly_deployments_source_update"
+                                ]
+                              }
+                            ]
+                          },
                           "flyctl/cmd/fly_dig",
                           "flyctl/cmd/fly_docs",
                           {
@@ -850,20 +912,9 @@
                                 ]
                               },
                               {
-                                "group": "fly extensions kubernetes",
-                                "root": "flyctl/cmd/fly_extensions_kubernetes",
-                                "pages": [
-                                  "flyctl/cmd/fly_extensions_kubernetes_create",
-                                  "flyctl/cmd/fly_extensions_kubernetes_destroy",
-                                  "flyctl/cmd/fly_extensions_kubernetes_list",
-                                  "flyctl/cmd/fly_extensions_kubernetes_save-kubeconfig"
-                                ]
-                              },
-                              {
                                 "group": "fly extensions sentry",
                                 "root": "flyctl/cmd/fly_extensions_sentry",
                                 "pages": [
-                                  "flyctl/cmd/fly_extensions_sentry_create",
                                   "flyctl/cmd/fly_extensions_sentry_dashboard",
                                   "flyctl/cmd/fly_extensions_sentry_destroy",
                                   "flyctl/cmd/fly_extensions_sentry_list"
@@ -969,7 +1020,17 @@
                                 ]
                               },
                               "flyctl/cmd/fly_machine_list",
+                              {
+                                "group": "fly machine metadata",
+                                "root": "flyctl/cmd/fly_machine_metadata",
+                                "pages": [
+                                  "flyctl/cmd/fly_machine_metadata_list",
+                                  "flyctl/cmd/fly_machine_metadata_set",
+                                  "flyctl/cmd/fly_machine_metadata_unset"
+                                ]
+                              },
                               "flyctl/cmd/fly_machine_place",
+                              "flyctl/cmd/fly_machine_ps",
                               "flyctl/cmd/fly_machine_restart",
                               "flyctl/cmd/fly_machine_run",
                               "flyctl/cmd/fly_machine_start",
@@ -978,6 +1039,15 @@
                               "flyctl/cmd/fly_machine_suspend",
                               "flyctl/cmd/fly_machine_uncordon",
                               "flyctl/cmd/fly_machine_update",
+                              {
+                                "group": "fly machine versions",
+                                "root": "flyctl/cmd/fly_machine_versions",
+                                "pages": [
+                                  "flyctl/cmd/fly_machine_versions_diff",
+                                  "flyctl/cmd/fly_machine_versions_list",
+                                  "flyctl/cmd/fly_machine_versions_show"
+                                ]
+                              },
                               "flyctl/cmd/fly_machine_wait"
                             ]
                           },
@@ -988,13 +1058,11 @@
                               "flyctl/cmd/fly_mcp_add",
                               "flyctl/cmd/fly_mcp_destroy",
                               "flyctl/cmd/fly_mcp_inspect",
-                              "flyctl/cmd/fly_mcp_launch",
                               "flyctl/cmd/fly_mcp_list",
                               "flyctl/cmd/fly_mcp_logs",
+                              "flyctl/cmd/fly_mcp_migrate",
                               "flyctl/cmd/fly_mcp_proxy",
-                              "flyctl/cmd/fly_mcp_remove",
-                              "flyctl/cmd/fly_mcp_server",
-                              "flyctl/cmd/fly_mcp_wrap"
+                              "flyctl/cmd/fly_mcp_remove"
                             ]
                           },
                           {
@@ -1017,6 +1085,7 @@
                                 "root": "flyctl/cmd/fly_mpg_databases",
                                 "pages": [
                                   "flyctl/cmd/fly_mpg_databases_create",
+                                  "flyctl/cmd/fly_mpg_databases_delete",
                                   {
                                     "group": "fly mpg databases extensions",
                                     "root": "flyctl/cmd/fly_mpg_databases_extensions",
@@ -1033,7 +1102,24 @@
                               "flyctl/cmd/fly_mpg_detach",
                               "flyctl/cmd/fly_mpg_fork",
                               "flyctl/cmd/fly_mpg_list",
+                              {
+                                "group": "fly mpg maintenance-window",
+                                "root": "flyctl/cmd/fly_mpg_maintenance-window",
+                                "pages": [
+                                  "flyctl/cmd/fly_mpg_maintenance-window_set",
+                                  "flyctl/cmd/fly_mpg_maintenance-window_show"
+                                ]
+                              },
+                              "flyctl/cmd/fly_mpg_plans",
                               "flyctl/cmd/fly_mpg_proxy",
+                              {
+                                "group": "fly mpg queries",
+                                "root": "flyctl/cmd/fly_mpg_queries",
+                                "pages": [
+                                  "flyctl/cmd/fly_mpg_queries_active",
+                                  "flyctl/cmd/fly_mpg_queries_slow"
+                                ]
+                              },
                               "flyctl/cmd/fly_mpg_restore",
                               "flyctl/cmd/fly_mpg_status",
                               {
@@ -1064,8 +1150,23 @@
                                 ]
                               },
                               "flyctl/cmd/fly_orgs_delete",
+                              {
+                                "group": "fly orgs invitations",
+                                "root": "flyctl/cmd/fly_orgs_invitations",
+                                "pages": [
+                                  "flyctl/cmd/fly_orgs_invitations_list",
+                                  "flyctl/cmd/fly_orgs_invitations_revoke"
+                                ]
+                              },
                               "flyctl/cmd/fly_orgs_invite",
                               "flyctl/cmd/fly_orgs_list",
+                              {
+                                "group": "fly orgs members",
+                                "root": "flyctl/cmd/fly_orgs_members",
+                                "pages": [
+                                  "flyctl/cmd/fly_orgs_members_update"
+                                ]
+                              },
                               "flyctl/cmd/fly_orgs_remove",
                               {
                                 "group": "fly orgs replay-sources",
@@ -1256,6 +1357,147 @@
                             ]
                           },
                           {
+                            "group": "fly sprites",
+                            "root": "flyctl/cmd/fly_sprites",
+                            "pages": [
+                              "flyctl/cmd/fly_sprites_api",
+                              "flyctl/cmd/fly_sprites_attach",
+                              {
+                                "group": "fly sprites automations",
+                                "root": "flyctl/cmd/fly_sprites_automations",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_automations_create",
+                                  "flyctl/cmd/fly_sprites_automations_delete",
+                                  "flyctl/cmd/fly_sprites_automations_get",
+                                  "flyctl/cmd/fly_sprites_automations_list",
+                                  "flyctl/cmd/fly_sprites_automations_pause",
+                                  "flyctl/cmd/fly_sprites_automations_resume",
+                                  "flyctl/cmd/fly_sprites_automations_run",
+                                  "flyctl/cmd/fly_sprites_automations_update"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites checkpoint",
+                                "root": "flyctl/cmd/fly_sprites_checkpoint",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_checkpoint_create",
+                                  "flyctl/cmd/fly_sprites_checkpoint_delete",
+                                  "flyctl/cmd/fly_sprites_checkpoint_info",
+                                  "flyctl/cmd/fly_sprites_checkpoint_list",
+                                  "flyctl/cmd/fly_sprites_checkpoint_restore"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites config",
+                                "root": "flyctl/cmd/fly_sprites_config",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_config_update"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites connectors",
+                                "root": "flyctl/cmd/fly_sprites_connectors",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_connectors_find",
+                                  "flyctl/cmd/fly_sprites_connectors_list"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_console",
+                              "flyctl/cmd/fly_sprites_create",
+                              "flyctl/cmd/fly_sprites_destroy",
+                              "flyctl/cmd/fly_sprites_exec",
+                              {
+                                "group": "fly sprites file",
+                                "root": "flyctl/cmd/fly_sprites_file",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_file_edit",
+                                  "flyctl/cmd/fly_sprites_file_pull",
+                                  "flyctl/cmd/fly_sprites_file_push"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_fork",
+                              {
+                                "group": "fly sprites grants",
+                                "root": "flyctl/cmd/fly_sprites_grants",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_grants_create",
+                                  "flyctl/cmd/fly_sprites_grants_delete",
+                                  "flyctl/cmd/fly_sprites_grants_get",
+                                  "flyctl/cmd/fly_sprites_grants_list",
+                                  "flyctl/cmd/fly_sprites_grants_update"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_info",
+                              "flyctl/cmd/fly_sprites_keep-awake",
+                              {
+                                "group": "fly sprites labels",
+                                "root": "flyctl/cmd/fly_sprites_labels",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_labels_add",
+                                  "flyctl/cmd/fly_sprites_labels_remove"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_list",
+                              "flyctl/cmd/fly_sprites_logs",
+                              {
+                                "group": "fly sprites network-policy",
+                                "root": "flyctl/cmd/fly_sprites_network-policy",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_network-policy_reset",
+                                  "flyctl/cmd/fly_sprites_network-policy_set",
+                                  "flyctl/cmd/fly_sprites_network-policy_show"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_proxy",
+                              "flyctl/cmd/fly_sprites_restore",
+                              {
+                                "group": "fly sprites services",
+                                "root": "flyctl/cmd/fly_sprites_services",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_services_list",
+                                  "flyctl/cmd/fly_sprites_services_logs",
+                                  "flyctl/cmd/fly_sprites_services_register",
+                                  "flyctl/cmd/fly_sprites_services_restart",
+                                  "flyctl/cmd/fly_sprites_services_start",
+                                  "flyctl/cmd/fly_sprites_services_status",
+                                  "flyctl/cmd/fly_sprites_services_stop",
+                                  "flyctl/cmd/fly_sprites_services_unregister"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites sessions",
+                                "root": "flyctl/cmd/fly_sprites_sessions",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_sessions_attach",
+                                  "flyctl/cmd/fly_sprites_sessions_kill",
+                                  "flyctl/cmd/fly_sprites_sessions_list"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites spend-limit",
+                                "root": "flyctl/cmd/fly_sprites_spend-limit",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_spend-limit_remove",
+                                  "flyctl/cmd/fly_sprites_spend-limit_set"
+                                ]
+                              },
+                              {
+                                "group": "fly sprites ssh-keys",
+                                "root": "flyctl/cmd/fly_sprites_ssh-keys",
+                                "pages": [
+                                  "flyctl/cmd/fly_sprites_ssh-keys_list",
+                                  "flyctl/cmd/fly_sprites_ssh-keys_revoke"
+                                ]
+                              },
+                              "flyctl/cmd/fly_sprites_start",
+                              "flyctl/cmd/fly_sprites_stop",
+                              "flyctl/cmd/fly_sprites_suspend",
+                              "flyctl/cmd/fly_sprites_url",
+                              "flyctl/cmd/fly_sprites_usage",
+                              "flyctl/cmd/fly_sprites_use"
+                            ]
+                          },
+                          {
                             "group": "fly ssh",
                             "root": "flyctl/cmd/fly_ssh",
                             "pages": [
@@ -1317,6 +1559,7 @@
                                   "flyctl/cmd/fly_tokens_create_machine-exec",
                                   "flyctl/cmd/fly_tokens_create_org",
                                   "flyctl/cmd/fly_tokens_create_readonly",
+                                  "flyctl/cmd/fly_tokens_create_sprites",
                                   "flyctl/cmd/fly_tokens_create_ssh",
                                   "flyctl/cmd/fly_tokens_create_wireguard"
                                 ]
@@ -1401,8 +1644,10 @@
                   "about/discontinued-plans",
                   "about/pricing",
                   "about/billing",
+                  "about/mpp-credits",
                   "about/cost-management",
-                  "about/free-trial",
+                  "about/free-plan",
+                  "about/free-waiver",
                   "about/support",
                   {
                     "group": "Jobs",
@@ -1561,7 +1806,10 @@
                   "GET /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions",
                   "POST /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions",
                   "DELETE /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions/{extension_name}",
+                  "POST /v1/postgres/{postgres_cluster_id}/databases/{database_name}/query",
                   "POST /v1/postgres/{postgres_cluster_id}/fork",
+                  "GET /v1/postgres/{postgres_cluster_id}/maintenance_window",
+                  "PATCH /v1/postgres/{postgres_cluster_id}/maintenance_window",
                   "GET /v1/postgres/{postgres_cluster_id}/queries/active",
                   "GET /v1/postgres/{postgres_cluster_id}/queries/slow",
                   "POST /v1/postgres/{postgres_cluster_id}/restore",
@@ -1590,6 +1838,7 @@
                   "POST /v1/apps/{app_name}/secrets",
                   "GET /v1/apps/{app_name}/secrets/{secret_name}",
                   "POST /v1/apps/{app_name}/secrets/{secret_name}",
+                  "POST /v1/apps/{app_name}/secrets/{secret_name}/create",
                   "DELETE /v1/apps/{app_name}/secrets/{secret_name}"
                 ]
               },
@@ -1601,6 +1850,7 @@
                   "POST /v1/apps/{app_name}/certificates/acme",
                   "POST /v1/apps/{app_name}/certificates/custom",
                   "GET /v1/apps/{app_name}/certificates/{hostname}",
+                  "PATCH /v1/apps/{app_name}/certificates/{hostname}",
                   "DELETE /v1/apps/{app_name}/certificates/{hostname}",
                   "DELETE /v1/apps/{app_name}/certificates/{hostname}/acme",
                   "POST /v1/apps/{app_name}/certificates/{hostname}/check",
@@ -2127,23 +2377,43 @@
     },
     {
       "source": "/flyctl/extensions-kubernetes-create/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_create"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes-destroy/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_destroy"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes-list/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_list"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes-save-kubeconfig/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes_save-kubeconfig"
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-kubernetes/",
-      "destination": "/flyctl/cmd/fly_extensions_kubernetes"
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_create",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_destroy",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_list",
+      "destination": "/flyctl/cmd/fly_extensions"
+    },
+    {
+      "source": "/flyctl/cmd/fly_extensions_kubernetes_save-kubeconfig",
+      "destination": "/flyctl/cmd/fly_extensions"
     },
     {
       "source": "/flyctl/extensions-sentry-create/",
@@ -2467,7 +2737,11 @@
     },
     {
       "source": "/flyctl/mcp-launch/",
-      "destination": "/flyctl/cmd/fly_mcp_launch"
+      "destination": "/model-context-protocol/launch"
+    },
+    {
+      "source": "/flyctl/cmd/fly_mcp_launch",
+      "destination": "/model-context-protocol/launch"
     },
     {
       "source": "/flyctl/mcp-list/",
@@ -2487,11 +2761,19 @@
     },
     {
       "source": "/flyctl/mcp-server/",
-      "destination": "/flyctl/cmd/fly_mcp_server"
+      "destination": "/model-context-protocol/flyctl-server"
+    },
+    {
+      "source": "/flyctl/cmd/fly_mcp_server",
+      "destination": "/model-context-protocol/flyctl-server"
     },
     {
       "source": "/flyctl/mcp-wrap/",
-      "destination": "/flyctl/cmd/fly_mcp_wrap"
+      "destination": "/model-context-protocol/access-control/http-authorization"
+    },
+    {
+      "source": "/flyctl/cmd/fly_mcp_wrap",
+      "destination": "/model-context-protocol/access-control/http-authorization"
     },
     {
       "source": "/flyctl/mcp/",
@@ -3527,7 +3809,7 @@
     },
     {
       "source": "/machines/working-with-machines/",
-      "destination": "/machines/api"
+      "destination": "/machines/api/machines-resource"
     },
     {
       "source": "/metrics-and-logs/",
@@ -3590,8 +3872,16 @@
       "destination": "/about/pricing"
     },
     {
+      "source": "/rails/advanced-guides/machine/",
+      "destination": "/blueprints/work-queues"
+    },
+    {
       "source": "/rails/advanced-guides/machine-api/",
-      "destination": "/rails/advanced-guides/machine"
+      "destination": "/blueprints/work-queues"
+    },
+    {
+      "source": "/rails/getting-started/fly-rails/",
+      "destination": "/rails/getting-started"
     },
     {
       "source": "/rails/getting-started/migrate-from-heroku/",
@@ -3822,6 +4112,22 @@
       "destination": "/unmanaged-postgres"
     },
     {
+      "source": "/reference/postgres-on-nomad",
+      "destination": "/unmanaged-postgres"
+    },
+    {
+      "source": "/postgres/storage",
+      "destination": "/postgres"
+    },
+    {
+      "source": "/flyctl/postgres-barman",
+      "destination": "/flyctl/cmd/fly_postgres"
+    },
+    {
+      "source": "/getting-started/working-with-fly-apps",
+      "destination": "/apps/overview"
+    },
+    {
       "source": "/rails/dockerfiles/",
       "destination": "/rails/getting-started/dockerfiles"
     },
@@ -3891,6 +4197,66 @@
     },
     {
       "source": "/sprites/getting-started/",
+      "destination": "/sprites"
+    },
+    {
+      "source": "/sprites/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/sprites/llms-full.txt",
+      "destination": "/llms-full.txt"
+    },
+    {
+      "source": "/sprites/sprites-2/getting-started",
+      "destination": "/sprites/quickstart"
+    },
+    {
+      "source": "/sprites/sprites-2/sleep-and-wake",
+      "destination": "/sprites/concepts/lifecycle"
+    },
+    {
+      "source": "/sprites/sprites-2/forking",
+      "destination": "/sprites/concepts/checkpoints"
+    },
+    {
+      "source": "/sprites/sprites-2/service-urls",
+      "destination": "/sprites/concepts/services"
+    },
+    {
+      "source": "/sprites/sprites-2/always-on",
+      "destination": "/sprites/keeping-sprites-running"
+    },
+    {
+      "source": "/sprites/working-with-sprites",
+      "destination": "/sprites/quickstart"
+    },
+    {
+      "source": "/sprites/concepts/networking",
+      "destination": "/sprites/sprites-2/egress-policies"
+    },
+    {
+      "source": "/sprites/sprite-maintenance",
+      "destination": "/sprites/sprites-1/sprite-maintenance"
+    },
+    {
+      "source": "/sprites/cli/installation",
+      "destination": "/flyctl/install"
+    },
+    {
+      "source": "/sprites/cli/authentication",
+      "destination": "/flyctl/cmd/fly_tokens_create_sprites"
+    },
+    {
+      "source": "/sprites/cli/commands",
+      "destination": "/flyctl/cmd/fly_sprites"
+    },
+    {
+      "source": "/sprites/sdks/:slug*",
+      "destination": "/sprites/sprites-2/sdks"
+    },
+    {
+      "source": "/sprites/sprites",
       "destination": "/sprites"
     },
     {
@@ -4164,6 +4530,30 @@
     {
       "source": "/app-guides/minio",
       "destination": "/tigris"
+    },
+    {
+      "source": "/about/free-trial",
+      "destination": "/about/free-plan"
+    },
+    {
+      "source": "/about/sprites",
+      "destination": "/sprites"
+    },
+    {
+      "source": "/flyctl/extensions-tigris-list",
+      "destination": "/flyctl/cmd/fly_storage_list"
+    },
+    {
+      "source": "/upstash/kafka",
+      "destination": "/upstash/redis"
+    },
+    {
+      "source": "/app-guides/speed-up-a-heroku-app",
+      "destination": "/getting-started/migrate-from-heroku"
+    },
+    {
+      "source": "/getting-started/login-to-fly",
+      "destination": "/getting-started/sign-up-sign-in"
     }
   ]
 }

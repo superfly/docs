@@ -1,9 +1,21 @@
 ---
 title: fly ssh console
-source_url: https://fly.io/docs/flyctl/ssh-console/
+source_url: https://docs.fly.io/flyctl/cmd/fly_ssh_console
 ---
 
-Connect to a running instance of the current app.
+Open an interactive shell on one of the app's started Machines, or run a
+single command with `--command`. A shell gets a pseudo-terminal, also when
+the command is just sh or bash; any other command does not unless you pass
+`--pty`. You connect as root unless you set `--user`. With
+`--command`, fly exits with the command's exit status.
+
+By default the first started Machine is used (filtered by `--region`
+or `--process-group` if set). Pick one with `--machine`, or choose
+from a list with `--select`. On a Machine with several containers,
+the first is used unless you pass `--container` or `--select`.
+To connect to another address, pass it as the argument or with
+`--address`. A started Machine is still selected first, so the app
+needs one, and the container comes from that Machine.
 
 ## Usage
 ```
@@ -12,28 +24,28 @@ fly ssh console [flags]
 ## Options
 
 ```
-  -A, --address string         Address of VM to connect to
-  -a, --app string             Application name
-  -C, --command string         command to run on SSH session
-  -c, --config string          Path to application configuration file
-      --container string       Container to connect to
-  -h, --help                   help for console
-      --machine string         Run the console in the existing machine with the specified ID
-      --no-container           Connect to the machine itself rather than to one of its containers
-  -o, --org string             The target Fly.io organization
-  -g, --process-group string   The target process group (also --group)
-      --pty                    Allocate a pseudo-terminal (default: on when no command is provided)
-  -q, --quiet                  Don't print progress indicators for WireGuard
-  -r, --region string          The target region (see 'flyctl platform regions')
-  -s, --select                 select available instances
-  -u, --user string            Unix username to connect as (default "root")
+  -A, --address string              Address of VM to connect to
+  -a, --app string                  Application name
+  -C, --command string              Run a command directly on the Machine. For shell syntax, use -C "sh -c 'id; ls'".
+  -c, --config string               Path to application configuration file
+      --container string            Container to connect to
+  -h, --help[=true|false]           help for console
+      --machine string              Run the console in the existing machine with the specified ID
+      --no-container[=true|false]   Connect to the machine itself rather than to one of its containers
+  -o, --org string                  The target Fly.io organization
+  -g, --process-group string        The target process group (also --group)
+      --pty[=true|false]            Allocate a pseudo-terminal (default: on when no command is provided)
+  -q, --quiet[=true|false]          Don't print progress indicators for WireGuard
+  -r, --region string               The target region (see 'flyctl platform regions')
+  -s, --select[=true|false]         select available instances
+  -u, --user string                 Unix username to connect as (default "root")
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

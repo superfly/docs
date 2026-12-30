@@ -1,15 +1,18 @@
 ---
 title: fly skills
-source_url: https://fly.io/docs/flyctl/skills/
+source_url: https://docs.fly.io/flyctl/cmd/fly_skills
 ---
 
 Install, update and remove the Fly agent skills from github.com/superfly/skills.
+These are skill files for AI coding agents; they are unrelated to the
+background WireGuard process managed by `fly agent`. To install the
+skills and the hosted Fly MCP server together, use `fly setup agent`.
 
 Skills are installed into ~/.agents/skills and into the global skills
 directory of every detected coding agent: Claude Code, Codex, Cursor,
-OpenCode, GitHub Copilot, Factory Droid, Pi and Antigravity. With --agent,
-exactly the agents you name are written, so include universal to write
-~/.agents/skills.
+OpenCode, GitHub Copilot, Factory Droid, Pi, Antigravity, Amp, Delta and
+Gemini CLI. Amp, Delta and Gemini CLI share the universal ~/.agents/skills
+directory even when selected explicitly.
 
 Without a subcommand this shows the installed revision per agent and whether
 a newer revision is available upstream.
@@ -27,17 +30,17 @@ fly skills [flags]
 ## Options
 
 ```
-  -h, --help         help for skills
-  -j, --json         JSON output
-      --offline      Do not contact GitHub to check for a newer revision
-      --ref string   Compare against a branch, tag or commit SHA of superfly/skills instead of the remembered pin or main. Does not change the pin.
+  -h, --help[=true|false]      help for skills
+  -j, --json[=true|false]      JSON output
+      --offline[=true|false]   Do not contact GitHub to check for a newer revision
+      --ref string             Compare against a branch, tag or commit SHA of superfly/skills instead of the remembered pin or main. Does not change the pin.
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

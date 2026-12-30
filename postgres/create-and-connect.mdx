@@ -1,6 +1,6 @@
 ---
 title: Create and Connect to a Managed Postgres Cluster
-description: "Create a Managed Postgres cluster with fly mpg create or the dashboard, attach an app with fly mpg attach, and connect locally via mpg proxy or WireGuard."
+description: "Create a Managed Postgres cluster, attach an app with fly mpg attach, and connect or run SQL locally with fly mpg connect, mpg proxy, or WireGuard."
 source_url: https://fly.io/docs/mpg/create-and-connect/
 ---
 
@@ -15,12 +15,13 @@ You'll be prompted to set your clusters:
 - Cluster name (must be unique within your organization)
 - Region (see [available MPG regions](/reference/regions))
 - A plan with predefined hardware resources:
+  - [Developer](/postgres/developer-plan): 1 shared vCPU, 256MB RAM
   - Basic: 2 shared vCPUs, 1GB RAM
   - Starter: 2 shared vCPUs, 2GB RAM
   - Launch: 2 Performance vCPUs, 8GB RAM
   - Scale: 4 Performance vCPUs, 32GB RAM
   - Performance: 8 Performance vCPUs, 64GB RAM
-- Initial storage size: Up to 500 GB at creation
+- Initial storage size: Up to 500 GB at creation. Developer plan clusters start at 1GB and can grow to 5GB
 - Optional PostGIS support. Other extensions, including pgvector, are enabled after creation from the [Extensions page](/postgres/extensions)
 
 <div>
@@ -38,20 +39,30 @@ You can also create an MPG cluster using the flyctl command line tool. To begin,
 ```bash
 fly mpg create
 ```
- Follow the prompts to configure your cluster name, plan, and region. By default your cluster will be created with a 10GB initial volume, which grows automatically with your data; you can start larger using the `--volume-size` flag:
+ Follow the prompts to configure your cluster name, plan, and region. By default your cluster will be created with a 10GB initial volume (1GB on the Developer plan), which grows automatically with your data; you can start larger using the `--volume-size` flag:
 
 <CodeGroup>
 ```bash cmd
 fly mpg create [flags]
 ```
 ```out out
- -n, --name string       The name of your Postgres cluster
- -o, --org string        The target Fly.io organization
-      --plan string       The plan to use for the Postgres cluster (basic, launch, scale)
- -r, --region string     The target region
-      --volume-size int   Initial volume size in GB (default 10)
+      --enable-postgis-support   Enable PostGIS for the Postgres cluster
+  -n, --name string              The name of your Postgres cluster
+  -o, --org string               The target Fly.io organization
+      --pg-major-version int     The major version of Postgres to use for
+                                 the Postgres cluster. Supported versions
+                                 are 16, 17 and 18. (default 17)
+      --plan string              The plan to use for the Postgres
+                                 cluster: Dev-256, Basic, Starter,
+                                 Launch, Scale, Performance
+  -r, --region string            The target region (see 'flyctl platform
+                                 regions')
+      --volume-size int          Initial volume size in GB. Defaults to
+                                 the plan's size.
 ```
 </CodeGroup>
+
+To create a Developer plan cluster, use `--plan dev-256`.
 
 After all options are set the cluster will begin initializing. Once that's complete, you can now connect to your cluster.
 
@@ -72,11 +83,11 @@ From the "Connect" tab of your MPG Cluster page you can attach a specific app in
 
 To attach an application to your database using flyctl run:
 ```bash
-fly mpg attach <clusterID> -a <app-to-attach>
+fly mpg attach <CLUSTER_ID> -a <app-to-attach>
 ```
 This will also trigger a restart of the selected app in order to add the secret. You can find the cluster ID in your MPG dashboard or by using the `fly mpg list` command. 
 
-Both of the attachment options will use the pooled connection URL, which uses PGBouncer to help manage database connections efficiently. This is recommended for most apps. 
+Both of the attachment options will use the pooled connection URL, which uses PGBouncer to help manage database connections efficiently. This is recommended for most apps. On the [Developer plan](/postgres/developer-plan), which has no PgBouncer, they use the direct URL instead. 
 
 ### Manually connect an application using a connection string
 
@@ -99,6 +110,57 @@ fly mpg connect [flags]
 ```
 
 This command will create a direct connection to your database and open a psql session. You'll need a compatible psql version installed locally.
+
+### Running SQL without a session
+
+To run SQL from a script, a CI job, or an agent, pass it to [`fly mpg connect`](/flyctl/cmd/fly_mpg_connect) with `-c` or `-f`. The command runs the SQL, prints the result, and exits. Pass the cluster ID: with `-c` or `-f`, flyctl doesn't prompt for a cluster, user, or database.
+
+The `-c` and `-f` flags are available in flyctl v0.5.9 and later. If your `fly` does not have them, run `fly version upgrade` or [install flyctl](/flyctl/install).
+
+Run one statement:
+
+```bash
+fly mpg connect <CLUSTER_ID> -c 'select count(*) from orders'
+```
+
+Run a SQL file:
+
+```bash
+fly mpg connect <CLUSTER_ID> -f migrate.sql
+```
+
+Both flags stop at the first error and skip your psqlrc file. You can repeat either flag, but you can't combine `-c` and `-f` in one command. Use `--database` and `--username` to connect to something other than the defaults.
+
+Everything after `--` goes to psql unchanged. For example, to get a bare value into a shell variable, add psql's `-At` flags:
+
+```bash
+count=$(fly mpg connect <CLUSTER_ID> -c 'select count(*) from orders' -- -At)
+```
+
+psql writes query results to stdout. The `Proxying...` line that flyctl prints goes to stderr.
+
+To read SQL from stdin, pass `-f -`. It behaves like any other file:
+
+```bash
+fly mpg connect <CLUSTER_ID> -f - < queries.sql
+```
+
+SQL sent on stdin without `-c` or `-f` keeps psql's default behavior: it reads your psqlrc file and carries on after an error.
+
+`fly mpg connect` exits with status `0` when psql succeeds and `1` when psql fails, so a script can check it. On failure, psql's own error is followed by a line with psql's exit status:
+
+```out
+$ fly mpg connect <CLUSTER_ID> -f migrate.sql
+Proxying localhost:16380 to remote [direct.<CLUSTER_ID>.flympg.net]:5432
+psql:migrate.sql:2: ERROR:  column "nope" does not exist
+LINE 1: select nope;
+               ^
+Error: exit status 3
+```
+
+psql uses `1` for a failed `-c` statement or an error of its own, such as a file it can't read. It uses `2` for a connection that couldn't be made or was lost, and `3` for a script that stopped at an error. flyctl also exits with status `1` for its own errors, such as a cluster it can't find.
+
+`fly mpg connect` always listens on local port 16380, which is also the default port for `fly mpg proxy`. Run one `fly mpg connect` at a time on your local machine, and give a proxy you run alongside it a different `--local-port`.
 
 ### Setting up a Proxy Connection
 

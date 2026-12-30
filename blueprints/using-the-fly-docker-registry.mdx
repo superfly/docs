@@ -95,6 +95,31 @@ This command returns data if the image exists, or exits with code 1 if it does n
 
 For most workflows, use the `fly deploy --image` option with the Fly Docker registry. For advanced flows like multi-app SaaS provisioning, track image tags using `docker manifest inspect` or associate them with Machines to retain them.
 
+## Inspecting an image's files {#inspecting-an-images-files}
+
+You can check the files in an image your app is running by pulling it to your own computer. This doesn't start a Machine or change your deployment, and there's currently [no charge for registry pulls](/about/pricing#app-builders).
+
+1. Find the image's repository and digest:
+
+    ```sh
+    fly image show -a my-app-name
+    ```
+
+2. Log Docker in to the registry, then pull the image by digest:
+
+    ```sh
+    fly auth docker
+    docker pull registry.fly.io/<repository>@<digest>
+    ```
+
+3. Create a local container without running it, and copy out the files you want to check. Replace `/app` with the path to your app's files in the image:
+
+    ```sh
+    docker create --name image-check registry.fly.io/<repository>@<digest>
+    docker cp image-check:/app ./image-files
+    docker rm image-check
+    ```
+
 ## Listing image tags
 
 There is no API or GraphQL query to list all image tags in the registry. Tags only become visible to Fly when they are part of a release. You can view deployed image references with:
@@ -116,6 +141,16 @@ If you're using the GraphQL API to query releases, use the following query forma
 ```
 
 This will only return images used in past deploys.
+
+## Image retention and deletion
+
+The registry has no retention controls. You can't set how long images are kept, and there's no supported way to delete individual images or tags or to get a record of when image data was removed.
+
+- Images used by existing Machines, including stopped Machines, are kept. Images that no Machine uses may be deleted, with no set schedule.
+- When you [destroy an app](/apps/delete), its repository in the registry is deleted soon after.
+- Image layers are stored by content and can be shared between images. Deleting an image's repository doesn't guarantee that its layers, or copies cached on the hosts that ran it, are removed by any deadline.
+
+If you need to enforce or prove a maximum retention period for an image's contents, don't push that image to the Fly.io registry or run it on Fly.io. Using another registry isn't enough on its own, because hosts can cache any image they run, wherever it's stored.
 
 ## Related use case
 

@@ -92,7 +92,7 @@ curl -i -X GET \\
         "name": "disk",
         "state": "created",
         "size_gb": 3,
-        "region": "yul",
+        "region": "sjc",
         "zone": "09cd",
         "encrypted": true,
         "attached_machine_id": "908057ef21e487",
@@ -148,7 +148,7 @@ curl -i -X POST \\
       "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \\
       -d '{
       "name": "my_app_vol",
-      "region": "ord",
+      "region": "iad",
       "size_gb": 10
     }'
 ```
@@ -257,7 +257,7 @@ The number of days to retain snapshots. Defaults to 5 when not set. Min 1, max 6
     "name": "new_1028_vol",
     "state": "created",
     "size_gb": 10,
-    "region": "ord",
+    "region": "iad",
     "zone": "84d3",
     "encrypted": true,
     "attached_machine_id": null,
@@ -302,7 +302,7 @@ curl -i -X GET \\
     "name": "disk",
     "state": "created",
     "size_gb": 3,
-    "region": "yul",
+    "region": "sjc",
     "zone": "09cd",
     "encrypted": true,
     "attached_machine_id": "6e8297dc244287",
@@ -360,7 +360,7 @@ curl -i -X PUT \\
     "name": "new_1028_vol",
     "state": "created",
     "size_gb": 10,
-    "region": "ord",
+    "region": "iad",
     "zone": "84d3",
     "encrypted": true,
     "attached_machine_id": null,
@@ -407,7 +407,7 @@ curl -i -X DELETE \\
     "name": "new_1028_vol",
     "state": "destroyed",
     "size_gb": 3,
-    "region": "yyz",
+    "region": "iad",
     "zone": "aeee",
     "encrypted": true,
     "attached_machine_id": null,
@@ -462,7 +462,7 @@ curl -i -X PUT \\
         "name": "disk",
         "state": "created",
         "size_gb": 10,
-        "region": "yul",
+        "region": "sjc",
         "zone": "09cd",
         "encrypted": true,
         "attached_machine_id": "6e8297dc244287",
@@ -588,7 +588,7 @@ curl -i -X POST \\
     "${FLY_API_HOSTNAME}/v1/apps/my-app-name/volumes" \\
   -d '{
   "name": "my-app-vol",
-  "region": "yyz",
+  "region": "iad",
   "size_gb": 3,
   "snapshot_id": "vs_evl65mZQ937tQ16xGGDX8BN",
 }'
@@ -600,7 +600,7 @@ curl -i -X POST \\
     "name": "new_1028_vol",
     "state": "restoring",
     "size_gb": 3,
-    "region": "yyz",
+    "region": "iad",
     "zone": "75ec",
     "encrypted": true,
     "attached_machine_id": null,

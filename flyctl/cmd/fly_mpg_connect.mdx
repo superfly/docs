@@ -1,28 +1,68 @@
 ---
 title: fly mpg connect
-source_url: https://fly.io/docs/flyctl/mpg-connect/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_connect
 ---
 
-Connect to a MPG database using psql
+Open a psql session to a Managed Postgres database. This starts a proxy
+to the cluster over your organization's WireGuard network on local port
+16380, or on a free port if 16380 is in use, and runs psql against it, so
+several connects can run at once.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required. In a terminal, you also pick the user and database unless you pass
+--username and --database; otherwise the cluster's default credentials and
+database are used.
+
+Press Ctrl+C to cancel a running query, and Ctrl+C twice within two
+seconds to end the session. To connect with another client, use
+`fly mpg proxy`.
+
+With --command or --file, psql stops at the first SQL error and skips its
+startup file. The cluster ID is then required, and you're not asked for a
+user or database: the cluster's defaults are used unless you pass
+--username and --database. See the examples for scripted usage.
+
+An interactive session needs psql installed and on your PATH. --command and
+--file don't: without psql, flyctl runs the SQL with its own Postgres client,
+which takes SQL only (no psql meta-commands such as \copy, and no COPY
+from STDIN or to STDOUT) and sends each command or file as one query, so a file's
+statements succeed or fail together. --json always uses that client and
+prints one JSON object per statement, with its command tag, rows affected,
+columns and rows; numbers stay numbers and NULL is null.
 
 ## Usage
 ```
 fly mpg connect <CLUSTER ID> [flags]
 ```
+## Examples
+
+```
+  fly mpg connect <CLUSTER_ID> -c 'select count(*) from orders'
+  fly mpg connect <CLUSTER_ID> -f migrations.sql
+  fly mpg connect <CLUSTER_ID> -c 'select * from orders' -- --csv -t
+  # Piped SQL keeps psql defaults; enable ON_ERROR_STOP explicitly:
+  cat queries.sql | fly mpg connect <CLUSTER_ID> -- -v ON_ERROR_STOP=1
+  fly mpg connect <CLUSTER_ID> --database app --username reader -c 'select current_user'
+  fly mpg connect <CLUSTER_ID> -c 'select id, email from users limit 5' --json
+```
 ## Options
 
 ```
-  -d, --database string   The database to connect to
-  -h, --help              help for connect
-  -u, --username string   The username to connect as
+  -c, --command stringArray   The SQL command to run and exit (repeatable; mutually exclusive with --file)
+  -d, --database string       The database to connect to
+  -f, --file stringArray      The SQL file to run and exit (repeatable, - for stdin; mutually exclusive with --command)
+  -h, --help[=true|false]     help for connect
+  -j, --json[=true|false]     Run --command or --file without psql and print the results as JSON
+  -u, --username string       The username to connect as
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters.
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

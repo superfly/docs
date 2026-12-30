@@ -1,27 +1,40 @@
 ---
 title: fly mpg status
-source_url: https://fly.io/docs/flyctl/mpg-status/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_status
 ---
 
-Show status and details of a specific Managed Postgres cluster using its ID.
+Show the status of a Managed Postgres cluster: its ID, name,
+organization, region, status, storage used and allocated (only allocated
+for v1 clusters), replica count and direct IP address. With --json, the
+output includes the cluster's credentials, including the password.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required.
 
 ## Usage
 ```
 fly mpg status [CLUSTER_ID] [flags]
 ```
+## Examples
+
+```
+  fly mpg status <CLUSTER_ID>
+  fly mpg status <CLUSTER_ID> --json
+```
 ## Options
 
 ```
-  -h, --help   help for status
-  -j, --json   JSON output
+  -h, --help[=true|false]   help for status
+  -j, --json[=true|false]   JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters.
+* [fly mpg](/flyctl/cmd/fly_mpg)	 - Manage Managed Postgres clusters

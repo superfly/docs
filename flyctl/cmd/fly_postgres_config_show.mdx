@@ -1,9 +1,15 @@
 ---
 title: fly postgres config show
-source_url: https://fly.io/docs/flyctl/postgres-config-show/
+source_url: https://docs.fly.io/flyctl/cmd/fly_postgres_config_show
 ---
 
-Show Postgres configuration
+Show the Postgres settings that `fly postgres config update` can change,
+read from the cluster's primary, with each setting's value, unit, allowed
+values and whether it's waiting for a restart. The Postgres app comes from
+--app, FLY_APP or fly.toml.
+
+If changes are waiting for a restart, apply them with
+`fly postgres restart`.
 
 ## Usage
 ```
@@ -12,17 +18,17 @@ fly postgres config show [flags]
 ## Options
 
 ```
-  -a, --app string      Application name
-  -c, --config string   Path to application configuration file
-  -h, --help            help for show
+  -a, --app string          Application name
+  -c, --config string       Path to application configuration file
+  -h, --help[=true|false]   help for show
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly postgres config](/flyctl/cmd/fly_postgres_config)	 - Show and manage Postgres configuration.
+* [fly postgres config](/flyctl/cmd/fly_postgres_config)	 - Show and update Postgres configuration

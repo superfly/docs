@@ -1,27 +1,41 @@
 ---
 title: fly mpg backup create
-source_url: https://fly.io/docs/flyctl/mpg-backup-create/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_backup_create
 ---
 
-Create a backup for a Managed Postgres cluster.
+Queue a backup of a Managed Postgres cluster. The backup is full unless
+--type asks for an incremental (incr) or differential (diff, v2 clusters
+only) backup. Clusters on the Developer plan only support full backups.
+The command returns once the backup is queued, not when it finishes;
+check on it with `fly mpg backup list`.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required.
 
 ## Usage
 ```
 fly mpg backup create <CLUSTER_ID> [flags]
 ```
+## Examples
+
+```
+  fly mpg backup create <CLUSTER_ID>
+  fly mpg backup create <CLUSTER_ID> --type incr
+```
 ## Options
 
 ```
-  -h, --help          help for create
-      --type string   Backup type: full or incr (default "full")
+  -h, --help[=true|false]   help for create
+      --type string         Backup type: full, incr, or diff (diff is v2 only; Developer plan supports full only) (default "full")
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg backup](/flyctl/cmd/fly_mpg_backup)	 - Backup commands
+* [fly mpg backup](/flyctl/cmd/fly_mpg_backup)	 - Manage Managed Postgres backups

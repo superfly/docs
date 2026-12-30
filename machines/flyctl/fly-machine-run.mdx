@@ -258,19 +258,19 @@ The default [restart policy](#stop-or-restart-the-machine-on-process-exit) for a
 A Fly Volume is a slice of an NVMe drive attached to the hardware that runs the Machine. Create a volume before creating the Machine.
 
 ```bash
-fly volume create --size 10 data_volume --region arn
+fly volume create --size 10 data_volume --region fra
 ```
 
 Create the new Machine in the same region, using the volume name: `--volume <vol_name>:<mount_point>`.
 
 ```bash
-fly machine run . --volume data_volume:data --region arn
+fly machine run . --volume data_volume:data --region fra
 ```
 
 Or by id: `--volume <vol_id>:<mount_point>`.
 
 ```bash
-fly machine run . --volume vol_d42652p88kdw9l7r:data --region arn
+fly machine run . --volume vol_d42652p88kdw9l7r:data --region fra
 ```
 
 A Machine can only mount one volume, and each volume can only be mounted on one Machine. To release a volume that is attached to a Machine, destroy the Machine.
@@ -416,18 +416,6 @@ If a particular process or user on the Machine should not have access to the sec
 </Warning>
 
 In the case of secrets, the data itself is not stored in the Machine config; instead, the name of the secret is stored in the `files.secret_name` config property and when the Machine is created, that secret is retrieved from the vault and its decoded value is written to the file.
-
-## Create a standby Machine
-
-For the sake of resilience, you can create a stopped [standby](/apps/app-availability#standby-machines-for-process-groups-without-services) for Machines that don't have Fly Proxy services and therefore can't be supplemented by Fly Proxy "autostart" in case of a host failure.
-
-```bash
-fly machine run . --standby-for 287444ec026748,148ed726c54768
-```
-
-Standby Machines normally remain stopped unless the watched Machines are affected by a host failure. To allow a standby Machine to be started, you can clear its standby configuration [with `fly machine update`](/machines/flyctl/fly-machine-update#make-a-standby-machine-a-normal-machine).
-
-The `--standby-for` flag sets the [`config.standbys`](/machines/api/machines-resource#machine-config-object-properties) Machine property.
 
 ## Start a Machine on a schedule
 

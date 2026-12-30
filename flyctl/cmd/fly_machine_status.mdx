@@ -1,10 +1,17 @@
 ---
 title: fly machine status
-source_url: https://fly.io/docs/flyctl/machine-status/
+source_url: https://docs.fly.io/flyctl/cmd/fly_machine_status
 ---
 
-Show current status of a running machine
+Show a Fly Machine's state, image, region, size, health checks and recent
+events, in any state. With `--json`, print the whole machine, including its
+state, config, checks and events, as JSON. With `--display-config`, print only
+the machine's config as JSON.
 
+Pass a machine ID; the app is looked up from it unless `--app`, `FLY_APP` or
+`fly.toml` sets it. With no ID, you pick a machine of the app from a list in
+a terminal; without a terminal, the ID is required. To see all of an app's
+machines, use `fly machine list`.
 
 ## Usage
 ```
@@ -13,18 +20,19 @@ fly machine status [id] [flags]
 ## Options
 
 ```
-  -a, --app string       Application name
-  -c, --config string    Path to application configuration file
-  -d, --display-config   Display the machine config as JSON
-  -h, --help             help for status
+  -a, --app string                    Application name
+  -c, --config string                 Path to application configuration file
+  -d, --display-config[=true|false]   Display only the machine config as JSON, even with FLY_JSON set
+  -h, --help[=true|false]             help for status
+  -j, --json[=true|false]             JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines.
+* [fly machine](/flyctl/cmd/fly_machine)	 - Manage Fly Machines

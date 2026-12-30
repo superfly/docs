@@ -1,10 +1,15 @@
 ---
 title: fly settings
 sidebarTitle: "Manage settings (settings)"
-source_url: https://fly.io/docs/flyctl/settings/
+source_url: https://docs.fly.io/flyctl/cmd/fly_settings
 ---
 
-Manage flyctl settings
+View and change local settings for fly on this computer: anonymized
+analytics, automatic updates, and the synthetics agent. Settings are saved
+in your fly config file.
+
+Run a setting's command, such as `fly settings autoupdate`, to see its
+current value, and add `enable` or `disable` to change it.
 
 ## Usage
 ```
@@ -18,14 +23,14 @@ fly settings [command] [flags]
 ## Options
 
 ```
-  -h, --help   help for settings
+  -h, --help[=true|false]   help for settings
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 

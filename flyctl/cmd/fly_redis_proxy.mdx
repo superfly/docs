@@ -1,28 +1,35 @@
 ---
 title: fly redis proxy
-source_url: https://fly.io/docs/flyctl/redis-proxy/
+source_url: https://docs.fly.io/flyctl/cmd/fly_redis_proxy
 ---
 
-Proxy to a Redis database
+Forward local port 16379 to an Upstash Redis database over your
+organization's private network, and print the database password so you can
+connect with any Redis client.
+
+Give the database's name as the argument, or leave it out to pick from a
+list, which needs a terminal; pass `--org` or set `FLY_ORG` to list
+only one organization's databases.
+
+For a redis-cli session, use `fly redis connect` instead.
 
 ## Usage
 ```
-fly redis proxy [flags]
+fly redis proxy [name] [flags]
 ```
 ## Options
 
 ```
-  -h, --help            help for proxy
-  -o, --org string      The target Fly.io organization
-  -r, --region string   The target region (see 'flyctl platform regions')
+  -h, --help[=true|false]   help for proxy
+  -o, --org string          The target Fly.io organization
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly redis](/flyctl/cmd/fly_redis)	 - Launch and manage Redis databases managed by Upstash.com
+* [fly redis](/flyctl/cmd/fly_redis)	 - Manage Upstash Redis databases

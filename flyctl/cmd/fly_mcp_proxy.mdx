@@ -1,9 +1,24 @@
 ---
 title: fly mcp proxy
-source_url: https://fly.io/docs/flyctl/mcp-proxy/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mcp_proxy
 ---
 
-[experimental] Start an MCP proxy client
+Connect a local stdio MCP client to a remote MCP server over HTTP. MCP
+clients run this command from the entries `fly mcp add` writes; you
+rarely run it by hand.
+
+The server URL comes from `--url`, or else from the public URL of the
+app in fly.toml. For a .internal or .flycast URL, or when `--app` is
+set, the connection goes through `fly proxy` over WireGuard, which
+supports only http:// URLs. Requests are passed through as is unless you
+choose `--sse` or `--stream`.
+
+Entries written by `fly mcp add` use `--auth-from-env` to read
+FLY_MCP_PROXY_BEARER_TOKEN or FLY_MCP_PROXY_USER and FLY_MCP_PROXY_PASSWORD
+from the client. Explicit authentication flags take precedence.
+
+With `--inspector`, it opens the MCP Inspector through `npx`
+instead, which needs Node.js installed.
 
 
 ## Usage
@@ -13,27 +28,28 @@ fly mcp proxy [flags]
 ## Options
 
 ```
-  -a, --app string            Application name
-      --bearer-token string   Bearer token to authenticate with
-  -b, --bind-addr string      Local address to bind to (default "127.0.0.1")
-  -h, --help                  help for proxy
-  -i, --inspector             Launch MCP inspector: a developer tool for testing and debugging MCP servers
-      --instance string       Use fly-force-instance-id to connect to a specific instance
-  -p, --password string       Password to authenticate with
-      --ping                  Enable ping for the MCP connection
-      --sse                   Use Server-Sent Events (SSE) for the MCP connection
-      --stream                Use streaming for the MCP connection
-      --timeout int           Timeout in seconds for the MCP connection
-      --url string            URL of the MCP wrapper server
-  -u, --user string           User to authenticate with
+  -a, --app string               Application name
+      --auth-from-env string     Read bearer or basic authentication from the MCP client environment
+      --bearer-token string      Bearer token to authenticate with
+  -b, --bind-addr string         Local address to bind to (default "127.0.0.1")
+  -h, --help[=true|false]        help for proxy
+  -i, --inspector[=true|false]   Launch MCP inspector: a developer tool for testing and debugging MCP servers
+      --instance string          Use fly-force-instance-id to connect to a specific instance
+  -p, --password string          Password to authenticate with
+      --ping[=true|false]        Enable ping for the MCP connection
+      --sse[=true|false]         Use Server-Sent Events (SSE) for the MCP connection
+      --stream[=true|false]      Use streaming for the MCP connection
+      --timeout duration         HTTP request timeout for --stream (whole seconds, e.g. 30, 30s or 2m) (default 0s)
+      --url string               URL of the MCP wrapper server
+  -u, --user string              User to authenticate with
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mcp](/flyctl/cmd/fly_mcp)	 - flyctl Model Context Protocol.
+* [fly mcp](/flyctl/cmd/fly_mcp)	 - Run and connect Model Context Protocol (MCP) servers

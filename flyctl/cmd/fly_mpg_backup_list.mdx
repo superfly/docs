@@ -1,28 +1,42 @@
 ---
 title: fly mpg backup list
-source_url: https://fly.io/docs/flyctl/mpg-backup-list/
+source_url: https://docs.fly.io/flyctl/cmd/fly_mpg_backup_list
 ---
 
-List backups for a Managed Postgres cluster.
+List backups of a Managed Postgres cluster with each backup's ID, start
+time, status and type. By default only backups started in the last 24
+hours are shown; pass --all to see every backup.
+
+With no cluster ID, you pick an organization (unless FLY_ORG is set) and a
+cluster from lists in a terminal; without a terminal, the cluster ID is
+required.
+
+Restore a backup into a new cluster with `fly mpg restore --backup-id`.
 
 ## Usage
 ```
 fly mpg backup list <CLUSTER_ID> [flags]
 ```
+## Examples
+
+```
+  fly mpg backup list <CLUSTER_ID>
+  fly mpg backup list <CLUSTER_ID> --all --json
+```
 ## Options
 
 ```
-      --all    Show all backups (default: last 24 hours)
-  -h, --help   help for list
-  -j, --json   JSON output
+      --all[=true|false]    Show all backups (default: last 24 hours)
+  -h, --help[=true|false]   help for list
+  -j, --json[=true|false]   JSON output
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly mpg backup](/flyctl/cmd/fly_mpg_backup)	 - Backup commands
+* [fly mpg backup](/flyctl/cmd/fly_mpg_backup)	 - Manage Managed Postgres backups

@@ -1,6 +1,6 @@
 ---
 title: Fly.io Billing
-description: "Understand how Fly.io bills each organization monthly: Machine, volume and snapshot charges, invoices, unified billing, payment options, and account deletion."
+description: "Understand how Fly.io bills each organization monthly: Machine, volume and snapshot charges, invoices, usage threshold charges, unified billing, payment options, and account deletion."
 source_url: https://fly.io/docs/about/billing/
 ---
 
@@ -9,6 +9,8 @@ source_url: https://fly.io/docs/about/billing/
 Billing for Fly.io is monthly per organization. Organizations are administrative entities that enable you to add members, share app development environments, and manage billing.
 
 New customers and all new organizations (including those created by previously existing customers) are billed monthly for resource usage. Refer to our resource [Pricing page](/about/pricing) for details.
+
+Organizations created since December 9, 2026 can also be charged during the month, when their usage reaches a usage threshold. Refer to [Usage threshold charges](#usage-threshold-charges).
 
 ---
 
@@ -29,6 +31,47 @@ A common reason for additional charges is extra RAM usage.
 For a breakdown of charges, check out your invoice in the Billing section of the [dashboard](https://fly.io/dashboard/personal/billing).
 
 We’re happy to discuss a refund if you do create compute resources by mistake, or if your app receives unexpected traffic due to an attack and generates a surprisingly large bill. Just send an email to billing@fly.io.
+
+---
+
+## Spend alerts
+
+A spend alert emails you when an organization's bill for the month gets close to an amount you choose. Each organization can have one spend alert.
+
+When the month's usage, before credits, reaches 90% of the amount, Fly.io emails the organization's admins and its billing email. A second email goes out when usage reaches the full amount. This happens every month until you remove the alert. Usage takes some time to reach billing, so an email can arrive after usage has passed the threshold.
+
+A spend alert only warns you. It doesn't stop your Machines or other resources, and it doesn't cap your bill.
+
+Spend alerts work on every plan, including the [Free plan](/about/free-plan), and they include [Sprites](https://docs.sprites.dev) usage. Because the alert counts usage before credits, it can email you even when credits cover all of your usage.
+
+With [Unified Billing](#unified-billing), Linked Organizations don't have their own spend alert, because their usage goes on the Billing Organization's invoice. Set the alert on the Billing Organization. It counts the usage of all its Linked Organizations.
+
+### Set, change, or remove a spend alert
+
+You need to be an admin of the organization.
+
+1. Go to the **Billing** section of your [dashboard](https://fly.io/dashboard/personal/billing) and select the organization.
+1. In the **Spend Alert** card, enter a whole dollar amount and click **Save**.
+
+To change the amount, enter a new one and click **Save**. To turn the alert off, click **Remove**.
+
+---
+
+## Usage threshold charges
+
+Organizations created since December 9, 2026 have a usage threshold. When the organization's upcoming invoice, after credits, reaches the threshold, Fly.io charges your payment method for the threshold amount straight away, instead of waiting for the end of the month. Each charge is its own invoice, with a line called **Usage threshold charge**.
+
+A threshold charge pays for usage you've already had that month, so it doesn't add to your bill. Each charge lowers the upcoming invoice on the Billing page, and your invoice at the end of the month covers only the usage that threshold charges haven't. For example, if the threshold is \$10, a month with \$25 of usage after credits has two threshold charges of \$10 and an end-of-month invoice for \$5.
+
+Usage takes some time to reach billing, so a charge can come a little after your invoice reaches the threshold. By then, the invoice can hold the threshold more than once, and you get a separate charge for each whole threshold amount. For example, if the threshold is \$10, an invoice at \$23 gets two charges of \$10, and the end-of-month invoice covers the remaining \$3.
+
+With [Unified Billing](#unified-billing), Linked Organizations don't have their own threshold. A Billing Organization's threshold counts the usage of all its Linked Organizations.
+
+Neither a usage threshold nor a [spend alert](#spend-alerts) caps your bill. A spend alert counts your usage before credits, so threshold charges don't change when the alert emails you.
+
+### If a threshold charge is declined
+
+A declined threshold charge is overdue straight away, like any other invoice whose automatic payment is declined. To find it, go to the **Billing** section of your [dashboard](https://fly.io/dashboard/personal/billing) and select the organization. The charge is listed under **Overdue invoices**. An admin of the organization can click **Pay** next to the invoice to pay it on Stripe's invoice page. Update your payment method too, so later charges go through.
 
 ---
 
@@ -66,7 +109,7 @@ For example, if you have a 10GB volume with 2GB of actual data and 5 daily snaps
 
 ## App builder and registry billing
 
-There's currently no charge for building images with Depot or Fly builders, or for storing images in the Fly.io registry. These activities won't appear on your invoice. For details, including image retention, see [App builders](/about/pricing#app-builders).
+There's currently no charge for building images with Depot or Fly builders, for storing images in the Fly.io registry, or for registry traffic, including pulls to your own computer or CI. These activities won't appear on your invoice. For details, including image retention, see [App builders](/about/pricing#app-builders).
 
 ---
 
@@ -128,6 +171,8 @@ A pre-auth is really just a hold on a credit card; it is not a real charge. We�
 ### If you don't have a credit card {#if-you-dont-have-a-credit-card}
 
 While a credit card is the preferred payment method, if you don't have one, then you can add credits to your account. You can purchase credits from the Billing section of the [dashboard](https://fly.io/dashboard/personal/billing) in various amounts (minimum purchase \$25). Your usage cost is subtracted from the credit balance each month.
+
+An AI agent can also buy credit for your organization with the Machine Payments Protocol. See [Buy Fly.io Credit with MPP](/about/mpp-credits).
 
 ### Prepaid cards
 

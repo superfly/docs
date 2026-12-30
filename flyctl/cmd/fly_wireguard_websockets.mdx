@@ -1,9 +1,13 @@
 ---
 title: fly wireguard websockets
-source_url: https://fly.io/docs/flyctl/wireguard-websockets/
+source_url: https://docs.fly.io/flyctl/cmd/fly_wireguard_websockets
 ---
 
-Enable or disable WireGuard tunneling over WebSockets
+Turn WireGuard tunneling over WebSockets on or off for the Fly agent. Pass
+"enable" or "disable".
+
+The setting is saved in your flyctl config file, and the running agent is
+stopped so the next command that needs it starts one with the new setting.
 
 ## Usage
 ```
@@ -12,15 +16,15 @@ fly wireguard websockets [enable|disable] [flags]
 ## Options
 
 ```
-  -h, --help   help for websockets
+  -h, --help[=true|false]   help for websockets
 ```
 ## Global Options
 
 ```
-  -t, --access-token string   Fly API Access Token
-      --debug                 Print additional logs and traces
-      --verbose               Verbose output
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
 ```
 ## See Also
 
-* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Commands that manage WireGuard peer connections
+* [fly wireguard](/flyctl/cmd/fly_wireguard)	 - Manage WireGuard peer connections

@@ -1,0 +1,37 @@
+---
+title: fly sprites info
+source_url: https://docs.fly.io/flyctl/cmd/fly_sprites_info
+---
+
+Show a sprite's details: its organization, ID, status, runtime version,
+creation and last running times, URL, who may reach the URL, and labels.
+
+For a Sprites 2 sprite it also shows what the sprite may call and be called
+by: its services other sprites can reach, the service grants that let it call
+other sprites' services and that let others call it, and the organization's
+connectors with whether their access policies let the sprite use them.
+None of this wakes the sprite.
+
+
+## Usage
+```
+fly sprites info [flags] [sprite-name]
+```
+## Options
+
+```
+  -h, --help[=true|false]   help for info
+  -j, --json[=true|false]   JSON output
+  -o, --org string          The target Fly.io organization
+  -s, --sprite string       The target sprite. Defaults to the one set with 'fly sprites use'
+```
+## Global Options
+
+```
+  -t, --access-token string    Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login
+      --debug[=true|false]     Print additional logs and traces
+      --verbose[=true|false]   Verbose output
+```
+## See Also
+
+* [fly sprites](/flyctl/cmd/fly_sprites)	 - Manage Sprites: persistent Linux environments for development and agents
