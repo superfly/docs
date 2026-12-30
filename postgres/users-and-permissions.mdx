@@ -30,45 +30,28 @@ A group role holds access that several users share. No one can sign in as a grou
 - A member can be a user or another group role.
 - A role whose name starts with `pg_` can't be a member of another role.
 
+Delete a group role in the dashboard, with flyctl, or with the API. It takes one step: the role's memberships and access go with it, in every database.
+
+A role that owns objects can't be deleted until they are reassigned or dropped. Deleting a group role is also refused while a row security policy names it. Drop or change the policy first.
+
 ### The public schema
 
 A Custom user can't use the `public` schema until it gets access. Neither can a group role created after the cluster's first Custom user. Users with another role, and group roles that existed before then, keep their use of it.
 
 ### What a Custom user can't do
 
-You can't give a Custom user either of these:
+You can't give a Custom user any of these:
 
 - `CREATE` on the `public` schema
 - Temporary tables
+- A connection to the `postgres` or `template1` databases
 
 If an app runs its own migrations, give it [a schema it owns](#a-schema-an-app-owns).
-
-### Switch into a group role
-
-An app can switch into a group role for one transaction. Some tools, such as PostgREST, expect roles with set names, such as `anon` and `authenticated`. As an admin user, create the roles and add the app's Custom user, here `shop_app`:
-
-```sql
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-GRANT anon, authenticated TO shop_app;
-```
-
-Then, connected as `shop_app`:
-
-```sql
-BEGIN;
-SET LOCAL ROLE anon;
--- Your queries run as anon here.
-COMMIT;
-```
-
-A new group role has no access. [Give it access](#give-access), or grant what it needs [with SQL](#grant-access-with-sql).
 
 ## Database access
 
 - A Custom user can connect to every database, or only to the ones you pick. Other users reach every database.
 - "All databases" includes databases created later. A list doesn't, so add new databases to it yourself.
-- Custom users can't connect to the `postgres` or `template1` databases, whether or not they're limited.
 - Removing a database from a user ends that user's sessions in it, usually within seconds.
 - A limited user must be able to connect to a database before you can give it access there. Access from a group role doesn't open a database that the user can't connect to.
 
@@ -76,6 +59,7 @@ A new group role has no access. [Give it access](#give-access), or grant what it
 
 - A Custom user keeps the Custom role until you remove its access and give it every database.
 - Default privileges set with SQL that name the user also block the change. The error shows the `ALTER DEFAULT PRIVILEGES ... REVOKE` statements to run.
+- The user keeps its password and its group roles.
 - A user that becomes Custom loses what its old role gave it. It keeps access granted to it directly or through a group role.
 - An admin user that gets another role loses its open connections. So does a user that is given the role it already has, unless that role is Schema Admin. Other role changes keep connections open, except that a user that becomes Custom loses its sessions in `postgres` and `template1`.
 
@@ -87,11 +71,19 @@ Limiting a Custom user turns query statistics off for every Custom user in the d
 
 To keep two groups of users fully apart, put them on separate clusters.
 
+### The SQL console
+
+<Warning>
+The **Explore** tab's SQL console doesn't connect as one of your users. It runs as a built-in read-only role that can read every table in your databases. Database limits, access, and SQL grants don't apply to it. Anyone in your organization who can open the cluster in the dashboard can use it.
+</Warning>
+
 ## Give access
 
 You can give access to a Custom user or a group role in the [dashboard](#manage-users-group-roles-and-access-in-the-dashboard), with [flyctl](#with-flyctl), or with the [API](#manage-users-with-the-api). The other built-in roles already come with their access.
 
 Access is read, or read and write, on a whole database or on one schema. For single tables, columns, or functions, [use SQL](#grant-access-with-sql).
+
+Access is per database. When you add a database, give Custom users and group roles access there too.
 
 | Level | Name in flyctl and the API | What it allows |
 |------|------|------|
@@ -113,8 +105,6 @@ A table or sequence that another role owns is skipped without a message. Either 
 
 Access also lets the user or group role call the functions that everyone may run in the schemas it covers, `SECURITY DEFINER` ones included. Functions that admin users created in `public`, and functions they create after the first Custom user, need `GRANT EXECUTE` first. See [Functions and views](#functions-and-views).
 
-A user has its own access, plus the access of its group roles.
-
 ### What changes when you give or remove access
 
 - Giving or removing access replaces or removes the grants on tables, sequences, and schemas that admin users made with SQL on the same database or schema. That includes wider ones, such as `TRUNCATE`.
@@ -122,6 +112,8 @@ A user has its own access, plus the access of its group roles.
 - Access to a whole database replaces access to its single schemas. While a user or group role has the whole database, you can't give or remove access to one of its schemas. Remove the database access first.
 
 The access list shows access given in the dashboard, with flyctl, or with the API, and default privileges set with SQL. Plain grants on single tables don't show there.
+
+To remove grants that you made with SQL only, remove access to the database with flyctl or the API. Access from group roles stays.
 
 ## Manage users, group roles, and access in the dashboard
 
@@ -540,6 +532,8 @@ GRANT analysts TO reporting;
 
 To remove a member, run `REVOKE analysts FROM reporting;`.
 
+In SQL, `DROP ROLE` fails until the role's grants are revoked in each database. The error is `role "analysts" cannot be dropped because some objects depend on it`, with the list in its `DETAIL`. Remove the role's access first. If `DROP ROLE` still fails, delete the role in the dashboard, with flyctl, or with the API.
+
 If a guide says to run `CREATE ROLE x LOGIN PASSWORD`, create the user in the dashboard, with flyctl, or with the API instead. Then add it to a group role.
 
 ### Functions and views
@@ -653,33 +647,6 @@ These statements fail, run as an admin user:
 
 `GRANT CREATE ON SCHEMA public` and `GRANT TEMPORARY ON DATABASE` to a Custom user only give a `WARNING: no privileges were granted`, and change nothing.
 
-## Delete a group role
-
-Delete a group role in the dashboard, with flyctl, or with the API. It takes one step: the role's memberships and access go with it, in every database.
-
-A role that owns objects can't be deleted until they are reassigned or dropped. Deleting a group role is also refused while a row security policy names it. Drop or change the policy first.
-
-In SQL, `DROP ROLE` fails until the role's grants are revoked in each database. The error is `role "analysts" cannot be dropped because some objects depend on it`, with the list in its `DETAIL`. Remove the role's access first.
-
-A role that existed before the cluster's first Custom user, or before a database was added, also holds grants that Fly.io gave it. As an admin user, run this in each database:
-
-```sql
-DO $$
-DECLARE f regprocedure;
-BEGIN
-  FOR f IN
-    SELECT p.oid FROM pg_proc p, aclexplode(p.proacl) a
-    WHERE a.grantee = 'analysts'::regrole AND a.grantor = 'schema_admin'::regrole
-  LOOP
-    EXECUTE format('REVOKE EXECUTE ON ROUTINE %s FROM analysts', f);
-  END LOOP;
-END $$;
-REVOKE USAGE ON SCHEMA public FROM analysts;
-ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM analysts;
-```
-
-Then run `DROP ROLE analysts;`. If a grant stays, delete the role in the dashboard, with flyctl, or with the API.
-
 ## Connect with GUI tools
 
 GUI tools often connect to the `postgres` database by default, and Custom users can't connect to it:
@@ -710,13 +677,28 @@ In [transaction mode](/postgres/cluster-configuration#connection-pooling), clien
 
 Inside a transaction, use `SET LOCAL` and `SET LOCAL ROLE` instead. They end with the transaction. See [Switch into a group role](#switch-into-a-group-role) for an example.
 
-## The SQL console
+## Switch into a group role
 
-<Warning>
-The **Explore** tab's SQL console doesn't connect as one of your users. It runs as a built-in read-only role that can read every table in your databases. Database limits, access, and SQL grants don't apply to it. Anyone in your organization who can open the cluster in the dashboard can use it.
-</Warning>
+An app can switch into a group role for one transaction. Some tools, such as PostgREST, expect roles with set names, such as `anon` and `authenticated`. As an admin user, create the roles and add the app's Custom user, here `shop_app`:
 
-## What support handles {#still-done-by-support}
+```sql
+CREATE ROLE anon;
+CREATE ROLE authenticated;
+GRANT anon, authenticated TO shop_app;
+```
+
+Then, connected as `shop_app`:
+
+```sql
+BEGIN;
+SET LOCAL ROLE anon;
+-- Your queries run as anon here.
+COMMIT;
+```
+
+A new group role has no access. [Give it access](#give-access), or grant what it needs [with SQL](#grant-access-with-sql).
+
+## What support handles
 
 [Contact support](/about/support) for:
 
@@ -731,11 +713,7 @@ Settings for one user, such as a timeout, don't need support. See [Set a timeout
 
 [Developer plan](/postgres/developer-plan#how-it-differs-from-other-plans) clusters have no direct support contact.
 
-## Short answers
-
-### Give access to a few tables
-
-Grant on [single tables](#single-tables-columns-and-sequences) with SQL.
+## Common tasks
 
 ### Check what a user can reach
 
@@ -747,12 +725,6 @@ For a Custom user, look at its access list: on the user's page in the dashboard,
 2. Give it access.
 3. Test the app's queries as the new user.
 4. Switch the app's secret to the new user.
-
-### Remove access
-
-Remove it in the [dashboard](#give-and-remove-access), with `fly mpg users revoke` or `fly mpg roles revoke`, or with the API. Removing access to a whole database also removes what admin users granted there with SQL on tables and sequences that `schema_admin` owns. Access from group roles stays.
-
-To remove grants that you made with SQL only, which the access list doesn't show, remove access to the database with flyctl or the API.
 
 ### Rotate a password
 
@@ -793,17 +765,13 @@ COMMIT;
 
 An admin user can't set it for another user.
 
-### Add a database
-
-Access is given per database, so give a Custom user or group role access to the new database too. If the user is limited, add the database to its list first.
-
-### Reserved names
+## Name rules
 
 Usernames and the names of new group roles use lowercase letters, digits, `-`, and `_`. They start and end with a letter or a digit, and have at most 63 characters. A user and a group role can't share a name.
 
 These names are reserved: `postgres`, `replicator`, `schema_admin`, `writer`, `reader`, `monitor`, `ccp_monitoring`, `fly-monitoring`, `fly-mpg-v2-migration`, `v2-replication`, and names that start with `pg_` or `mpg_`. A group role also can't be named `public` or `none`.
 
-### Common errors
+## Common errors
 
 | Error | What to do |
 |------|------|
@@ -819,14 +787,12 @@ These names are reserved: `postgres`, `replicator`, `schema_admin`, `writer`, `r
 | `The change did not finish. Try again to finish it.` | The change applied but did not finish. Repeat the same request to finish it. After creating or deleting something, check the list first |
 | `Custom users and database limits are not available on this cluster yet`, `Roles are not available on this cluster yet`, or `Access management is not available on this cluster yet` | [Contact support](/about/support) |
 
-## What stays after a change
+## What is kept after a failover, restore, or fork
 
-| Change | Users, group roles, and members | Access and database limits | Passwords |
+| Event | Users, group roles, and members | Access and database limits | Passwords |
 |------|------|------|------|
 | Failover | Stay | Stay | Stay the same |
 | Restore to a new cluster | Stay | Stay | Every user gets a new one |
 | Fork | Stay | Stay | Stay the same |
-| Password rotation | Stay | Stay | The user gets a new one |
-| Role change | Stay, including the user's group memberships | A Custom user gives up its access and limits first | Stay the same |
 
 After a restore, get the new passwords from the new cluster and update your apps. See [Restore a Managed Postgres cluster](/postgres/restore).
