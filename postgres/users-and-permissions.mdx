@@ -1,15 +1,11 @@
 ---
-title: Users, roles and database access
-description: "Give Managed Postgres users the Schema Admin, Writer, Reader or Custom role, limit Custom users to some databases, and grant them access with SQL."
+title: Users, roles, and database access
+description: "Give Managed Postgres users the Schema Admin, Writer, Reader, or Custom role, limit Custom users to some databases, and give Custom users and group roles read or read and write access."
 ---
 
   <img src="/images/Managed_Postgres.png" alt="Illustration by Annie Ruygt of a balloon doing a lot of tasks" />
 
-Every user in a Managed Postgres cluster has one built-in role. The role decides what the user can read and change, and which databases it can connect to. This page covers v2 clusters, marked **v2** next to the cluster name in the dashboard.
-
-<Info>
-Custom users, database limits, admin grants and the roles list reach clusters one at a time. See [Older clusters ↓](#older-clusters).
-</Info>
+Almost every user in a Managed Postgres cluster has one built-in role. The role decides what the user can read and change, and which databases it can connect to. This page covers v2 clusters, marked **v2** next to the cluster name in the dashboard.
 
 ## How access works
 
