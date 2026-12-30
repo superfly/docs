@@ -27,6 +27,7 @@ poetry add boto3
 Now we can initialize the client:
 
 ```python
+import os
 import boto3
 
 S3_URL = os.getenv("AWS_ENDPOINT_URL_S3")
