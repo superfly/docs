@@ -292,9 +292,9 @@ fly mpg users set-databases $CLUSTER_ID --username reporting --all-databases
 fly mpg users set-role $CLUSTER_ID --username reporting --role reader
 ```
 
-## Use the API
+## Manage users with the API
 
-The [Postgres Clusters API](/api/machines/postgres-clusters/list-users) has the same features. Each request needs an `Authorization: Bearer <token>` header.
+The [Postgres Clusters API](/api/machines/postgres-clusters/list-users) manages users, group roles, and access. Each request needs an `Authorization: Bearer <token>` header.
 
 Set `CLUSTER_ID` as in the flyctl examples, and `FLY_API_TOKEN` to an organization token from [`fly tokens create org`](/flyctl/cmd/fly_tokens_create_org):
 
@@ -302,7 +302,19 @@ Set `CLUSTER_ID` as in the flyctl examples, and `FLY_API_TOKEN` to an organizati
 export FLY_API_TOKEN="your-org-token"
 ```
 
-A read-only token from [`fly tokens create readonly`](/flyctl/cmd/fly_tokens_create_readonly) can list users and roles, but can't create or change them.
+A read-only token from [`fly tokens create readonly`](/flyctl/cmd/fly_tokens_create_readonly) can list users, group roles, members, and access. It can't change them: a change answers 404 `Cluster not found`. It can't read database credentials either: that answers 403 `Read-only tokens can't access database credentials`.
+
+### Answers and errors
+
+- Data comes back under `data`. A change with nothing to return answers 204.
+- An error looks like `{"error": "...", "status": "..."}`. Only some errors have a `status`.
+- A 409 with status `cluster_waking`, and a 503, come with a `Retry-After` header. Wait that long, then retry.
+- After `The cluster did not answer in time. The change may have been applied. Check before trying again.`, check before you retry.
+- Names of group roles, members, and grantees go in the query string or the request body, never in the path.
+
+The examples use the same `analytics` and `events` databases, a new Custom user, `exports`, and a new group role, `auditors`. Run them from top to bottom.
+
+### Create and list users
 
 Create a Custom user limited to `analytics`:
 
@@ -310,23 +322,83 @@ Create a Custom user limited to `analytics`:
 curl -X POST "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users" \
   -H "Authorization: Bearer $FLY_API_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"username": "reporting", "role": "custom", "databases": ["analytics"]}'
+  -d '{"username": "exports", "role": "custom", "databases": ["analytics"]}'
 ```
 
 Only `custom` takes `databases`. Leave it out to give the user every database.
 
+Get the user's password:
+
+```bash
+curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports/credentials" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+```
+
+List users. Each one has a `username`, `role`, `roles`, `databases_limited`, and `databases`:
+
+```bash
+curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+```
+
 Replace a Custom user's databases:
 
 ```bash
-curl -X PUT "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/reporting/databases" \
+curl -X PUT "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports/databases" \
   -H "Authorization: Bearer $FLY_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"databases_limited": true, "databases": ["analytics", "events"]}'
 ```
 
-Send `{"databases_limited": false}` to give the user every database. If it fails with a 500, send it again. Repeating it is safe.
+Send `{"databases_limited": false}` to give the user every database. Repeating the request is safe.
 
-List the roles made with SQL, two at a time:
+### Give and list access
+
+Give the user read access to `analytics`:
+
+```bash
+curl -X PUT "https://api.machines.dev/v1/postgres/$CLUSTER_ID/access" \
+  -H "Authorization: Bearer $FLY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"grantee": "exports", "database": "analytics", "level": "read"}'
+```
+
+The `grantee` is a Custom user or a group role. Add `"schema"` to give access to one schema only.
+
+List the access of a user or group role:
+
+```bash
+curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/access?grantee=exports" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+```
+
+```json
+{
+  "data": [
+    {"database": "analytics", "schema": null, "level": "read"}
+  ]
+}
+```
+
+A `null` schema means the whole database.
+
+### Create and list group roles
+
+Create a group role, and add the user to it:
+
+```bash
+curl -X POST "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles" \
+  -H "Authorization: Bearer $FLY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "auditors"}'
+
+curl -X POST "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles/members" \
+  -H "Authorization: Bearer $FLY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role": "auditors", "member": "exports"}'
+```
+
+List the cluster's group roles. This example uses `limit=2` to show paging:
 
 ```bash
 curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles?limit=2" \
@@ -337,26 +409,64 @@ curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles?limit=2" \
 {
   "data": [
     {"name": "Team B", "member_count": 1},
-    {"name": "analytics_team", "member_count": 3}
+    {"name": "auditors", "member_count": 1}
   ],
-  "next_cursor": "<opaque cursor>"
+  "next_cursor": "<opaque cursor>",
+  "role_creation_enabled": true
 }
 ```
 
-- Lists are sorted by name in byte order, so `Team B` comes before `analytics_team`.
-- To get the next page, pass `next_cursor` back as `cursor` exactly as you got it, URL-encoded, with any `limit` from 1 to 1000. The last page has no `next_cursor`.
+- Lists are sorted by name in byte order, so `Team B` comes before `auditors`.
+- To get the next page, pass `next_cursor` back as `cursor`, URL-encoded and otherwise exactly as you got it. You can use any `limit` from 1 to 1000. The last page has no `next_cursor`.
 - Cursors expire 30 minutes after the first page.
 - Without `limit`, you get every role in one response.
 
-List a role's members. The role name goes in the query string:
+List a role's members. It pages the same way:
 
 ```bash
 curl -G "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles/members" \
-  --data-urlencode "role=Team B" \
+  --data-urlencode "role=auditors" \
   -H "Authorization: Bearer $FLY_API_TOKEN"
 ```
 
-The users list returns `roles`, `databases_limited` and `databases` for each user. `roles` is `null` on clusters that don't report roles yet.
+### Remove and delete
+
+Remove the member, then delete the group role:
+
+```bash
+curl -X DELETE "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles/members?role=auditors&member=exports" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+
+curl -X DELETE "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles?role=auditors" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+```
+
+Remove the user's access, give it every database, and change its role:
+
+```bash
+curl -X DELETE "https://api.machines.dev/v1/postgres/$CLUSTER_ID/access?grantee=exports&database=analytics" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+
+curl -X PUT "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports/databases" \
+  -H "Authorization: Bearer $FLY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"databases_limited": false}'
+
+curl -X PATCH "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports" \
+  -H "Authorization: Bearer $FLY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role": "reader"}'
+```
+
+Give the user a new password, then delete it:
+
+```bash
+curl -X POST "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports/rotate_password" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+
+curl -X DELETE "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports" \
+  -H "Authorization: Bearer $FLY_API_TOKEN"
+```
 
 ## Grant access with SQL
 
