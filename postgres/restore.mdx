@@ -14,7 +14,7 @@ A restore creates a new, separately billed cluster in the same organization. You
 
 ## Restore with flyctl
 
-Use the [latest version of flyctl](/flyctl/cmd/fly_version_upgrade). On a v2 cluster, use `--region` with [fly mpg restore](/flyctl/cmd/fly_mpg_restore) to choose a destination. The dashboard shows the regions available for that restore. If you omit `--region`, Fly.io chooses a region, usually the source region. If you specify an unavailable region, the restore fails.
+Use flyctl v0.5.44 or later. To update, run [`fly version upgrade`](/flyctl/cmd/fly_version_upgrade). On a v2 cluster, use `--region` with [fly mpg restore](/flyctl/cmd/fly_mpg_restore) to choose a destination. The dashboard shows the regions available for that restore. If you omit `--region`, Fly.io chooses a region, usually the source region. If you specify an unavailable region, the restore fails.
 
 Find the source cluster ID with [fly mpg list](/flyctl/cmd/fly_mpg_list) and check the organization. Choose one of the following methods. Both examples restore a v2 cluster to Ashburn, Virginia (`iad`).
 
