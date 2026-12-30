@@ -123,31 +123,65 @@ A user has its own access, plus the access of its group roles.
 
 The access list shows access given in the dashboard, with flyctl, or with the API, and default privileges set with SQL. Plain grants on single tables don't show there.
 
-## Manage users in the dashboard
+## Manage users, group roles, and access in the dashboard
 
-Open your cluster's **Users** tab.
+Open your cluster's **Users** page. It has three tabs: **Users**, **Roles**, and **Databases**.
 
-To create a Custom user:
+### Create a Custom user
 
-1. Under **Create a new user**, set **Role** to **Custom (only what admins grant)**.
+1. In the **Users** tab, click **Create user**.
 2. Enter a **Username**. Leave **Password** empty to generate one.
-3. Under **Databases**, pick **All databases (including new ones)** or **Only these databases**. For a list, search for each database and select it.
-4. Click **Create user**.
+3. Under **Role**, pick **Custom**.
+4. Under **Databases**, pick **All databases (including new ones)** or **Only these databases**. For a list, search for each database and select it.
+5. Click **Create user**.
+
+### Change a user
+
+In the **Users** tab, click a user to open its page.
 
 To change a Custom user's databases:
 
-1. In the **User list**, click **Edit databases** on the user's row.
+1. In the **Databases** card, click **Edit**.
 2. Pick **All databases (including new ones)** or **Only these databases**, and choose the databases.
-3. Click **Save databases**.
+3. Click **Save**.
 
-To change a role, pick it in the user's **Role** column. When you pick **Custom**, the dashboard asks you to confirm with **Make custom**, since the user loses all access until an admin user grants it some. For a limited user, the other roles stay disabled until you give it every database.
+To change a user's role:
 
-The tab also has two cards:
+1. In the **Role** card, click **Change role**.
+2. Pick the role, and click **Save**.
+3. When you change to or from Custom, enter the user's name, and click **Make custom** or **Change role**.
 
-- **Roles** lists the roles made with SQL and how many members each has. Open a role to see its members.
-- **Access by database** shows which users can connect to which database.
+### Give and remove access
 
-Users without a built-in role get their access from SQL grants, so the dashboard can't tell which databases they reach. The User list's **Databases** column shows **Unknown** for them, and the **Access by database** grid shows **?**.
+To give access:
+
+1. Open a Custom user's page, or a group role's page.
+2. In the **Access** card, click **Grant access**.
+3. Pick a **Database**.
+4. Under **Schema**, enter a schema name, or leave it empty for the whole database.
+5. Pick **Read** or **Read and write**.
+6. Click **Grant access**.
+
+To remove access, click **Remove access** (the trash icon) on its row, enter the name of the user or group role, and click **Remove**.
+
+### Manage group roles
+
+To create a group role:
+
+1. In the **Roles** tab, click **Create role**.
+2. Enter a **Role name**, and click **Create role**.
+
+The **Roles** tab lists the cluster's group roles and how many members each has. Open a role to see its members.
+
+To add a member, open the role. In the **Members** card, search for a user or role in the **User or role name** box, and click **Add member**.
+
+To remove a member, click **Remove** next to it, enter the role's name, and click **Remove**.
+
+To delete a group role, open the role. In the **Delete role** card, click **Delete role**, enter the role's name, and click **Delete role**.
+
+### See who can connect
+
+The **Databases** tab shows which users can connect to each database. A user without a built-in role gets its access from SQL grants, so the dashboard shows **Unknown** for its databases.
 
 ## Manage users with flyctl
 
