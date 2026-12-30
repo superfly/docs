@@ -14,13 +14,55 @@ Almost every user in a Managed Postgres cluster has one built-in role. The role 
 | Schema Admin | `schema_admin` | Reads and writes everything, and changes the structure | Every database, including new ones |
 | Writer | `writer` | Reads and writes every table | Every database, including new ones |
 | Reader | `reader` | Reads every table | Every database, including new ones |
-| Custom | `custom` | Nothing until an admin user grants it with SQL | Every database, or only the ones you pick |
+| Custom | `custom` | Nothing until you give it access | Every database, or only the ones you pick |
 
-- Writers and readers read every table in every schema. Their roles hold Postgres's `pg_read_all_data`, and writers also hold `pg_write_all_data`. `REVOKE` can't take that away. To give a user less, make it a Custom user.
-- A Custom user starts with no access to data. In SQL, Custom users are members of the `_custom` role. In psql 16 and later, `\drg` lists role memberships.
-- Custom users can't connect to the `postgres` or `template1` databases, whether or not they're limited.
-- A cluster can also have group roles made with SQL. Their members get the role's privileges. You can't create them or change their members yourself yet: [support](#still-done-by-support) does it for now.
-- The default user, `fly-user`, is a Schema Admin. See [Users and Roles](/postgres/cluster-configuration#users-and-roles) for what each built-in role can and can't do.
+This page calls users with the Schema Admin role **admin users**. The default user, `fly-user`, is one. See [Users and Roles](/postgres/cluster-configuration#users-and-roles) for what each built-in role can and can't do.
+
+- Writers and Readers read every table in every schema. Their roles hold Postgres's `pg_read_all_data`, and Writers also hold `pg_write_all_data`. `REVOKE` can't take that away. To give a user less, make it a Custom user.
+- A Custom user starts with no access to data. [Give it access](#give-access) to a database or a schema, or add it to a group role that has access.
+- To create a user that signs in, use the dashboard, flyctl, or the API. In SQL you can create group roles, not users.
+
+### Group roles
+
+A group role holds access that several users share. No one can sign in as a group role.
+
+- Its members get the role's access, now and later.
+- A member can be a user or another group role.
+- A role whose name starts with `pg_` can't be a member of another role.
+
+### The public schema
+
+Once a cluster gets its first Custom user, Custom users can't use the `public` schema until they get access. The same goes for group roles made after that. Users with another role, and group roles that existed before, keep their use of it.
+
+### What a Custom user can't do
+
+You can't give a Custom user either of these:
+
+- `CREATE` on the `public` schema
+- Temporary tables
+
+If an app runs its own migrations, give it [a schema it owns](#a-schema-an-app-owns).
+
+### Switch into a group role
+
+An app can switch into a group role for one transaction. Some tools, such as PostgREST, expect roles with set names, such as `anon` and `authenticated`. As an admin user, create the roles and add the app's Custom user, here `shop_app`:
+
+```sql
+CREATE ROLE anon;
+CREATE ROLE authenticated;
+GRANT anon, authenticated TO shop_app;
+```
+
+Then, connected as `shop_app`:
+
+```sql
+BEGIN;
+SET LOCAL ROLE anon;
+-- Your queries run as anon here.
+COMMIT;
+```
+
+A new group role has no access. [Give it access](#give-access), or grant what it needs [with SQL](#grant-access-with-sql).
 
 ## Database access
 
