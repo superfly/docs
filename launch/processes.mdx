@@ -115,10 +115,10 @@ You can scale the number of Machines (up or down) per process group with the `fl
 fly scale count web=8 cron=2
 ```
 
-You can scale by [region](/reference/regions) with the `--region` option. Specify multiple regions and the Machines will be distributed as evenly as possible between them. The following command would create 2 Machines in `gru` and 2 Machines in `bog`:
+You can scale by [region](/reference/regions) with the `--region` option. Specify multiple regions and the Machines will be distributed as evenly as possible between them. The following command would create 2 Machines in `sjc` and 2 Machines in `iad`:
 
 ```bash
-fly scale count web=4 --region gru,bog
+fly scale count web=4 --region sjc,iad
 ```
 
 ### Scale a process group horizontally with `fly machine clone`
@@ -129,10 +129,10 @@ You can add a [region](/reference/regions) to your app by cloning a Machine into
 
 First, run `fly status` to get a list of Machines with IDs and process groups. 
 
-The following example clones a Machine into the `gru` (São Paulo) region:
+The following example clones a Machine into the `sjc` (San Jose) region:
 
 ```
-fly machine clone --region gru e2865641be9786
+fly machine clone --region sjc e2865641be9786
 ```
 
 Run the following command to force stop and destroy a Machine:

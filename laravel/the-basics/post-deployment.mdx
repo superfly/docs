@@ -59,7 +59,7 @@ In order to **view your logs** captured by the Fly.io service, you can either:
     fly logs
     ```
     ```output output
-    2022-09-23T12:05:07Z app[8ebaa037] ams [info]{"message":"reached test","context":{},"level":200,"level_name":"INFO","channel":"production","datetime":"2022-09-23T12:05:07.200105+00:00","extra":{}}
+    2022-09-23T12:05:07Z app[8ebaa037] fra [info]{"message":"reached test","context":{},"level":200,"level_name":"INFO","channel":"production","datetime":"2022-09-23T12:05:07.200105+00:00","extra":{}}
     ```
     </CodeGroup>
 
@@ -104,7 +104,7 @@ Deployment wipes out all log files! In order to persist your Laravel log files, 
 1. First let's create a Volume:
 
     ```bash
-    fly volumes create my_log_vol --region ams --size 10 #GB
+    fly volumes create my_log_vol --region fra --size 10 #GB
     ```
 
     - You can replace the volume name `my_log_vol` with any name of your preference.

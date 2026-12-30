@@ -90,7 +90,7 @@ New app created
   Status       =
   Hostname     = <empty>
 
-App will initially deploy to ord (Chicago, Illinois (US)) region
+App will initially deploy to iad (Ashburn, Virginia (US)) region
 
 Wrote config file fly.toml
 ```
@@ -122,15 +122,15 @@ And of course, remember that password because you won't be able to get it back.
 
 ## Persisting Redis
 
-The last step is to create a disk volume for Redis to save its state on. Then the Redis can be restarted without losing data. For Fly apps, the volume needs to be in the same region as the app. We saw that region when we initialized the app; here it's `ord`. We'll give the volume the name `redis_server`. 
+The last step is to create a disk volume for Redis to save its state on. Then the Redis can be restarted without losing data. For Fly apps, the volume needs to be in the same region as the app. We saw that region when we initialized the app; here it's `iad`. We'll give the volume the name `redis_server`. 
 
 <CodeGroup>
 ```bash cmd
-flyctl volumes create redis_server --region ord
+flyctl volumes create redis_server --region iad
 ```
 ```out out
       Name: redis_server
-    Region: ord
+    Region: iad
    Size GB: 10
 Created at: 02 Nov 20 19:55 UTC
 ```

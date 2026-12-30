@@ -110,8 +110,8 @@ Scanning source code
 Detected a NodeJS app
 ? Choose an app name (leave blank to generate one): hello-sveltekit
 ? Select Organization: demo (demo)
-? Select region: ord (Chicago, Illinois (US))
-App will use 'ord' region as primary
+? Select region: iad (Ashburn, Virginia (US))
+App will use 'iad' region as primary
 
 Created app 'hello-sveltekit' in organization 'demo'
 Admin URL: https://fly.io/apps/hello-sveltekit
@@ -138,7 +138,7 @@ The `fly.toml` file now contains a default configuration for deploying your app.
 
 ```toml
 app = "hello-sveltekit"
-primary_region = "ord"
+primary_region = "iad"
 
 [http_service]
   internal_port = 3000
@@ -182,8 +182,8 @@ App
 
 Machines
 PROCESS ID              VERSION REGION  STATE   CHECKS  LAST UPDATED
-app     91857500000083  1       ord     started         2023-07-06T01:49:28Z
-app     e2865100000086  1       ord     stopped         2023-07-06T01:50:04Z
+app     91857500000083  1       iad     started         2023-07-06T01:49:28Z
+app     e2865100000086  1       iad     stopped         2023-07-06T01:50:04Z
 ```
 </CodeGroup>
 

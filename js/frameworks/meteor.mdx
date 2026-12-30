@@ -91,7 +91,7 @@ We're about to launch your Meteor app on Fly.io. Here's what you're getting:
 
 Organization: Demo                       (fly launch defaults to the personal org)  
 Name:         hello-meteor               (generated)
-Region:       Johannesburg, South Africa (this is the fastest region for you)
+Region:       Frankfurt, Germany (this is the fastest region for you)
 App Machines: shared-cpu-1x, 1GB RAM     (most apps need about 1GB of RAM)
 Postgres:     <none>                     (not requested)
 Redis:        <none>                     (not requested)
@@ -149,7 +149,7 @@ The `fly.toml` file now contains a default configuration for deploying your app.
 
 ```toml
 app = "hello-meteor"
-primary_region = "jnb"
+primary_region = "fra"
 
 [env]
   PORT = "3000"
@@ -188,8 +188,8 @@ App
 
 Machines
 PROCESS	ID            	VERSION	REGION	STATE  	ROLE	CHECKS	LAST UPDATED
-app    	3287154db00658	1      	jnb   	started	    	      	2024-07-14T17:26:16Z
-app    	4d890d17a6d768	1      	jnb   	stopped	    	      	2024-07-14T17:23:03Z
+app    	3287154db00658	1      	fra   	started	    	      	2024-07-14T17:26:16Z
+app    	4d890d17a6d768	1      	fra   	stopped	    	      	2024-07-14T17:23:03Z
 ```
 </CodeGroup>
 
@@ -259,7 +259,7 @@ Save the below as your `mongo.fly.toml`, then run `fly launch -c mongo.fly.toml 
 
 ```toml
 app = "hello-mongo"
-primary_region = "jnb"
+primary_region = "fra"
 
 [build]
   image = 'mongodb/mongodb-community-server'

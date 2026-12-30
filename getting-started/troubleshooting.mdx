@@ -563,15 +563,15 @@ Check which region your Machines are in and whether they're healthy.
 **Mitigation: deploy to multiple regions.** If all your Machines are in `iad` and `iad` has problems, your app is down. Spread across regions:
 
 ```
-fly scale count 2 --region iad,ord
+fly scale count 2 --region iad,sjc
 ```
 
-For databases, keep read replicas in a second region. For apps where latency matters, pick regions close to your users — `lhr` and `ams` for Western Europe, `nrt` and `sin` for Asia-Pacific.
+For databases, keep read replicas in a second region. For apps where latency matters, pick regions close to your users: `lhr` and `fra` for Europe, `nrt` and `sin` for Asia-Pacific.
 
 If a region is down and you need to deploy urgently, scale into a healthy region:
 
 ```
-fly scale count 1 --region ord
+fly scale count 1 --region sjc
 ```
 
 ---

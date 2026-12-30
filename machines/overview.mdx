@@ -78,10 +78,10 @@ Scale a workload out horizontally with `fly machine clone`:
 
 <CodeGroup>
 ```bash cmd
-fly machine clone -a my-app --region ord 7811373c095228
+fly machine clone -a my-app --region iad 7811373c095228
 ```
 ```output output
-Cloning machine 7811373c095228 into region ord
+Cloning machine 7811373c095228 into region iad
 Provisioning a new machine with image registry-1.docker.io/my-app/sleep:latest@sha256:597c3e
   Machine 28749edf4047d8 has been created...
   Waiting for machine 28749edf4047d8 to start...
@@ -135,7 +135,7 @@ put the Machine in.
 
 You don't get to pick particular servers (there are ways to cheat and do it anyways, but you shouldn't want to), just the region. 
 
-If you pick a particular region, like `ord` or `yyz`, we will _only_ create the Machine in that region.
+If you pick a particular region, like `iad` or `sjc`, we will _only_ create the Machine in that region.
 
 Read more about Machine placement and regional capacity in [this guide](/machines/guides-examples/machine-placement).
 

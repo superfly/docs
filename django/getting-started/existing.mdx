@@ -60,7 +60,7 @@ Gunicorn, a Celery worker and Celery beat each run in their own [process group](
 
 ```toml
 app = "my-django-app"
-primary_region = "ord"
+primary_region = "iad"
 
 [build]
 
@@ -89,9 +89,9 @@ primary_region = "ord"
 Postgres and Redis aren't `fly.toml` sections. Create them with flyctl, and your app gets their connection strings as the `DATABASE_URL` and `REDIS_URL` secrets:
 
 ```bash
-fly mpg create --name my-django-db --region ord
+fly mpg create --name my-django-db --region iad
 fly mpg attach <CLUSTER_ID> --app my-django-app
-fly redis create --name my-django-redis --region ord
+fly redis create --name my-django-redis --region iad
 fly secrets set REDIS_URL="<URL printed by fly redis create>" --app my-django-app
 fly deploy
 ```

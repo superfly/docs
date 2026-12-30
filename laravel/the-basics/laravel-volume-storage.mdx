@@ -39,14 +39,14 @@ Check out its integration with Laravel [here](/laravel/the-basics/laravel-tigris
 
     Machines
     PROCESS ID              VERSION REGION  STATE   ROLE    CHECKS  LAST UPDATED         
-    app     5683945bd46448  1       ams     started                 2023-10-03T09:54:04Z
-    app     e82d922f010908  1       ams     started                 2023-10-03T09:54:25Z
+    app     5683945bd46448  1       fra     started                 2023-10-03T09:54:04Z
+    app     e82d922f010908  1       fra     started                 2023-10-03T09:54:25Z
     ```
 
     
 3.  To mount a volume named `"storage_vol"` to this Fly App, you'll have to create two `"storage_vol"` volumes in the AMS region, [one for each machine](/volumes/overview#volume-considerations):
     ```bash
-    fly volumes create storage_vol --region ams --count 2 
+    fly volumes create storage_vol --region fra --count 2 
     ```
     Running the command above should create two separate volumes with the name "storage_vol", in the AMS region for your Laravel Fly App.
    

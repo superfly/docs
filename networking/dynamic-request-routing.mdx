@@ -41,7 +41,7 @@ fly-replay: region=sjc
 
 Route to one of the given regions, in order of preference:
 ```
-fly-replay: region="iad,ord,us,na"
+fly-replay: region="iad,sjc,us,na"
 ```
 
 Route to a preferred region, or fallback to any available machine:
@@ -373,13 +373,13 @@ For cases where `fly-replay` isn't suitable, Fly.io provides two alternative req
 ### The fly-prefer-region Header
 
 ```
-fly-prefer-region: ams
+fly-prefer-region: fra
 ```
 
 Attempts to route directly to specific region(s). You can specify multiple regions as comma-separated values for fallback preferences:
 
 ```
-fly-prefer-region: iad,ord,us
+fly-prefer-region: iad,sjc,us
 ```
 
 Falls back to the next region in the list, or to the nearest region with healthy Machines if none of the specified regions are available. Useful for large uploads that can't be replayed.
@@ -387,7 +387,7 @@ Falls back to the next region in the list, or to the nearest region with healthy
 ### The fly-force-region Header
 
 ```
-fly-force-region: ams
+fly-force-region: fra
 ```
 
 Attempts to route directly to specific region(s). Unlike `fly-prefer-region`, the Fly Proxy will not fall back to requesting the nearest region if it cannot reach any machine in the listed region(s).
@@ -395,7 +395,7 @@ Attempts to route directly to specific region(s). Unlike `fly-prefer-region`, th
 Like `fly-prefer-region`, you may also specify multiple regions in order of preference:
 
 ```
-fly-force-region: iad,ord,us
+fly-force-region: iad,sjc,us
 ```
 
 ### The fly-prefer-instance-id Header

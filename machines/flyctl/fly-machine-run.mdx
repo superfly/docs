@@ -258,19 +258,19 @@ The default [restart policy](#stop-or-restart-the-machine-on-process-exit) for a
 A Fly Volume is a slice of an NVMe drive attached to the hardware that runs the Machine. Create a volume before creating the Machine.
 
 ```bash
-fly volume create --size 10 data_volume --region arn
+fly volume create --size 10 data_volume --region fra
 ```
 
 Create the new Machine in the same region, using the volume name: `--volume <vol_name>:<mount_point>`.
 
 ```bash
-fly machine run . --volume data_volume:data --region arn
+fly machine run . --volume data_volume:data --region fra
 ```
 
 Or by id: `--volume <vol_id>:<mount_point>`.
 
 ```bash
-fly machine run . --volume vol_d42652p88kdw9l7r:data --region arn
+fly machine run . --volume vol_d42652p88kdw9l7r:data --region fra
 ```
 
 A Machine can only mount one volume, and each volume can only be mounted on one Machine. To release a volume that is attached to a Machine, destroy the Machine.

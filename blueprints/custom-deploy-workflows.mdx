@@ -64,16 +64,16 @@ Repeat this process until all machines have rotated. This works best when:
 To contain the blast radius or do a phased rollout, target machines by region:
 
 ```bash
-# Deploy the current app image only to machines in the "dfw" region
-fly deploy --regions dfw
+# Deploy the current app image only to machines in the "iad" region
+fly deploy --regions iad
 ```
 
 Or combine with `--only-machines` to target specific IDs within a region:
 
 ```bash
-# List all machines, filter for those in the "dfw" region, and save their IDs
+# List all machines, filter for those in the "iad" region, and save their IDs
 fly machines list --json \
-  | jq -r '.[] | select(.region == "dfw") | .id' \
+  | jq -r '.[] | select(.region == "iad") | .id' \
   > dfw-machines.txt
 
 # Deploy to just the first two machines from that list
