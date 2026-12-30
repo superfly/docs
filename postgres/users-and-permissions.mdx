@@ -32,7 +32,7 @@ A group role holds access that several users share. No one can sign in as a grou
 
 ### The public schema
 
-Once a cluster gets its first Custom user, Custom users can't use the `public` schema until they get access. The same goes for group roles made after that. Users with another role, and group roles that existed before, keep their use of it.
+A Custom user can't use the `public` schema until it gets access. Neither can a group role created after the cluster's first Custom user. Users with another role, and group roles that existed before then, keep their use of it.
 
 ### What a Custom user can't do
 
@@ -187,7 +187,7 @@ The **Databases** tab shows which users can connect to each database. A user wit
 
 These commands need the latest flyctl. Run [`fly version upgrade`](/flyctl/cmd/fly_version_upgrade) to update.
 
-In a terminal, flyctl asks for what you leave out, and asks you to confirm a change that takes access away. The exception is `--schema`: leave it out to mean the whole database. In a script, pass every value, plus `--yes` for a change that takes access away. Where a command has a default, it applies.
+In a terminal, flyctl asks for what you leave out, and asks you to confirm a change that takes access away. The exception is `--schema`: leave it out to mean the whole database. In a script, pass every value that has no default, plus `--yes` for a change that takes access away.
 
 The examples use `$CLUSTER_ID` for your cluster's ID. Find the ID in the dashboard or with `fly mpg list`, then set it:
 
@@ -416,7 +416,7 @@ curl "https://api.machines.dev/v1/postgres/$CLUSTER_ID/roles?limit=2" \
 }
 ```
 
-- Lists are sorted by name in byte order, so `Team B` comes before `auditors`.
+- Lists are sorted by name in byte order, so `Team B`, a role made with SQL, comes before `auditors`.
 - To get the next page, pass `next_cursor` back as `cursor`, URL-encoded and otherwise exactly as you got it. You can use any `limit` from 1 to 1000. The last page has no `next_cursor`.
 - Cursors expire 30 minutes after the first page.
 - Without `limit`, you get every role in one response.
@@ -795,7 +795,7 @@ An admin user can't set it for another user.
 
 ### Add a database
 
-Access is per database, so give it again in the new database. If the user is limited, add the database to its list first.
+Access is given per database, so give a Custom user or group role access to the new database too. If the user is limited, add the database to its list first.
 
 ### Reserved names
 
