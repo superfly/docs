@@ -10,8 +10,9 @@ with no API call.
 
 The token to restrict is the one fly is using, normally passed with `-t`
 or `FLY_API_TOKEN`. Caveats are a JSON-encoded caveat set read from
-`--file` or standard input. See https://github.com/superfly/macaroon
-for the caveat format.
+`--file` or standard input. See
+https://docs.fly.io/security/token-caveats for every type of caveat and its
+options, with examples.
 
 The token is printed with its authorization scheme, as in "FlyV1 fm2_...". The "FlyV1 " prefix and the space after it are part of the token: copy the whole string, and quote it when you set it in a shell or a secret.
 
