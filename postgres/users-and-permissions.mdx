@@ -611,7 +611,7 @@ Some names are reserved, such as `postgres`, `schema_admin`, `writer`, `reader`,
 | `user "reporting" can't connect to database "events"; add the database to the user first` | Add the database to the user's list |
 | `"reporting" already has access to all of database "analytics"` | Remove the access to the whole database before you give access to one schema |
 | `"reporting" has access to all of database "analytics"; remove that first` | Remove access to the whole database, not to one schema |
-| `something in database "analytics" is being changed by another session; try changing access again shortly` | Try again |
+| `The cluster is temporarily unavailable. Please retry shortly.` | Wait a few seconds, then try again |
 | `too many tables and sequences in database "analytics" to change access in one call; change it one schema at a time` | Give or remove access one schema at a time |
 | `The change did not finish. Try again to finish it.` | The change may have been applied in part. Repeat the same request to finish it. After creating or deleting something, check the list first |
 | `Custom users and database limits are not available on this cluster yet`, `Roles are not available on this cluster yet`, or `Access management is not available on this cluster yet` | You get these from flyctl and the API when the cluster doesn't support the feature. [Contact support](/about/support) |
