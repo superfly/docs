@@ -64,7 +64,11 @@ You don’t need to make those people Members. Instead, generate a read-only API
 
 `flyctl tokens create readonly`
 
-This token can authenticate to Fly.io, but not make any changes. To use it properly, the user should be **logged out** (`fly auth logout`) and run commands with the token set via `FLY_API_TOKEN`. For maximum safety, don’t make these users Members of the org at all. If they are, they could still run `fly auth login` and get full access through their user account, bypassing the token’s restrictions. It’s a great way to integrate observability tools or give your team visibility without risk. You can read more about uses for `fly tokens create` on the [reference page](/flyctl/cmd/fly_tokens_create).
+This token can authenticate to Fly.io, but not make any changes. To use it properly, the user should be **logged out** (`fly auth logout`) and run commands with the token set via `FLY_API_TOKEN`. For maximum safety, don’t make these users Members of the org at all. If they are, they could still run `fly auth login` and get full access through their user account, bypassing the token’s restrictions. It’s a great way to integrate observability tools or give your team visibility without letting them change anything. You can read more about uses for `fly tokens create` on the [reference page](/flyctl/cmd/fly_tokens_create).
+
+<Warning>
+A read-only token can read more than settings and logs. Where the Managed Postgres [query API](/api/machines/postgres-clusters/query-database) is available for a cluster, the token can read the data in its tables. It can also list the queries that are running, with their text.
+</Warning>
 
 ## Summing up
 

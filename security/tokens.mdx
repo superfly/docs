@@ -102,6 +102,8 @@ fly tokens create org --name "prod" --expiry 168h
 
 You can further limit an org-scoped deploy token by making it read-only, which limits the token access to reading a single org and its resources. 
 
+A read-only token can't get Managed Postgres passwords or connection strings. A request for a user's credentials gets a 403 with "Read-only tokens can't access database credentials". The token can still read the data in a cluster's tables where the Managed Postgres [query API](/api/machines/postgres-clusters/query-database) is available for that cluster.
+
 If you don't specify a name with the --name option, then the default name is Read-only org token.
 
 Create a read-only org-scoped deploy token with a custom name and expiry:
