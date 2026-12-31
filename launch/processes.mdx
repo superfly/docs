@@ -91,6 +91,19 @@ A `[[vm]]` section without a `processes` key applies to every group that doesn't
 
 [`[[mounts]]`](/reference/configuration#the-mounts-section) sections accept a `processes` key too, but behave differently when it's missing: a `[[mounts]]` section without `processes` attaches the volume only to Machines in the default process group (`app` if it's defined, otherwise the first group name in alphabetical order), not to every group. Set `processes` explicitly on mounts in apps with more than one group.
 
+## Give workers time to finish
+
+When a deploy replaces a Machine, the process gets a signal and then 5 seconds to exit by default. A queue worker that needs longer is cut off in the middle of its job, and many queues then run that job again. Set a longer shutdown window at the top level of `fly.toml`:
+
+```toml
+kill_signal = "SIGTERM"
+kill_timeout = 120
+```
+
+Use the signal your worker treats as a graceful stop, and a timeout longer than your typical job. The maximum is 300 seconds. These settings apply to every process group in the app.
+
+`kill_timeout` is best effort, so make jobs safe to run twice. For shutdown code and longer jobs, see [Long-running tasks](/blueprints/long-running-tasks).
+
 ## Deployment
 
 `fly deploy` creates at least one Machine for each process group, and destroys all the Machines that belong to any process group that isn't defined, in your app's `fly.toml` file. It also updates the command, services, and health checks for each `fly deploy`-managed Machine on the app; and creates a new app release.

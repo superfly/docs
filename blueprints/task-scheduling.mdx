@@ -12,6 +12,8 @@ Running on a schedule: it's not just for trains. If your app needs to rebuild a 
 
 We’ll walk through options for task scheduling, starting with the most robust and ending with the “it works, okay?” tier.
 
+If your app keeps its data on a volume, with SQLite for example, read [When your data lives on a volume](#when-your-data-lives-on-a-volume) first. Most of these options run the job on another Machine, which can't open that data.
+
 ## Cron Manager
 
 [Cron Manager](https://github.com/fly-apps/cron-manager) is our “batteries-included” solution for running scheduled jobs. It’s a small Fly app that spins up temporary Machines—one per job—and tears them down afterward. Think of it as a very polite butler that rings a bell and quietly disappears before you remember you don’t have a butler.
@@ -32,28 +34,34 @@ Jobs run in complete isolation—no shared environment, no weird state carried o
 ### Setup
 
 1. Clone [cron-manager](https://github.com/fly-apps/cron-manager)
-1. Create a new Fly app and deploy it with `fly deploy`
-1. Set your `FLY_API_TOKEN` as a secret for the app
+1. Create a new Fly app for it, and in its `fly.toml`, set `app` to the new name and `primary_region` to an [active region](/reference/regions)
+1. Set `FLY_API_TOKEN` as a secret for that app, using an [access token](/security/tokens) that can manage the apps your jobs run in
 1. Define your job schedules in `schedules.json`
+1. Deploy it with `fly deploy`
 
-Here’s a sample job:
+Here’s a sample `schedules.json` with one job:
 
 ```json
-{
-  "name": "daily-cache-rebuild",
-  "app_name": "my-app",
-  "schedule": "0 3 * * *",
-  "region": "lhr",
-  "command": ["bin/rebuild-cache"],
-  "command_timeout": 300,
-  "enabled": true,
-  "config": {
-    "image": "my-app-image",
-    "guest": { "cpu_kind": "shared", "cpus": 1, "memory_mb": 256 },
-    "restart": { "policy": "no" }
+[
+  {
+    "name": "daily-cache-rebuild",
+    "app_name": "my-app",
+    "schedule": "0 3 * * *",
+    "region": "lhr",
+    "command": "bin/rebuild-cache",
+    "command_timeout": 300,
+    "enabled": true,
+    "config": {
+      "image": "my-app-image",
+      "guest": { "cpu_kind": "shared", "cpus": 1, "memory_mb": 256 },
+      "auto_destroy": true,
+      "restart": { "policy": "no" }
+    }
   }
-}
+]
 ```
+
+Keep `auto_destroy` set to `true`. Cron Manager waits for the Machine to be destroyed, then reads its exit code to mark the job as completed or failed.
 
 ### Managing Jobs
 
@@ -116,6 +124,104 @@ This gives you full control and is technically elegant, though it does require s
 
 ---
 
+## When your data lives on a volume
+
+If your app keeps its data on a [volume](/volumes/overview), with SQLite for example, a job on another Machine can't open that data. A volume attaches to one Machine at a time, and Cron Manager jobs, scheduled Machines, and a separate `cron` process group all run on their own Machines.
+
+You have two options.
+
+### Run the scheduler next to your app
+
+Start Supercronic in the same Machine as your server, instead of in its own process group. Install Supercronic and add a crontab as described in [Crontab with Supercronic](/blueprints/supercronic), then use a start script:
+
+```bash
+#!/bin/sh
+supercronic /app/crontab &
+exec /app/bin/server
+```
+
+Copy the script and the crontab into your image, make the script executable, and use it as the image's `CMD`. If your `fly.toml` has a `[processes]` section, use the script as the web command there and leave out the `cron` process. Then mount the volume and keep the Machine running, because the schedule stops when the Machine does:
+
+```toml
+[http_service]
+  internal_port = 8080
+  auto_stop_machines = "off"
+  auto_start_machines = true
+
+[[mounts]]
+  source = "data"
+  destination = "/data"
+```
+
+This runs the schedule on every Machine that runs the script. If you have several and each volume holds different data, that's what you want: each Machine works on its own data.
+
+If only one volume has the data the job needs, run the schedule on the Machine attached to it. `fly volumes list` shows which Machine that is. Put its ID in `fly.toml`:
+
+```toml
+[env]
+  CRON_MACHINE_ID = "7811373c095228"
+```
+
+Then check it in the start script. Fly.io sets [`FLY_MACHINE_ID`](/machines/runtime-environment#fly_machine_id) in every Machine:
+
+```bash
+#!/bin/sh
+if [ "$FLY_MACHINE_ID" = "$CRON_MACHINE_ID" ]; then
+  supercronic /app/crontab &
+fi
+exec /app/bin/server
+```
+
+If you replace that Machine, update the ID, or the schedule won't run anywhere.
+
+### Call your app on a schedule
+
+If you want your Machine to stop when it's idle, let the schedule live elsewhere. Add an endpoint to your app that does the work, and have a scheduler call it. Your app opens its own database file, so nothing else needs the volume.
+
+Protect the endpoint with a secret, and have your app check it on every call:
+
+```bash
+JOB_TOKEN=$(openssl rand -hex 32)
+fly secrets set JOB_TOKEN="$JOB_TOKEN" -a my-app
+```
+
+Then add a job to the `schedules.json` file in [Cron Manager](#cron-manager):
+
+```json
+[
+  {
+    "name": "daily-reminders",
+    "app_name": "my-app",
+    "schedule": "0 3 * * *",
+    "region": "lhr",
+    "command": "sh -c 'curl --fail -X POST -H \"Authorization: Bearer $JOB_TOKEN\" https://$FLY_APP_NAME.fly.dev/jobs/daily'",
+    "command_timeout": 300,
+    "enabled": true,
+    "config": {
+      "image": "curlimages/curl:8.24.0",
+      "guest": { "cpu_kind": "shared", "cpus": 1, "memory_mb": 256 },
+      "auto_destroy": true,
+      "restart": { "policy": "no" }
+    }
+  }
+]
+```
+
+The job's Machine runs in the app named in `app_name`, so it gets all of that app's secrets, including `JOB_TOKEN`. Only use an image you trust. The `sh -c` part matters: without a shell, `$JOB_TOKEN` and `$FLY_APP_NAME` aren't replaced with their values. With `--fail`, the job fails if your app answers with an error.
+
+In your app:
+
+- In `[http_service]`, set `auto_stop_machines = "stop"`, `auto_start_machines = true`, and `min_machines_running = 0`. Fly Proxy then stops the Machine when it's idle and starts it when the request arrives.
+- Finish the work before you answer. Once the request ends, Fly Proxy can stop the Machine.
+- For long jobs, raise `command_timeout` on the job, and [`idle_timeout`](/reference/configuration#http_service-http_options-idle_timeout) in your app's `fly.toml` so the connection stays open.
+- Make the job safe to run twice, for example by saving the date of the last reminder you sent.
+
+The request reaches one Machine. If you run several, each with its own volume, the job only sees the data on the Machine that answers.
+
+If you already use an external scheduler, it can send the same request. Save the token there too when you create it, because you can't read a secret's value back from Fly.io. If “roughly once a day” is good enough, so can a [scheduled Machine](/machines/flyctl/fly-machine-run#start-a-machine-on-a-schedule) created in the same app.
+
+---
+
 ## Additional Options
 
 In addition to the options above, you can use an external scheduling service, like [GitHub Actions schedule](https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule), or [easycron](https://www.easycron.com/), an online cron service which can send out API requests to wake machines up.
@@ -130,6 +236,8 @@ In addition to the options above, you can use an external scheduling service, li
 | **Supercronic** | You want quick cron jobs inside your container | Keep the process count to one |
 | **Scheduled Machines** | You want simple, low-frequency jobs (~1x/day) | Not for precise timing |
 | **In-App Scheduler** | You want full control and don't mind plumbing | Write your own orchestration |
+| **Supercronic next to your app** | Your job reads SQLite or files on a volume | Keep the Machine running |
+| **Scheduled request to your app** | Your data is on a volume and the Machine stops when idle | Protect the endpoint |
 
 If you're not sure where to start, Cron Manager is the most production-hardened option. But Supercronic gets you 80% of the way with almost no setup, and sometimes that’s all you need.
 
