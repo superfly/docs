@@ -34,7 +34,7 @@ Jobs run in complete isolation—no shared environment, no weird state carried o
 ### Setup
 
 1. Clone [cron-manager](https://github.com/fly-apps/cron-manager)
-1. Create a new Fly app for it, and set `app` in its `fly.toml` to the new name
+1. Create a new Fly app for it, and in its `fly.toml`, set `app` to the new name and `primary_region` to an [active region](/reference/regions)
 1. Set `FLY_API_TOKEN` as a secret for that app, using an [access token](/security/tokens) that can manage the apps your jobs run in
 1. Define your job schedules in `schedules.json`
 1. Deploy it with `fly deploy`
