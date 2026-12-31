@@ -46,7 +46,7 @@ A Custom user can't use the `public` schema until you give it access. The same i
 - The right to create temporary tables
 - A connection to the `postgres` or `template1` databases
 
-If an app runs its own migrations, give it [its own schema](#a-schema-for-an-app).
+If an app runs its own migrations, give it [its own schema](/postgres/grant-access-with-sql#a-schema-for-an-app).
 
 ## Database limits
 
@@ -89,7 +89,7 @@ The SQL console doesn't connect as one of your users. It has its own read-only c
 
 You can give access to a Custom user or a group role in the [dashboard](#manage-users-in-the-dashboard), with [flyctl](#manage-users-with-flyctl), or with the [API](#manage-users-with-the-api). The other built-in roles already come with their access. The dashboard button and the flyctl command for this are called **Grant access** and `grant`.
 
-You choose a level (read, or read and write) and a scope (a whole database, or one schema). For single tables, columns, or functions, [use SQL](#grant-access-with-sql).
+You choose a level (read, or read and write) and a scope (a whole database, or one schema). For single tables, columns, or functions, [use SQL](/postgres/grant-access-with-sql).
 
 Access is per database. When you add a database, give Custom users and group roles access there too.
 
@@ -109,9 +109,9 @@ Access covers the tables, views, materialized views, foreign tables, and sequenc
 
 A view can show rows from schemas that the user or group role has no access to.
 
-A table or sequence that another role owns is skipped without a message. Either [hand it over](#ownership) to `schema_admin` and give the access again, or connect as its owner and [grant on it with SQL](#grant-access-with-sql).
+A table or sequence that another role owns is skipped without a message. Either [hand it over](/postgres/grant-access-with-sql#ownership) to `schema_admin` and give the access again, or connect as its owner and [grant on it with SQL](/postgres/grant-access-with-sql).
 
-With access, the user or group role can also call functions in the covered schemas that are open to everyone, including `SECURITY DEFINER` functions. See [Functions and views](#functions-and-views).
+With access, the user or group role can also call functions in the covered schemas that are open to everyone, including `SECURITY DEFINER` functions. See [Functions and views](/postgres/grant-access-with-sql#functions-and-views).
 
 ### What changes when you give or remove access
 
@@ -480,195 +480,6 @@ curl -X DELETE "https://api.machines.dev/v1/postgres/$CLUSTER_ID/users/exports" 
   -H "Authorization: Bearer $FLY_API_TOKEN"
 ```
 
-## Grant access with SQL
-
-Use SQL for what the dashboard, flyctl, and the API don't cover: single tables, views, and sequences, as well as columns, functions, and tables that an app owns.
-
-In each database, manage the access of a user or group role in one way: with SQL, or with the dashboard, flyctl, and the API. Giving or removing access [removes the grants that you made with SQL](#what-changes-when-you-give-or-remove-access) on tables, sequences, and schemas. Grants on functions stay.
-
-### Who can grant
-
-Admin users grant access with SQL. They run as the `schema_admin` role, which owns what they create. In SQL they can:
-
-- `GRANT` and `REVOKE` on objects that `schema_admin` owns.
-- Set default privileges for new objects with `ALTER DEFAULT PRIVILEGES`.
-- Create group roles, and add members to them.
-- Transfer objects that belong to the admin user itself to `schema_admin`, with `REASSIGN OWNED`. See [Ownership](#ownership).
-
-Connect as an admin user to the database you want to change:
-
-```bash
-fly mpg connect $CLUSTER_ID --username fly-user --database analytics
-```
-
-Before you start, check who owns your tables:
-
-```sql
-SELECT tablename, tableowner FROM pg_tables WHERE schemaname = 'public';
-```
-
-Views, sequences, and functions can have other owners too. If Postgres answers `WARNING: no privileges were granted for "orders"`, or `permission denied for function monthly_total`, `schema_admin` doesn't own that object. See [Ownership](#ownership).
-
-The examples below use a Custom user named `reporting` and the tables `orders` and `customers`. If you followed the flyctl examples, change `reporting` back to Custom first.
-
-### Single tables, columns, and sequences
-
-Let the user read one table:
-
-```sql
-GRANT USAGE ON SCHEMA public TO reporting;
-GRANT SELECT ON orders TO reporting;
-```
-
-Without the first line, the user gets `relation "orders" does not exist`.
-
-Let it read some columns only:
-
-```sql
-GRANT USAGE ON SCHEMA public TO reporting;
-GRANT SELECT (id, name) ON customers TO reporting;
-```
-
-Let it insert into a table with a `serial` column:
-
-```sql
-GRANT USAGE ON SCHEMA public TO reporting;
-GRANT INSERT ON orders TO reporting;
-GRANT USAGE ON SEQUENCE orders_id_seq TO reporting;
-```
-
-Without the last line, the insert fails with `permission denied for sequence orders_id_seq`.
-
-If you grant on all tables of `public` at once, Postgres warns `no privileges were granted for "pg_stat_monitor"`. You can ignore that warning.
-
-A user with access to one schema only can't use extension types and functions that live in `public`, until an admin user runs `GRANT USAGE ON SCHEMA public TO reporting;`.
-
-### Group roles in SQL
-
-Create a group role, and add a user to it:
-
-```sql
-CREATE ROLE analysts;
-GRANT analysts TO reporting;
-```
-
-To remove a member, run `REVOKE analysts FROM reporting;`.
-
-In SQL, `DROP ROLE` fails until the role's grants are revoked in each database. The error is `role "analysts" cannot be dropped because some objects depend on it`, with the list in its `DETAIL`. Remove the role's access first. If `DROP ROLE` still fails, delete the role in the dashboard, with flyctl, or with the API.
-
-If a guide says to run `CREATE ROLE x LOGIN PASSWORD`, create the user in the dashboard, with flyctl, or with the API instead. Then add it to a group role.
-
-### Functions and views
-
-When a cluster has a Custom user, Custom users can't run functions that admin users create until an admin user grants `EXECUTE`:
-
-```sql
-GRANT EXECUTE ON FUNCTION monthly_total() TO reporting;
-```
-
-The user also needs `USAGE` on the function's schema. Without `EXECUTE`, it gets `permission denied for function monthly_total`.
-
-There is one exception: functions in a schema other than `public` that are older than the cluster's first Custom user. They stay open to everyone who can use that schema.
-
-Revoke `EXECUTE` on those functions with `REVOKE EXECUTE ON FUNCTION ... FROM PUBLIC`. For example, close a function in the `reports` schema, then grant it to the users who need it:
-
-```sql
-REVOKE EXECUTE ON FUNCTION reports.monthly_total() FROM PUBLIC;
-```
-
-A `SECURITY DEFINER` function that an admin user creates runs as `schema_admin`, which reads and writes everything. Anyone who can run it gets that access through it.
-
-A view runs with its owner's privileges. Granting `SELECT` on a view that an admin user created shows everything the view reads. To make a view check the caller's privileges instead, create it with `security_invoker`:
-
-```sql
-CREATE VIEW recent WITH (security_invoker = true) AS SELECT id FROM customers;
-GRANT SELECT ON recent TO reporting;
-```
-
-The user then also needs `SELECT` on `customers`.
-
-### A schema for an app
-
-Run migrations as an admin user when you can, so the tables belong to `schema_admin`. If the app runs its own migrations, give it a schema named after its Custom user. Postgres's default `search_path` starts with a schema named after the user, so the app's new tables go there:
-
-```sql
-CREATE SCHEMA shop_app;
-GRANT USAGE, CREATE ON SCHEMA shop_app TO shop_app;
-```
-
-Tables the app creates belong to `shop_app`. Admin users can't grant on them, and [giving access](#give-access) skips them. To share them, run the grants as `shop_app`. For example, to let another user, `shop_reports`, read them:
-
-```sql
--- as an admin user
-GRANT USAGE ON SCHEMA shop_app TO shop_reports;
--- as shop_app
-GRANT SELECT ON ALL TABLES IN SCHEMA shop_app TO shop_reports;
-ALTER DEFAULT PRIVILEGES IN SCHEMA shop_app GRANT SELECT ON TABLES TO shop_reports;
-```
-
-### Ownership
-
-- Objects that admin users create belong to `schema_admin`. Every admin user can change them, and grant on them.
-- An admin user can't change the owner of another user's tables. If a Custom user owns them, [hand them over](#hand-over-what-a-custom-user-owns). Otherwise, run the grants as the owner, or ask support to give the tables to `schema_admin`.
-- A Custom user runs as itself, so objects it creates belong to it.
-
-Objects can also belong to an admin user itself, for example tables it created after `SET ROLE NONE`. To transfer them, connect as that user and run this in each database:
-
-```sql
-BEGIN;
-SET LOCAL ROLE NONE;
-REASSIGN OWNED BY CURRENT_USER TO schema_admin;
-COMMIT;
-```
-
-`SET LOCAL` ends with the transaction, so it's safe through PgBouncer in transaction mode.
-
-### Hand over what a Custom user owns
-
-To hand over what a Custom user owns, make it an admin user for a short time. It reads and writes everything from step 4 to step 6.
-
-1. Write down the user's access and databases.
-2. Remove its access in every database. Also revoke any default privileges given to it with SQL, with `ALTER DEFAULT PRIVILEGES ... REVOKE`.
-3. Give it every database.
-4. Change its role to Schema Admin.
-5. Connect as the user, and run the `REASSIGN OWNED` transaction above in each database where it owns objects.
-6. Change its role back to Custom. Then give back its databases and access.
-
-The objects now belong to `schema_admin`, so access covers them.
-
-### Delete a user that owns objects
-
-You can't delete a user that owns objects. The deletion fails with a message like `user "shop_app" owns objects in database "shop"; reassign or drop them before dropping the user`.
-
-To keep the objects, [hand them over](#hand-over-what-a-custom-user-owns) first. To delete them, connect as their owner and drop them. An admin user can also drop a whole schema that `schema_admin` owns with `DROP SCHEMA ... CASCADE`.
-
-<Warning>
-`DROP SCHEMA ... CASCADE` deletes everything in the schema, including objects that other users own. It also deletes anything in other schemas that depends on them, such as views. You can't undo it.
-</Warning>
-
-### What no user can do in SQL
-
-- Create users that can sign in, set passwords, or rename roles.
-- Change or drop the built-in and system roles, add members to them, or grant them privileges.
-
-These statements fail, run as an admin user:
-
-| Statement | Error |
-|------|------|
-| `CREATE ROLE x LOGIN`, `CREATE USER x` | `login users can only be created through flyctl or the fly dashboard` |
-| `CREATE ROLE x LOGIN PASSWORD 'y'`, `ALTER ROLE x PASSWORD 'y'`, `ALTER ROLE x RENAME TO y` | `role passwords can only be managed through flyctl or the fly dashboard` |
-| `CREATE ROLE pg_x` | `role name "pg_x" is reserved` |
-| `GRANT analysts TO pg_monitor` | `roles starting with "pg_" cannot be made members of other roles` |
-| `GRANT reader TO reporting`, `GRANT analysts TO writer` | `MPG system roles cannot be modified` |
-| `GRANT pg_read_all_stats TO reporting` | `permission denied to grant role "pg_read_all_stats"` |
-| `CREATE ROLE x CREATEROLE` | `only MPG can give roles the CREATEROLE attribute` |
-| `CREATE ROLE x BYPASSRLS`, `CREATE ROLE x CREATEDB` | `permission denied to create role` |
-| `ALTER ROLE reporting CONNECTION LIMIT 5` | `permission denied to alter role` |
-| `DROP ROLE reporting`, where `reporting` is a user | `permission denied to drop role` |
-| `REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC` | `permission denied for function pgsm_create_14_view`. Nothing is revoked |
-
-For a Custom user, `GRANT CREATE ON SCHEMA public` and `GRANT TEMPORARY ON DATABASE` change nothing. Postgres shows `WARNING: no privileges were granted`.
-
 ## Connect with GUI tools
 
 DBeaver and pgAdmin connect to the `postgres` database by default. Custom users can't connect to it, so they get:
@@ -713,7 +524,7 @@ SET LOCAL ROLE anon;
 COMMIT;
 ```
 
-A new group role has no access. [Give it access](#give-access), or grant what it needs [with SQL](#grant-access-with-sql).
+A new group role has no access. [Give it access](#give-access), or grant what it needs [with SQL](/postgres/grant-access-with-sql).
 
 ## What support handles
 
@@ -764,7 +575,7 @@ fly mpg users delete $CLUSTER_ID --username reporting
 
 Check your row security policies first: deleting a user changes or deletes the policies that name it. Deleting a user also ends its open sessions.
 
-If the user owns objects, see [Delete a user that owns objects](#delete-a-user-that-owns-objects). If the user added members to group roles, revoke those memberships first. The error lists the statements to run.
+If the user owns objects, see [Delete a user that owns objects](/postgres/grant-access-with-sql#delete-a-user-that-owns-objects). If the user added members to group roles, revoke those memberships first. The error lists the statements to run.
 
 ### Set a timeout for one user
 
