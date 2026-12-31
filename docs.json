@@ -638,7 +638,9 @@
                       "postgres/create-and-connect",
                       "postgres/developer-plan",
                       "postgres/client-configuration",
-                      "postgres/cluster-configuration"
+                      "postgres/cluster-configuration",
+                      "postgres/users-and-permissions",
+                      "postgres/grant-access-with-sql"
                     ]
                   },
                   {

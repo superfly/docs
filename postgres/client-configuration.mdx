@@ -65,7 +65,7 @@ All MPG clusters except those on the [Developer plan](/postgres/developer-plan) 
 - **Named prepared statements** don't work — you must use unnamed/extended query protocol
 - **Advisory locks** are not session-scoped — use the direct URL for migrations
 - **`LISTEN/NOTIFY`** doesn't work — use an alternative notifier (see the [Phoenix guide](/postgres/guides-examples/phoenix-guide) for Oban examples)
-- **`SET` commands** affect only the current transaction
+- **`SET` commands** can stay on the connection and affect other clients. Use `SET LOCAL` inside a transaction
 
 If your ORM or driver supports it, transaction mode with unnamed prepared statements is the better choice for most web applications.
 
